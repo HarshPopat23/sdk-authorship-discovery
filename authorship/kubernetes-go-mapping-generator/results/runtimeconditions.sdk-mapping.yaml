@@ -1,0 +1,1164 @@
+apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1
+kind: RuntimeConditionsSDKMapping
+metadata:
+    name: client-go.kubernetes-api
+    version: 0.1.0
+sdk:
+    ecosystem: go
+    package: k8s.io/client-go
+    language: go
+extension:
+    id: https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml
+rules:
+    - id: core-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes
+                name: Clientset
+                pointer: true
+            name: CoreV1
+            root: true
+            argumentCount: 0
+      produces:
+        surface: core-client
+    - id: componentstatuses-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: ComponentStatuses
+            receiverSurface: core-client
+            argumentCount: 0
+      produces:
+        surface: componentstatuses-client
+    - id: componentstatuses-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ComponentStatusInterface
+            name: Get
+            receiverSurface: componentstatuses-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: componentstatuses
+                scope: cluster
+                verb: get
+    - id: componentstatuses-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ComponentStatusInterface
+            name: List
+            receiverSurface: componentstatuses-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: componentstatuses
+                scope: cluster
+                verb: list
+    - id: configmaps-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: ConfigMaps
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: configmaps-client
+    - id: configmaps-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ConfigMapInterface
+            name: Get
+            receiverSurface: configmaps-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: configmaps
+                scope: namespaced
+                verb: get
+    - id: configmaps-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ConfigMapInterface
+            name: List
+            receiverSurface: configmaps-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: configmaps
+                scope: namespaced
+                verb: list
+    - id: endpoints-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Endpoints
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: endpoints-client
+    - id: endpoints-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: EndpointsInterface
+            name: Get
+            receiverSurface: endpoints-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: endpoints
+                scope: namespaced
+                verb: get
+    - id: endpoints-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: EndpointsInterface
+            name: List
+            receiverSurface: endpoints-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: endpoints
+                scope: namespaced
+                verb: list
+    - id: events-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Events
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: events-client
+    - id: events-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: EventInterface
+            name: Get
+            receiverSurface: events-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: events
+                scope: namespaced
+                verb: get
+    - id: events-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: EventInterface
+            name: List
+            receiverSurface: events-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: events
+                scope: namespaced
+                verb: list
+    - id: limitranges-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: LimitRanges
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: limitranges-client
+    - id: limitranges-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: LimitRangeInterface
+            name: Get
+            receiverSurface: limitranges-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: limitranges
+                scope: namespaced
+                verb: get
+    - id: limitranges-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: LimitRangeInterface
+            name: List
+            receiverSurface: limitranges-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: limitranges
+                scope: namespaced
+                verb: list
+    - id: namespaces-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Namespaces
+            receiverSurface: core-client
+            argumentCount: 0
+      produces:
+        surface: namespaces-client
+    - id: namespaces-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: NamespaceInterface
+            name: Get
+            receiverSurface: namespaces-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: namespaces
+                scope: cluster
+                verb: get
+    - id: namespaces-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: NamespaceInterface
+            name: List
+            receiverSurface: namespaces-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: namespaces
+                scope: cluster
+                verb: list
+    - id: nodes-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Nodes
+            receiverSurface: core-client
+            argumentCount: 0
+      produces:
+        surface: nodes-client
+    - id: nodes-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: NodeInterface
+            name: Get
+            receiverSurface: nodes-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: nodes
+                scope: cluster
+                verb: get
+    - id: nodes-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: NodeInterface
+            name: List
+            receiverSurface: nodes-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: nodes
+                scope: cluster
+                verb: list
+    - id: persistentvolumeclaims-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: PersistentVolumeClaims
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: persistentvolumeclaims-client
+    - id: persistentvolumeclaims-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PersistentVolumeClaimInterface
+            name: Get
+            receiverSurface: persistentvolumeclaims-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: persistentvolumeclaims
+                scope: namespaced
+                verb: get
+    - id: persistentvolumeclaims-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PersistentVolumeClaimInterface
+            name: List
+            receiverSurface: persistentvolumeclaims-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: persistentvolumeclaims
+                scope: namespaced
+                verb: list
+    - id: persistentvolumes-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: PersistentVolumes
+            receiverSurface: core-client
+            argumentCount: 0
+      produces:
+        surface: persistentvolumes-client
+    - id: persistentvolumes-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PersistentVolumeInterface
+            name: Get
+            receiverSurface: persistentvolumes-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: persistentvolumes
+                scope: cluster
+                verb: get
+    - id: persistentvolumes-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PersistentVolumeInterface
+            name: List
+            receiverSurface: persistentvolumes-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: persistentvolumes
+                scope: cluster
+                verb: list
+    - id: pods-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Pods
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: pods-client
+    - id: pods-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PodInterface
+            name: Get
+            receiverSurface: pods-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: pods
+                scope: namespaced
+                verb: get
+    - id: pods-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PodInterface
+            name: List
+            receiverSurface: pods-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: pods
+                scope: namespaced
+                verb: list
+    - id: podtemplates-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: PodTemplates
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: podtemplates-client
+    - id: podtemplates-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PodTemplateInterface
+            name: Get
+            receiverSurface: podtemplates-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: podtemplates
+                scope: namespaced
+                verb: get
+    - id: podtemplates-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: PodTemplateInterface
+            name: List
+            receiverSurface: podtemplates-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: podtemplates
+                scope: namespaced
+                verb: list
+    - id: replicationcontrollers-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: ReplicationControllers
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: replicationcontrollers-client
+    - id: replicationcontrollers-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ReplicationControllerInterface
+            name: Get
+            receiverSurface: replicationcontrollers-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: replicationcontrollers
+                scope: namespaced
+                verb: get
+    - id: replicationcontrollers-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ReplicationControllerInterface
+            name: List
+            receiverSurface: replicationcontrollers-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: replicationcontrollers
+                scope: namespaced
+                verb: list
+    - id: resourcequotas-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: ResourceQuotas
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: resourcequotas-client
+    - id: resourcequotas-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ResourceQuotaInterface
+            name: Get
+            receiverSurface: resourcequotas-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: resourcequotas
+                scope: namespaced
+                verb: get
+    - id: resourcequotas-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ResourceQuotaInterface
+            name: List
+            receiverSurface: resourcequotas-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: resourcequotas
+                scope: namespaced
+                verb: list
+    - id: secrets-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Secrets
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: secrets-client
+    - id: secrets-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: SecretInterface
+            name: Get
+            receiverSurface: secrets-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: secrets
+                scope: namespaced
+                verb: get
+    - id: secrets-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: SecretInterface
+            name: List
+            receiverSurface: secrets-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: secrets
+                scope: namespaced
+                verb: list
+    - id: serviceaccounts-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: ServiceAccounts
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: serviceaccounts-client
+    - id: serviceaccounts-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ServiceAccountInterface
+            name: Get
+            receiverSurface: serviceaccounts-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: serviceaccounts
+                scope: namespaced
+                verb: get
+    - id: serviceaccounts-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ServiceAccountInterface
+            name: List
+            receiverSurface: serviceaccounts-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: serviceaccounts
+                scope: namespaced
+                verb: list
+    - id: services-client
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: CoreV1Interface
+            name: Services
+            receiverSurface: core-client
+            argumentCount: 1
+            arguments:
+                - position: 0
+                  kind: nonEmptyString
+      produces:
+        surface: services-client
+    - id: services-get
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ServiceInterface
+            name: Get
+            receiverSurface: services-client
+            argumentCount: 3
+            arguments:
+                - position: 1
+                  kind: nonEmptyString
+                - position: 2
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: GetOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: services
+                scope: namespaced
+                verb: get
+    - id: services-list
+      match:
+        method:
+            receiver:
+                package: k8s.io/client-go/kubernetes/typed/core/v1
+                name: ServiceInterface
+            name: List
+            receiverSurface: services-client
+            argumentCount: 2
+            arguments:
+                - position: 1
+                  kind: emptyComposite
+                  type:
+                    package: k8s.io/apimachinery/pkg/apis/meta/v1
+                    name: ListOptions
+      condition:
+        writes:
+            - target: kind
+              value: kubernetes.api
+            - target: interface.type
+              value: api
+            - target: interface.operations[]
+              value:
+                apiGroup: ""
+                apiVersion: v1
+                resource: services
+                scope: namespaced
+                verb: list
