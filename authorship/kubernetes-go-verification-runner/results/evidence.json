@@ -1,0 +1,1513 @@
+{
+  "goVersion": "go1.26.5",
+  "microcks": {
+    "image": "quay.io/microcks/microcks-uber:latest-native",
+    "version": "unknown"
+  },
+  "observations": [
+    {
+      "case": "componentstatuses-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ComponentStatus",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1ComponentStatus",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/componentstatuses/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "componentstatuses",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/componentstatuses/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "6731dcb49409d7de",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/componentstatuses/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/componentstatuses/fixture-item"
+          },
+          "spanId": "6731dcb49409d7de",
+          "traceId": "8d3f423e190307f829703e9afda5c4a1"
+        }
+      ],
+      "traceId": "8d3f423e190307f829703e9afda5c4a1"
+    },
+    {
+      "case": "componentstatuses-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ComponentStatus",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1ComponentStatus",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/componentstatuses",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "componentstatuses",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/componentstatuses",
+      "service": "rc-kubernetes-core",
+      "spanId": "3ad37dc07a48cbe9",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/componentstatuses",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/componentstatuses"
+          },
+          "spanId": "3ad37dc07a48cbe9",
+          "traceId": "97fe56d887ac629cdcdcdc7af809856e"
+        }
+      ],
+      "traceId": "97fe56d887ac629cdcdcdc7af809856e"
+    },
+    {
+      "case": "configmaps-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ConfigMap",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedConfigMap",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/configmaps/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "configmaps",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/configmaps/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "c5b474b17613fb94",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/configmaps/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/configmaps/fixture-item"
+          },
+          "spanId": "c5b474b17613fb94",
+          "traceId": "fbf70e0841abaef2a607d5d49ab7e8e6"
+        }
+      ],
+      "traceId": "fbf70e0841abaef2a607d5d49ab7e8e6"
+    },
+    {
+      "case": "configmaps-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ConfigMap",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedConfigMap",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/configmaps",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "configmaps",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/configmaps",
+      "service": "rc-kubernetes-core",
+      "spanId": "499c9aeeda9d5924",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/configmaps",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/configmaps"
+          },
+          "spanId": "499c9aeeda9d5924",
+          "traceId": "447e1a5a46dc16e72693029d3c031cde"
+        }
+      ],
+      "traceId": "447e1a5a46dc16e72693029d3c031cde"
+    },
+    {
+      "case": "endpoints-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Endpoints",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedEndpoints",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/endpoints/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "endpoints",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/endpoints/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "9a1077e7a8c7d99a",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/endpoints/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/endpoints/fixture-item"
+          },
+          "spanId": "9a1077e7a8c7d99a",
+          "traceId": "497669cb81762e2781da6a4100a27f0a"
+        }
+      ],
+      "traceId": "497669cb81762e2781da6a4100a27f0a"
+    },
+    {
+      "case": "endpoints-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Endpoints",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedEndpoints",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/endpoints",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "endpoints",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/endpoints",
+      "service": "rc-kubernetes-core",
+      "spanId": "63a23a6c312c61e9",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/endpoints",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/endpoints"
+          },
+          "spanId": "63a23a6c312c61e9",
+          "traceId": "2a11d2a4ff669063f4ba4de56a003460"
+        }
+      ],
+      "traceId": "2a11d2a4ff669063f4ba4de56a003460"
+    },
+    {
+      "case": "events-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Event",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedEvent",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/events/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "events",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/events/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "6c752db9e8ea1aea",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/events/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/events/fixture-item"
+          },
+          "spanId": "6c752db9e8ea1aea",
+          "traceId": "cf06e776102965f101d020a2b2d9f0f4"
+        }
+      ],
+      "traceId": "cf06e776102965f101d020a2b2d9f0f4"
+    },
+    {
+      "case": "events-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Event",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedEvent",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/events",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "events",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/events",
+      "service": "rc-kubernetes-core",
+      "spanId": "9cfefcaa7b3a2c9d",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/events",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/events"
+          },
+          "spanId": "9cfefcaa7b3a2c9d",
+          "traceId": "d1a5f46bf3dcc08b4ab40f2b0a2574df"
+        }
+      ],
+      "traceId": "d1a5f46bf3dcc08b4ab40f2b0a2574df"
+    },
+    {
+      "case": "limitranges-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "LimitRange",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedLimitRange",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/limitranges/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "limitranges",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/limitranges/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "171a743dbeaff495",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/limitranges/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/limitranges/fixture-item"
+          },
+          "spanId": "171a743dbeaff495",
+          "traceId": "7884662762463b7a5a919876427829a0"
+        }
+      ],
+      "traceId": "7884662762463b7a5a919876427829a0"
+    },
+    {
+      "case": "limitranges-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "LimitRange",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedLimitRange",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/limitranges",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "limitranges",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/limitranges",
+      "service": "rc-kubernetes-core",
+      "spanId": "b49e6c37ff3d6cff",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/limitranges",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/limitranges"
+          },
+          "spanId": "b49e6c37ff3d6cff",
+          "traceId": "b04ade92d095d261aca24cae401b1930"
+        }
+      ],
+      "traceId": "b04ade92d095d261aca24cae401b1930"
+    },
+    {
+      "case": "namespaces-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Namespace",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1Namespace",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "namespaces",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "7e6edd3468feb88a",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/fixture-item"
+          },
+          "spanId": "7e6edd3468feb88a",
+          "traceId": "cc236b10261d6623e72d91950e900c89"
+        }
+      ],
+      "traceId": "cc236b10261d6623e72d91950e900c89"
+    },
+    {
+      "case": "namespaces-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Namespace",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1Namespace",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "namespaces",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces",
+      "service": "rc-kubernetes-core",
+      "spanId": "99c1ef5d71b7c96f",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces"
+          },
+          "spanId": "99c1ef5d71b7c96f",
+          "traceId": "903877b5c472ebb6ec262fc1c72628d2"
+        }
+      ],
+      "traceId": "903877b5c472ebb6ec262fc1c72628d2"
+    },
+    {
+      "case": "nodes-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Node",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1Node",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/nodes/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "nodes",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/nodes/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "649d793a6703c66a",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/nodes/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/nodes/fixture-item"
+          },
+          "spanId": "649d793a6703c66a",
+          "traceId": "39b83966c1f139c86a7f849ea256ae10"
+        }
+      ],
+      "traceId": "39b83966c1f139c86a7f849ea256ae10"
+    },
+    {
+      "case": "nodes-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Node",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1Node",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/nodes",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "nodes",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/nodes",
+      "service": "rc-kubernetes-core",
+      "spanId": "1167719a781a5429",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/nodes",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/nodes"
+          },
+          "spanId": "1167719a781a5429",
+          "traceId": "acacd3117f41a0881cf64f2f882dbd11"
+        }
+      ],
+      "traceId": "acacd3117f41a0881cf64f2f882dbd11"
+    },
+    {
+      "case": "persistentvolumeclaims-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "PersistentVolumeClaim",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedPersistentVolumeClaim",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/persistentvolumeclaims/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "persistentvolumeclaims",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "b380c7a499f4b280",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/persistentvolumeclaims/fixture-item"
+          },
+          "spanId": "b380c7a499f4b280",
+          "traceId": "56ac56476e1ce2d6cb89a27887cb7cba"
+        }
+      ],
+      "traceId": "56ac56476e1ce2d6cb89a27887cb7cba"
+    },
+    {
+      "case": "persistentvolumeclaims-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "PersistentVolumeClaim",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedPersistentVolumeClaim",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/persistentvolumeclaims",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "persistentvolumeclaims",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/persistentvolumeclaims",
+      "service": "rc-kubernetes-core",
+      "spanId": "6780f9acbb4994e5",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/persistentvolumeclaims",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/persistentvolumeclaims"
+          },
+          "spanId": "6780f9acbb4994e5",
+          "traceId": "17d43550c4f59016288561ee29bd0375"
+        }
+      ],
+      "traceId": "17d43550c4f59016288561ee29bd0375"
+    },
+    {
+      "case": "persistentvolumes-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "PersistentVolume",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1PersistentVolume",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/persistentvolumes/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "persistentvolumes",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/persistentvolumes/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "6ac2764003f6117c",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/persistentvolumes/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/persistentvolumes/fixture-item"
+          },
+          "spanId": "6ac2764003f6117c",
+          "traceId": "7b3b7398a628698192119f98a14419b9"
+        }
+      ],
+      "traceId": "7b3b7398a628698192119f98a14419b9"
+    },
+    {
+      "case": "persistentvolumes-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "PersistentVolume",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1PersistentVolume",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/persistentvolumes",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "persistentvolumes",
+      "responseVerified": true,
+      "scope": "cluster",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/persistentvolumes",
+      "service": "rc-kubernetes-core",
+      "spanId": "1fd5972a2373af95",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/persistentvolumes",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/persistentvolumes"
+          },
+          "spanId": "1fd5972a2373af95",
+          "traceId": "79a64a385422773d99982f110a77473d"
+        }
+      ],
+      "traceId": "79a64a385422773d99982f110a77473d"
+    },
+    {
+      "case": "pods-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Pod",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedPod",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/pods/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "pods",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/pods/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "7f0e56d34be4a1ab",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/pods/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/pods/fixture-item"
+          },
+          "spanId": "7f0e56d34be4a1ab",
+          "traceId": "68b86006d82976da6d6e3b4b02f3bacc"
+        }
+      ],
+      "traceId": "68b86006d82976da6d6e3b4b02f3bacc"
+    },
+    {
+      "case": "pods-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Pod",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedPod",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/pods",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "pods",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/pods",
+      "service": "rc-kubernetes-core",
+      "spanId": "1672fe83a16d04f7",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/pods",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/pods"
+          },
+          "spanId": "1672fe83a16d04f7",
+          "traceId": "252955e168ad3fb8843ad4c818a3a931"
+        }
+      ],
+      "traceId": "252955e168ad3fb8843ad4c818a3a931"
+    },
+    {
+      "case": "podtemplates-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "PodTemplate",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedPodTemplate",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/podtemplates/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "podtemplates",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/podtemplates/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "e1609ec39a560814",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/podtemplates/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/podtemplates/fixture-item"
+          },
+          "spanId": "e1609ec39a560814",
+          "traceId": "86e229bc3192ad0353282ac3e7ec6970"
+        }
+      ],
+      "traceId": "86e229bc3192ad0353282ac3e7ec6970"
+    },
+    {
+      "case": "podtemplates-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "PodTemplate",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedPodTemplate",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/podtemplates",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "podtemplates",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/podtemplates",
+      "service": "rc-kubernetes-core",
+      "spanId": "dcd8326b1e35039c",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/podtemplates",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/podtemplates"
+          },
+          "spanId": "dcd8326b1e35039c",
+          "traceId": "3a3e2770248a78d08eb3d9cfdc9da027"
+        }
+      ],
+      "traceId": "3a3e2770248a78d08eb3d9cfdc9da027"
+    },
+    {
+      "case": "replicationcontrollers-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ReplicationController",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedReplicationController",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/replicationcontrollers/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "replicationcontrollers",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "8769d036687cf64a",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/replicationcontrollers/fixture-item"
+          },
+          "spanId": "8769d036687cf64a",
+          "traceId": "b637385fce1fa3531107bf3ff79cc556"
+        }
+      ],
+      "traceId": "b637385fce1fa3531107bf3ff79cc556"
+    },
+    {
+      "case": "replicationcontrollers-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ReplicationController",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedReplicationController",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/replicationcontrollers",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "replicationcontrollers",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/replicationcontrollers",
+      "service": "rc-kubernetes-core",
+      "spanId": "55e2894d04fc0fbb",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/replicationcontrollers",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/replicationcontrollers"
+          },
+          "spanId": "55e2894d04fc0fbb",
+          "traceId": "63049fda69cb89ad7bad57c681e17b3b"
+        }
+      ],
+      "traceId": "63049fda69cb89ad7bad57c681e17b3b"
+    },
+    {
+      "case": "resourcequotas-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ResourceQuota",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedResourceQuota",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/resourcequotas/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "resourcequotas",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/resourcequotas/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "818b225da519d4ae",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/resourcequotas/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/resourcequotas/fixture-item"
+          },
+          "spanId": "818b225da519d4ae",
+          "traceId": "cf46526c75d3c1616fe24625cf24b6f9"
+        }
+      ],
+      "traceId": "cf46526c75d3c1616fe24625cf24b6f9"
+    },
+    {
+      "case": "resourcequotas-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ResourceQuota",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedResourceQuota",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/resourcequotas",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "resourcequotas",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/resourcequotas",
+      "service": "rc-kubernetes-core",
+      "spanId": "e39e5e69adedb2cb",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/resourcequotas",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/resourcequotas"
+          },
+          "spanId": "e39e5e69adedb2cb",
+          "traceId": "35cdb5c35e16c0c1ae18096cee6fd8cb"
+        }
+      ],
+      "traceId": "35cdb5c35e16c0c1ae18096cee6fd8cb"
+    },
+    {
+      "case": "secrets-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Secret",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedSecret",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/secrets/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "secrets",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/secrets/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "6e532a532f2cafe7",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/secrets/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/secrets/fixture-item"
+          },
+          "spanId": "6e532a532f2cafe7",
+          "traceId": "8d4f3a63fb690d48d185a0f8202d89ca"
+        }
+      ],
+      "traceId": "8d4f3a63fb690d48d185a0f8202d89ca"
+    },
+    {
+      "case": "secrets-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Secret",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedSecret",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/secrets",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "secrets",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/secrets",
+      "service": "rc-kubernetes-core",
+      "spanId": "05e093397b80a1d8",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/secrets",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/secrets"
+          },
+          "spanId": "05e093397b80a1d8",
+          "traceId": "6807c21e79502b5cd857f27206a6410e"
+        }
+      ],
+      "traceId": "6807c21e79502b5cd857f27206a6410e"
+    },
+    {
+      "case": "serviceaccounts-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ServiceAccount",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedServiceAccount",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/serviceaccounts/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "serviceaccounts",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "0659d887c71843d3",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/serviceaccounts/fixture-item"
+          },
+          "spanId": "0659d887c71843d3",
+          "traceId": "6ad83486eb7879588138d68a52b1df61"
+        }
+      ],
+      "traceId": "6ad83486eb7879588138d68a52b1df61"
+    },
+    {
+      "case": "serviceaccounts-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "ServiceAccount",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedServiceAccount",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/serviceaccounts",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "serviceaccounts",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/serviceaccounts",
+      "service": "rc-kubernetes-core",
+      "spanId": "ad1afbae77302343",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/serviceaccounts",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/serviceaccounts"
+          },
+          "spanId": "ad1afbae77302343",
+          "traceId": "492b09ec288f9a0e993fefdc50706385"
+        }
+      ],
+      "traceId": "492b09ec288f9a0e993fefdc50706385"
+    },
+    {
+      "case": "services-get",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Service",
+        "version": "v1"
+      },
+      "kubernetesAction": "get",
+      "operationId": "readCoreV1NamespacedService",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/services/fixture-item",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "services",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Get",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/services/{name}",
+      "service": "rc-kubernetes-core",
+      "spanId": "a466d1d93b3b6ef4",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/services/{name}",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/services/fixture-item"
+          },
+          "spanId": "a466d1d93b3b6ef4",
+          "traceId": "d57b3b0873a1b1f66f62cb204bf3243a"
+        }
+      ],
+      "traceId": "d57b3b0873a1b1f66f62cb204bf3243a"
+    },
+    {
+      "case": "services-list",
+      "groupVersionKind": {
+        "group": "",
+        "kind": "Service",
+        "version": "v1"
+      },
+      "kubernetesAction": "list",
+      "operationId": "listCoreV1NamespacedService",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/demo/services",
+        "status": 200
+      },
+      "requestMatched": true,
+      "resource": "services",
+      "responseVerified": true,
+      "scope": "namespaced",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.List",
+      "sdkSuccess": true,
+      "serverOperation": "GET /api/v1/namespaces/{namespace}/services",
+      "service": "rc-kubernetes-core",
+      "spanId": "d3c220fdb95bd569",
+      "spans": [
+        {
+          "attributes": {
+            "operation.method": "GET",
+            "operation.name": "GET /api/v1/namespaces/{namespace}/services",
+            "service.name": "rc-kubernetes-core",
+            "service.version": "v1.36.2"
+          },
+          "events": [
+            "invocation_received"
+          ],
+          "invocation": {
+            "hasQuery": false,
+            "method": "GET",
+            "path": "/rest/rc-kubernetes-core/v1.36.2/api/v1/namespaces/demo/services"
+          },
+          "spanId": "d3c220fdb95bd569",
+          "traceId": "359f8e0e64b5d54b155f84ebcd5e2cba"
+        }
+      ],
+      "traceId": "359f8e0e64b5d54b155f84ebcd5e2cba"
+    }
+  ],
+  "openapi": {
+    "enrichedRouteCount": 44,
+    "sha256": "a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8",
+    "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+  },
+  "platform": {
+    "arch": "amd64",
+    "os": "windows"
+  },
+  "rejectedControls": [
+    {
+      "control": "malformed-pods-list",
+      "httpStatus": 200,
+      "requestMatched": true,
+      "sdkSuccess": false
+    },
+    {
+      "control": "sparse-pods-list",
+      "httpStatus": 404,
+      "reason": "expected one operation span, found 0"
+    },
+    {
+      "control": "malformed-configmaps-get",
+      "httpStatus": 200,
+      "requestMatched": true,
+      "sdkSuccess": false
+    },
+    {
+      "control": "sparse-configmaps-get",
+      "httpStatus": 404,
+      "reason": "expected one operation span, found 0"
+    },
+    {
+      "control": "missing-trace",
+      "httpStatus": 404,
+      "reason": "missing or cross-trace evidence"
+    },
+    {
+      "control": "unmatched-request",
+      "httpStatus": 404,
+      "reason": "expected one operation span, found 0"
+    },
+    {
+      "control": "ambiguous-operation-span",
+      "reason": "expected one operation span, found 2"
+    },
+    {
+      "control": "mutated-mapping-wrong-operationId",
+      "reason": "operationId mismatch: observed readCoreV1ComponentStatus != candidate readCoreV1NamespacedConfigMap"
+    },
+    {
+      "control": "mutated-mapping-wrong-resource",
+      "reason": "resource mismatch: observed componentstatuses != candidate configmaps"
+    },
+    {
+      "control": "mutated-mapping-wrong-scope",
+      "reason": "scope mismatch: observed cluster != candidate namespaced"
+    },
+    {
+      "control": "mutated-mapping-wrong-verb",
+      "reason": "verb/action mismatch: observed get != candidate list"
+    }
+  ],
+  "sdkVersion": "v0.36.2"
+}

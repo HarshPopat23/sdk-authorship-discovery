@@ -1,0 +1,361 @@
+{
+  "candidateCount": 32,
+  "countsByStatus": {
+    "routing_and_response_verified": 32
+  },
+  "outcomes": [
+    {
+      "expectedOperationId": "readCoreV1ComponentStatus",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1ComponentStatus",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "componentstatuses-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1ComponentStatus",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1ComponentStatus",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "componentstatuses-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedConfigMap",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedConfigMap",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "configmaps-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedConfigMap",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedConfigMap",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "configmaps-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedEndpoints",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedEndpoints",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "endpoints-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedEndpoints",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedEndpoints",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "endpoints-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedEvent",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedEvent",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "events-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedEvent",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedEvent",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "events-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedLimitRange",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedLimitRange",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "limitranges-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedLimitRange",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedLimitRange",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "limitranges-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1Namespace",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1Namespace",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "namespaces-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1Namespace",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1Namespace",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "namespaces-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1Node",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1Node",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "nodes-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1Node",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1Node",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "nodes-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedPersistentVolumeClaim",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedPersistentVolumeClaim",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "persistentvolumeclaims-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedPersistentVolumeClaim",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedPersistentVolumeClaim",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "persistentvolumeclaims-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1PersistentVolume",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1PersistentVolume",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "persistentvolumes-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1PersistentVolume",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1PersistentVolume",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "persistentvolumes-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedPod",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedPod",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "pods-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedPod",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedPod",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "pods-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedPodTemplate",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedPodTemplate",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "podtemplates-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedPodTemplate",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedPodTemplate",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "podtemplates-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedReplicationController",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedReplicationController",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "replicationcontrollers-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedReplicationController",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedReplicationController",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "replicationcontrollers-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedResourceQuota",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedResourceQuota",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "resourcequotas-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedResourceQuota",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedResourceQuota",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "resourcequotas-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedSecret",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedSecret",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "secrets-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedSecret",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedSecret",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "secrets-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedServiceAccount",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedServiceAccount",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "serviceaccounts-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedServiceAccount",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedServiceAccount",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "serviceaccounts-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.List",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "readCoreV1NamespacedService",
+      "httpStatus": 200,
+      "observedOperationId": "readCoreV1NamespacedService",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "services-get",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Get",
+      "status": "routing_and_response_verified"
+    },
+    {
+      "expectedOperationId": "listCoreV1NamespacedService",
+      "httpStatus": 200,
+      "observedOperationId": "listCoreV1NamespacedService",
+      "responseVerified": true,
+      "routingVerified": true,
+      "ruleId": "services-list",
+      "sdkDecoded": true,
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.List",
+      "status": "routing_and_response_verified"
+    }
+  ],
+  "reportedCount": 32
+}
