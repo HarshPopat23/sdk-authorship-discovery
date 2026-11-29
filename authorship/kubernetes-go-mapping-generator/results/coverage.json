@@ -1,0 +1,973 @@
+{
+  "discoveredCoreInterfaceMethods": 17,
+  "generatedGetterRules": 16,
+  "generatedMethodRules": 32,
+  "totalRules": 49,
+  "openapiPathCount": 113,
+  "openapiOperationCount": 248,
+  "resources": [
+    {
+      "resource": "componentstatuses",
+      "scope": "cluster",
+      "getter": "ComponentStatuses",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "componentstatuses-get",
+        "componentstatuses-list"
+      ]
+    },
+    {
+      "resource": "configmaps",
+      "scope": "namespaced",
+      "getter": "ConfigMaps",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "configmaps-get",
+        "configmaps-list"
+      ]
+    },
+    {
+      "resource": "endpoints",
+      "scope": "namespaced",
+      "getter": "Endpoints",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "endpoints-get",
+        "endpoints-list"
+      ]
+    },
+    {
+      "resource": "events",
+      "scope": "namespaced",
+      "getter": "Events",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "events-get",
+        "events-list"
+      ]
+    },
+    {
+      "resource": "limitranges",
+      "scope": "namespaced",
+      "getter": "LimitRanges",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "limitranges-get",
+        "limitranges-list"
+      ]
+    },
+    {
+      "resource": "namespaces",
+      "scope": "cluster",
+      "getter": "Namespaces",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "namespaces-get",
+        "namespaces-list"
+      ]
+    },
+    {
+      "resource": "nodes",
+      "scope": "cluster",
+      "getter": "Nodes",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "nodes-get",
+        "nodes-list"
+      ]
+    },
+    {
+      "resource": "persistentvolumeclaims",
+      "scope": "namespaced",
+      "getter": "PersistentVolumeClaims",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "persistentvolumeclaims-get",
+        "persistentvolumeclaims-list"
+      ]
+    },
+    {
+      "resource": "persistentvolumes",
+      "scope": "cluster",
+      "getter": "PersistentVolumes",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "persistentvolumes-get",
+        "persistentvolumes-list"
+      ]
+    },
+    {
+      "resource": "pods",
+      "scope": "namespaced",
+      "getter": "Pods",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "pods-get",
+        "pods-list"
+      ]
+    },
+    {
+      "resource": "podtemplates",
+      "scope": "namespaced",
+      "getter": "PodTemplates",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "podtemplates-get",
+        "podtemplates-list"
+      ]
+    },
+    {
+      "resource": "replicationcontrollers",
+      "scope": "namespaced",
+      "getter": "ReplicationControllers",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "replicationcontrollers-get",
+        "replicationcontrollers-list"
+      ]
+    },
+    {
+      "resource": "resourcequotas",
+      "scope": "namespaced",
+      "getter": "ResourceQuotas",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "resourcequotas-get",
+        "resourcequotas-list"
+      ]
+    },
+    {
+      "resource": "secrets",
+      "scope": "namespaced",
+      "getter": "Secrets",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "secrets-get",
+        "secrets-list"
+      ]
+    },
+    {
+      "resource": "serviceaccounts",
+      "scope": "namespaced",
+      "getter": "ServiceAccounts",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "serviceaccounts-get",
+        "serviceaccounts-list"
+      ]
+    },
+    {
+      "resource": "services",
+      "scope": "namespaced",
+      "getter": "Services",
+      "verbs": [
+        "get",
+        "list"
+      ],
+      "ruleIds": [
+        "services-get",
+        "services-list"
+      ]
+    }
+  ],
+  "excludedInterfaceMethods": [
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.RESTClient",
+      "signature": "func() k8s.io/client-go/rest.Interface",
+      "reason": "getter return type is not a core/v1 named resource interface"
+    }
+  ],
+  "excludedMethods": [
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Apply",
+      "signature": "func(ctx context.Context, componentStatus *k8s.io/client-go/applyconfigurations/core/v1.ComponentStatusApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ComponentStatus, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Create",
+      "signature": "func(ctx context.Context, componentStatus *k8s.io/api/core/v1.ComponentStatus, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.ComponentStatus, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.ComponentStatus, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Update",
+      "signature": "func(ctx context.Context, componentStatus *k8s.io/api/core/v1.ComponentStatus, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ComponentStatus, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Apply",
+      "signature": "func(ctx context.Context, configMap *k8s.io/client-go/applyconfigurations/core/v1.ConfigMapApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ConfigMap, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Create",
+      "signature": "func(ctx context.Context, configMap *k8s.io/api/core/v1.ConfigMap, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.ConfigMap, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.ConfigMap, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Update",
+      "signature": "func(ctx context.Context, configMap *k8s.io/api/core/v1.ConfigMap, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ConfigMap, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Apply",
+      "signature": "func(ctx context.Context, endpoints *k8s.io/client-go/applyconfigurations/core/v1.EndpointsApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Endpoints, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Create",
+      "signature": "func(ctx context.Context, endpoints *k8s.io/api/core/v1.Endpoints, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Endpoints, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Endpoints, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Update",
+      "signature": "func(ctx context.Context, endpoints *k8s.io/api/core/v1.Endpoints, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Endpoints, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Apply",
+      "signature": "func(ctx context.Context, event *k8s.io/client-go/applyconfigurations/core/v1.EventApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Event, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Create",
+      "signature": "func(ctx context.Context, event *k8s.io/api/core/v1.Event, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.CreateWithEventNamespace",
+      "signature": "func(event *k8s.io/api/core/v1.Event) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.CreateWithEventNamespaceWithContext",
+      "signature": "func(ctx context.Context, event *k8s.io/api/core/v1.Event) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.GetFieldSelector",
+      "signature": "func(involvedObjectName *string, involvedObjectNamespace *string, involvedObjectKind *string, involvedObjectUID *string) k8s.io/apimachinery/pkg/fields.Selector",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Event, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.PatchWithEventNamespace",
+      "signature": "func(event *k8s.io/api/core/v1.Event, data []byte) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.PatchWithEventNamespaceWithContext",
+      "signature": "func(ctx context.Context, event *k8s.io/api/core/v1.Event, data []byte) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Search",
+      "signature": "func(scheme *k8s.io/apimachinery/pkg/runtime.Scheme, objOrRef k8s.io/apimachinery/pkg/runtime.Object) (*k8s.io/api/core/v1.EventList, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.SearchWithContext",
+      "signature": "func(ctx context.Context, scheme *k8s.io/apimachinery/pkg/runtime.Scheme, objOrRef k8s.io/apimachinery/pkg/runtime.Object) (*k8s.io/api/core/v1.EventList, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Update",
+      "signature": "func(ctx context.Context, event *k8s.io/api/core/v1.Event, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.UpdateWithEventNamespace",
+      "signature": "func(event *k8s.io/api/core/v1.Event) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.UpdateWithEventNamespaceWithContext",
+      "signature": "func(ctx context.Context, event *k8s.io/api/core/v1.Event) (*k8s.io/api/core/v1.Event, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Apply",
+      "signature": "func(ctx context.Context, limitRange *k8s.io/client-go/applyconfigurations/core/v1.LimitRangeApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.LimitRange, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Create",
+      "signature": "func(ctx context.Context, limitRange *k8s.io/api/core/v1.LimitRange, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.LimitRange, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.LimitRange, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Update",
+      "signature": "func(ctx context.Context, limitRange *k8s.io/api/core/v1.LimitRange, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.LimitRange, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Apply",
+      "signature": "func(ctx context.Context, namespace *k8s.io/client-go/applyconfigurations/core/v1.NamespaceApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Namespace, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, namespace *k8s.io/client-go/applyconfigurations/core/v1.NamespaceApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Namespace, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Create",
+      "signature": "func(ctx context.Context, namespace *k8s.io/api/core/v1.Namespace, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Namespace, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Finalize",
+      "signature": "func(ctx context.Context, item *k8s.io/api/core/v1.Namespace, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Namespace, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Namespace, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Update",
+      "signature": "func(ctx context.Context, namespace *k8s.io/api/core/v1.Namespace, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Namespace, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, namespace *k8s.io/api/core/v1.Namespace, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Namespace, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Apply",
+      "signature": "func(ctx context.Context, node *k8s.io/client-go/applyconfigurations/core/v1.NodeApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Node, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, node *k8s.io/client-go/applyconfigurations/core/v1.NodeApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Node, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Create",
+      "signature": "func(ctx context.Context, node *k8s.io/api/core/v1.Node, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Node, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Node, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.PatchStatus",
+      "signature": "func(ctx context.Context, nodeName string, data []byte) (*k8s.io/api/core/v1.Node, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Update",
+      "signature": "func(ctx context.Context, node *k8s.io/api/core/v1.Node, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Node, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, node *k8s.io/api/core/v1.Node, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Node, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Apply",
+      "signature": "func(ctx context.Context, persistentVolumeClaim *k8s.io/client-go/applyconfigurations/core/v1.PersistentVolumeClaimApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.PersistentVolumeClaim, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, persistentVolumeClaim *k8s.io/client-go/applyconfigurations/core/v1.PersistentVolumeClaimApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.PersistentVolumeClaim, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Create",
+      "signature": "func(ctx context.Context, persistentVolumeClaim *k8s.io/api/core/v1.PersistentVolumeClaim, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.PersistentVolumeClaim, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.PersistentVolumeClaim, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Update",
+      "signature": "func(ctx context.Context, persistentVolumeClaim *k8s.io/api/core/v1.PersistentVolumeClaim, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.PersistentVolumeClaim, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, persistentVolumeClaim *k8s.io/api/core/v1.PersistentVolumeClaim, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.PersistentVolumeClaim, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Apply",
+      "signature": "func(ctx context.Context, persistentVolume *k8s.io/client-go/applyconfigurations/core/v1.PersistentVolumeApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.PersistentVolume, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, persistentVolume *k8s.io/client-go/applyconfigurations/core/v1.PersistentVolumeApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.PersistentVolume, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Create",
+      "signature": "func(ctx context.Context, persistentVolume *k8s.io/api/core/v1.PersistentVolume, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.PersistentVolume, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.PersistentVolume, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Update",
+      "signature": "func(ctx context.Context, persistentVolume *k8s.io/api/core/v1.PersistentVolume, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.PersistentVolume, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, persistentVolume *k8s.io/api/core/v1.PersistentVolume, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.PersistentVolume, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Apply",
+      "signature": "func(ctx context.Context, pod *k8s.io/client-go/applyconfigurations/core/v1.PodApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Pod, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, pod *k8s.io/client-go/applyconfigurations/core/v1.PodApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Pod, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Bind",
+      "signature": "func(ctx context.Context, binding *k8s.io/api/core/v1.Binding, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Create",
+      "signature": "func(ctx context.Context, pod *k8s.io/api/core/v1.Pod, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Pod, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Evict",
+      "signature": "func(ctx context.Context, eviction *k8s.io/api/policy/v1beta1.Eviction) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.EvictV1",
+      "signature": "func(ctx context.Context, eviction *k8s.io/api/policy/v1.Eviction) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.EvictV1beta1",
+      "signature": "func(ctx context.Context, eviction *k8s.io/api/policy/v1beta1.Eviction) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.GetLogs",
+      "signature": "func(name string, opts *k8s.io/api/core/v1.PodLogOptions) *k8s.io/client-go/rest.Request",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Pod, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.ProxyGet",
+      "signature": "func(scheme string, name string, port string, path string, params map[string]string) k8s.io/client-go/rest.ResponseWrapper",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Update",
+      "signature": "func(ctx context.Context, pod *k8s.io/api/core/v1.Pod, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Pod, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateEphemeralContainers",
+      "signature": "func(ctx context.Context, podName string, pod *k8s.io/api/core/v1.Pod, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Pod, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateResize",
+      "signature": "func(ctx context.Context, podName string, pod *k8s.io/api/core/v1.Pod, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Pod, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, pod *k8s.io/api/core/v1.Pod, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Pod, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Apply",
+      "signature": "func(ctx context.Context, podTemplate *k8s.io/client-go/applyconfigurations/core/v1.PodTemplateApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.PodTemplate, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Create",
+      "signature": "func(ctx context.Context, podTemplate *k8s.io/api/core/v1.PodTemplate, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.PodTemplate, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.PodTemplate, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Update",
+      "signature": "func(ctx context.Context, podTemplate *k8s.io/api/core/v1.PodTemplate, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.PodTemplate, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Apply",
+      "signature": "func(ctx context.Context, replicationController *k8s.io/client-go/applyconfigurations/core/v1.ReplicationControllerApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ReplicationController, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, replicationController *k8s.io/client-go/applyconfigurations/core/v1.ReplicationControllerApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ReplicationController, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Create",
+      "signature": "func(ctx context.Context, replicationController *k8s.io/api/core/v1.ReplicationController, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.ReplicationController, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.GetScale",
+      "signature": "func(ctx context.Context, replicationControllerName string, options k8s.io/apimachinery/pkg/apis/meta/v1.GetOptions) (*k8s.io/api/autoscaling/v1.Scale, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.ReplicationController, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Update",
+      "signature": "func(ctx context.Context, replicationController *k8s.io/api/core/v1.ReplicationController, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ReplicationController, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.UpdateScale",
+      "signature": "func(ctx context.Context, replicationControllerName string, scale *k8s.io/api/autoscaling/v1.Scale, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/autoscaling/v1.Scale, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, replicationController *k8s.io/api/core/v1.ReplicationController, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ReplicationController, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Apply",
+      "signature": "func(ctx context.Context, resourceQuota *k8s.io/client-go/applyconfigurations/core/v1.ResourceQuotaApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ResourceQuota, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, resourceQuota *k8s.io/client-go/applyconfigurations/core/v1.ResourceQuotaApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ResourceQuota, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Create",
+      "signature": "func(ctx context.Context, resourceQuota *k8s.io/api/core/v1.ResourceQuota, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.ResourceQuota, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.ResourceQuota, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Update",
+      "signature": "func(ctx context.Context, resourceQuota *k8s.io/api/core/v1.ResourceQuota, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ResourceQuota, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, resourceQuota *k8s.io/api/core/v1.ResourceQuota, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ResourceQuota, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Apply",
+      "signature": "func(ctx context.Context, secret *k8s.io/client-go/applyconfigurations/core/v1.SecretApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Secret, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Create",
+      "signature": "func(ctx context.Context, secret *k8s.io/api/core/v1.Secret, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Secret, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Secret, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Update",
+      "signature": "func(ctx context.Context, secret *k8s.io/api/core/v1.Secret, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Secret, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Apply",
+      "signature": "func(ctx context.Context, serviceAccount *k8s.io/client-go/applyconfigurations/core/v1.ServiceAccountApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.ServiceAccount, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Create",
+      "signature": "func(ctx context.Context, serviceAccount *k8s.io/api/core/v1.ServiceAccount, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.ServiceAccount, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.CreateToken",
+      "signature": "func(ctx context.Context, serviceAccountName string, tokenRequest *k8s.io/api/authentication/v1.TokenRequest, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/authentication/v1.TokenRequest, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.DeleteCollection",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions, listOpts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.ServiceAccount, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Update",
+      "signature": "func(ctx context.Context, serviceAccount *k8s.io/api/core/v1.ServiceAccount, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.ServiceAccount, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Apply",
+      "signature": "func(ctx context.Context, service *k8s.io/client-go/applyconfigurations/core/v1.ServiceApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Service, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.ApplyStatus",
+      "signature": "func(ctx context.Context, service *k8s.io/client-go/applyconfigurations/core/v1.ServiceApplyConfiguration, opts k8s.io/apimachinery/pkg/apis/meta/v1.ApplyOptions) (result *k8s.io/api/core/v1.Service, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Create",
+      "signature": "func(ctx context.Context, service *k8s.io/api/core/v1.Service, opts k8s.io/apimachinery/pkg/apis/meta/v1.CreateOptions) (*k8s.io/api/core/v1.Service, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Delete",
+      "signature": "func(ctx context.Context, name string, opts k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions) error",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Patch",
+      "signature": "func(ctx context.Context, name string, pt k8s.io/apimachinery/pkg/types.PatchType, data []byte, opts k8s.io/apimachinery/pkg/apis/meta/v1.PatchOptions, subresources ...string) (result *k8s.io/api/core/v1.Service, err error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.ProxyGet",
+      "signature": "func(scheme string, name string, port string, path string, params map[string]string) k8s.io/client-go/rest.ResponseWrapper",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Update",
+      "signature": "func(ctx context.Context, service *k8s.io/api/core/v1.Service, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Service, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.UpdateStatus",
+      "signature": "func(ctx context.Context, service *k8s.io/api/core/v1.Service, opts k8s.io/apimachinery/pkg/apis/meta/v1.UpdateOptions) (*k8s.io/api/core/v1.Service, error)",
+      "reason": "method outside core List/Get scope"
+    },
+    {
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Watch",
+      "signature": "func(ctx context.Context, opts k8s.io/apimachinery/pkg/apis/meta/v1.ListOptions) (k8s.io/apimachinery/pkg/watch.Interface, error)",
+      "reason": "method outside core List/Get scope"
+    }
+  ],
+  "invalidOpenapiRoutes": []
+}
