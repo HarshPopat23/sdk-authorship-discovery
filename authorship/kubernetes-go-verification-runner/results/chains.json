@@ -6,6 +6,520 @@
   "constructors": [
     {
       "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.AddLabelToSelector",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.AddMetaToScheme",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/runtime.Scheme)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.AddToGroupVersion",
+      "approved": false,
+      "reason": "unsupported result count 0"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.CloneSelectorAndAddLabel",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Map_string_To_string_To_v1_LabelSelector",
+      "approved": false,
+      "reason": "missing seed for param 0 (*map[string]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_bool_To_bool",
+      "approved": false,
+      "reason": "missing seed for param 0 (**bool)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_float64_To_float64",
+      "approved": false,
+      "reason": "missing seed for param 0 (**float64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_int32_To_int32",
+      "approved": false,
+      "reason": "missing seed for param 0 (**int32)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_int64_To_int",
+      "approved": false,
+      "reason": "missing seed for param 0 (**int64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_int64_To_int64",
+      "approved": false,
+      "reason": "missing seed for param 0 (**int64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_intstr_IntOrString_To_intstr_IntOrString",
+      "approved": false,
+      "reason": "missing seed for param 0 (**k8s.io/apimachinery/pkg/util/intstr.IntOrString)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_string_To_string",
+      "approved": false,
+      "reason": "missing seed for param 0 (**string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Pointer_v1_Duration_To_v1_Duration",
+      "approved": false,
+      "reason": "missing seed for param 0 (**k8s.io/apimachinery/pkg/apis/meta/v1.Duration)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Slice_string_To_Pointer_v1_DeletionPropagation",
+      "approved": false,
+      "reason": "missing seed for param 0 (*[]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Slice_string_To_Pointer_v1_Time",
+      "approved": false,
+      "reason": "missing seed for param 0 (*[]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Slice_string_To_Slice_int32",
+      "approved": false,
+      "reason": "missing seed for param 0 (*[]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Slice_string_To_v1_IncludeObjectPolicy",
+      "approved": false,
+      "reason": "missing seed for param 0 (*[]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Slice_string_To_v1_ResourceVersionMatch",
+      "approved": false,
+      "reason": "missing seed for param 0 (*[]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_Slice_string_To_v1_Time",
+      "approved": false,
+      "reason": "missing seed for param 0 (*[]string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_bool_To_Pointer_bool",
+      "approved": false,
+      "reason": "missing seed for param 0 (*bool)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_fields_Selector_To_string",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/fields.Selector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_float64_To_Pointer_float64",
+      "approved": false,
+      "reason": "missing seed for param 0 (*float64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_int32_To_Pointer_int32",
+      "approved": false,
+      "reason": "missing seed for param 0 (*int32)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_int64_To_Pointer_int64",
+      "approved": false,
+      "reason": "missing seed for param 0 (*int64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_int_To_Pointer_int64",
+      "approved": false,
+      "reason": "missing seed for param 0 (*int)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_intstr_IntOrString_To_Pointer_intstr_IntOrString",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/util/intstr.IntOrString)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_intstr_IntOrString_To_intstr_IntOrString",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/util/intstr.IntOrString)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_labels_Selector_To_string",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/labels.Selector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_resource_Quantity_To_resource_Quantity",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/api/resource.Quantity)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_string_To_Pointer_string",
+      "approved": false,
+      "reason": "missing seed for param 0 (*string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_string_To_fields_Selector",
+      "approved": false,
+      "reason": "missing seed for param 0 (*string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_string_To_labels_Selector",
+      "approved": false,
+      "reason": "missing seed for param 0 (*string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_CreateOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_DeleteOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_GetOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_ListOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_PatchOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_TableOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_url_Values_To_v1_UpdateOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*net/url.Values)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_DeleteOptions_To_v1_DeleteOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.DeleteOptions)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_Duration_To_Pointer_v1_Duration",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.Duration)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_InternalEvent_To_v1_WatchEvent",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.InternalEvent)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_LabelSelector_To_Map_string_To_string",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_ListMeta_To_v1_ListMeta",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.ListMeta)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_MicroTime_To_v1_MicroTime",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.MicroTime)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_Time_To_v1_Time",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.Time)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_TypeMeta_To_v1_TypeMeta",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.TypeMeta)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_WatchEvent_To_v1_InternalEvent",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.WatchEvent)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_v1_WatchEvent_To_watch_Event",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.WatchEvent)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Convert_watch_Event_To_v1_WatchEvent",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/watch.Event)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Date",
+      "approved": false,
+      "reason": "missing seed for param 0 (int)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.DateMicro",
+      "approved": false,
+      "reason": "missing seed for param 0 (int)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.ExtractGroupVersions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.APIGroupList)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.FieldSelectorQueryParam",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.FormatLabelSelector",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.GetControllerOf",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.Object)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.GetControllerOfNoCopy",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.Object)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.HasAnnotation",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.ObjectMeta)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.HasLabel",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.ObjectMeta)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.HasObjectMetaSystemFieldValues",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.Object)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.IsControlledBy",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.Object)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Kind",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelectorAsMap",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelectorAsSelector",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelectorQueryParam",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewControllerRef",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.Object)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewDeleteOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (int64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewFieldsV1",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewMicroTime",
+      "approved": false,
+      "reason": "missing seed for param 0 (time.Time)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewPreconditionDeleteOptions",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewRVDeletionPrecondition",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewTime",
+      "approved": false,
+      "reason": "missing seed for param 0 (time.Time)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NewUIDPreconditions",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Now",
+      "approved": true
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.NowMicro",
+      "approved": true
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.ParseToLabelSelector",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.RegisterConversions",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/runtime.Scheme)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.RegisterDefaults",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/runtime.Scheme)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.ResetObjectMetaForStatus",
+      "approved": false,
+      "reason": "unsupported result count 0"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.SelectorHasLabel",
+      "approved": false,
+      "reason": "missing seed for param 0 (*k8s.io/apimachinery/pkg/apis/meta/v1.LabelSelector)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.SetAsLabelSelector",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/labels.Set)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.SetMetaDataAnnotation",
+      "approved": false,
+      "reason": "unsupported result count 0"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.SetMetaDataLabel",
+      "approved": false,
+      "reason": "unsupported result count 0"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.SingleObject",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/apimachinery/pkg/apis/meta/v1.ObjectMeta)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.Unix",
+      "approved": false,
+      "reason": "missing seed for param 0 (int64)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/apimachinery/pkg/apis/meta/v1.UnixMicro",
+      "approved": false,
+      "reason": "missing seed for param 0 (int64)"
+    },
+    {
+      "kind": "constructor",
       "symbol": "k8s.io/client-go/kubernetes.New",
       "approved": false,
       "reason": "missing seed for param 0 (k8s.io/client-go/rest.Interface)"
