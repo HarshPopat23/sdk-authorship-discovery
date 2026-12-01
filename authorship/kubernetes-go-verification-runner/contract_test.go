@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -117,9 +118,11 @@ func TestAblationAndSyntheticContractAddition(t *testing.T) {
 	}
 
 	// 2. Synthetic contract addition (without editing templates)
+	const coreTypedPkg = "k8s.io/client-go/kubernetes/typed/core/v1"
+	const coreAPIPkg = "k8s.io/api/core/v1"
 	var synthRule Rule
 	synthRule.ID = "widgets-list"
-	synthRule.Match.Method.Receiver = TypeRef{Package: CoreV1TypedPkg, Name: "WidgetInterface"}
+	synthRule.Match.Method.Receiver = TypeRef{Package: coreTypedPkg, Name: "WidgetInterface"}
 	synthRule.Match.Method.Name = "List"
 	synthRule.Match.Method.ReceiverSurface = "widgets-client"
 	synthRule.Match.Method.ArgumentCount = 2
@@ -134,7 +137,7 @@ func TestAblationAndSyntheticContractAddition(t *testing.T) {
 	}
 	var synthProducer Rule
 	synthProducer.ID = "widgets-client"
-	synthProducer.Match.Method.Receiver = TypeRef{Package: CoreV1TypedPkg, Name: "CoreV1Interface"}
+	synthProducer.Match.Method.Receiver = TypeRef{Package: coreTypedPkg, Name: "CoreV1Interface"}
 	synthProducer.Match.Method.Name = "Widgets"
 	synthProducer.Match.Method.ReceiverSurface = "core-client"
 	synthProducer.Match.Method.ArgumentCount = 1
@@ -145,7 +148,7 @@ func TestAblationAndSyntheticContractAddition(t *testing.T) {
 	synthContract.SurfaceID = "widgets-client"
 	synthContract.SDK = ProvenanceSDK{
 		GetterName: "Widgets", InterfaceName: "WidgetInterface", Scope: "namespaced",
-		MethodName: "List", Action: "list", ObjectPackage: CoreV1APIPkg, ObjectName: "Widget",
+		MethodName: "List", Action: "list", ObjectPackage: coreAPIPkg, ObjectName: "Widget",
 	}
 	synthContract.OpenAPI = ProvenanceOpenAPI{
 		HTTPMethod: "GET", Path: "/api/v1/namespaces/{namespace}/widgets",
@@ -255,5 +258,173 @@ func TestCrossValidationNegativeControls(t *testing.T) {
 	// 6. Broken package load
 	if _, err := ReadAndCrossValidate(mBytes, pBytes, oBytes, t.TempDir()); err == nil {
 		t.Fatal("expected broken SDK package load failure")
+	}
+}
+
+func TestMultiGroupCoreV1AndAppsV1PlanAndCodegen(t *testing.T) {
+	multiYAML := `apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1
+kind: RuntimeConditionsSDKMapping
+metadata:
+  name: client-go.multi-group
+  version: 0.1.0
+sdk:
+  ecosystem: go
+  package: k8s.io/client-go
+  language: go
+extension:
+  id: https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml
+rules:
+  - id: core-client
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes, name: Clientset, pointer: true }
+        name: CoreV1
+        root: true
+        argumentCount: 0
+    produces: { surface: core-client }
+  - id: apps-client
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes, name: Clientset, pointer: true }
+        name: AppsV1
+        root: true
+        argumentCount: 0
+    produces: { surface: apps-client }
+  - id: pods-client
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes/typed/core/v1, name: CoreV1Interface }
+        name: Pods
+        receiverSurface: core-client
+        argumentCount: 1
+    produces: { surface: pods-client }
+  - id: deployments-client
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes/typed/apps/v1, name: AppsV1Interface }
+        name: Deployments
+        receiverSurface: apps-client
+        argumentCount: 1
+    produces: { surface: deployments-client }
+  - id: pods-list
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes/typed/core/v1, name: PodInterface }
+        name: List
+        receiverSurface: pods-client
+        argumentCount: 2
+    condition:
+      writes:
+        - { target: kind, value: kubernetes.api }
+        - { target: interface.type, value: api }
+        - target: interface.operations[]
+          value: { verb: list, apiGroup: "", apiVersion: v1, resource: pods, scope: namespaced }
+  - id: deployments-list
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes/typed/apps/v1, name: DeploymentInterface }
+        name: List
+        receiverSurface: deployments-client
+        argumentCount: 2
+    condition:
+      writes:
+        - { target: kind, value: kubernetes.api }
+        - { target: interface.type, value: api }
+        - target: interface.operations[]
+          value: { verb: list, apiGroup: apps, apiVersion: v1, resource: deployments, scope: namespaced }
+  - id: deployments-get
+    match:
+      method:
+        receiver: { package: k8s.io/client-go/kubernetes/typed/apps/v1, name: DeploymentInterface }
+        name: Get
+        receiverSurface: deployments-client
+        argumentCount: 3
+    condition:
+      writes:
+        - { target: kind, value: kubernetes.api }
+        - { target: interface.type, value: api }
+        - target: interface.operations[]
+          value: { verb: get, apiGroup: apps, apiVersion: v1, resource: deployments, scope: namespaced }
+`
+	prov := Provenance{
+		SDKModule:     ExpectedSDKModule,
+		SDKVersion:    ExpectedSDKVersion,
+		OpenAPISHA256: ExpectedOpenAPISHA256,
+		ExtensionID:   "https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
+		MatchedContracts: []MatchedContract{
+			{
+				RuleID:    "pods-list",
+				SurfaceID: "pods-client",
+				SDK:       ProvenanceSDK{GetterName: "Pods", InterfaceName: "PodInterface", Scope: "namespaced", MethodName: "List", Action: "list", ObjectName: "Pod"},
+				OpenAPI:   ProvenanceOpenAPI{HTTPMethod: "GET", Path: "/api/v1/namespaces/{namespace}/pods", OperationID: "listCoreV1NamespacedPod", Action: "list", Scope: "namespaced", Resource: "pods"},
+			},
+			{
+				RuleID:    "deployments-list",
+				SurfaceID: "deployments-client",
+				SDK:       ProvenanceSDK{GetterName: "Deployments", InterfaceName: "DeploymentInterface", Scope: "namespaced", MethodName: "List", Action: "list", ObjectName: "Deployment"},
+				OpenAPI:   ProvenanceOpenAPI{HTTPMethod: "GET", Path: "/apis/apps/v1/namespaces/{namespace}/deployments", OperationID: "listAppsV1NamespacedDeployment", Action: "list", Scope: "namespaced", Resource: "deployments"},
+			},
+			{
+				RuleID:    "deployments-get",
+				SurfaceID: "deployments-client",
+				SDK:       ProvenanceSDK{GetterName: "Deployments", InterfaceName: "DeploymentInterface", Scope: "namespaced", MethodName: "Get", Action: "get", ObjectName: "Deployment"},
+				OpenAPI:   ProvenanceOpenAPI{HTTPMethod: "GET", Path: "/apis/apps/v1/namespaces/{namespace}/deployments/{name}", OperationID: "readAppsV1NamespacedDeployment", Action: "get", Scope: "namespaced", Resource: "deployments"},
+			},
+		},
+	}
+	pBytes, _ := json.Marshal(prov)
+
+	plan, err := ReadAndCrossValidatePlan([]byte(multiYAML), pBytes, nil, ".", DefaultConstructor)
+	if err != nil {
+		t.Fatalf("ReadAndCrossValidatePlan multi-group: %v", err)
+	}
+	if plan.SeedType.PkgPath != "k8s.io/client-go/rest" || plan.SeedType.TypeName != "Config" {
+		t.Fatalf("unexpected capability-discovered seed type: %+v", plan.SeedType)
+	}
+	if len(plan.Cases) != 3 {
+		t.Fatalf("expected 3 cases, got %d", len(plan.Cases))
+	}
+
+	goSrc, err := GenerateGoCasesFromPlan(plan)
+	if err != nil {
+		t.Fatalf("GenerateGoCasesFromPlan: %v", err)
+	}
+	srcStr := string(goSrc)
+	for _, want := range []string{
+		`"pods-list":`,
+		`"deployments-list":`,
+		`"deployments-get":`,
+		`c0.CoreV1()`,
+		`c0.AppsV1()`,
+		`c1.Deployments("demo")`,
+		`k8s.io/client-go/kubernetes/typed/apps/v1.DeploymentInterface.List`,
+		`v1.ListOptions{}`,
+		`v1.GetOptions{}`,
+	} {
+		if !strings.Contains(srcStr, want) {
+			t.Fatalf("generated source missing %q\n%s", want, srcStr)
+		}
+	}
+
+	compileDir := t.TempDir()
+	for _, name := range []string{"go.mod", "go.sum"} {
+		b, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(compileDir, name), b, 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(compileDir, "generated_cases.go"), goSrc, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(compileDir, "main.go"), []byte("package main\nfunc main() { _ = generatedCases }\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("go", "build", "-mod=readonly", "-o", filepath.Join(compileDir, "multi.bin"), ".")
+	cmd.Dir = compileDir
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("compiled multi-group generated cases failed: %v\n%s", err, out)
 	}
 }

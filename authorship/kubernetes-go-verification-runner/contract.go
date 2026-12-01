@@ -8,8 +8,10 @@ import (
 	"go/token"
 	"go/types"
 	"io"
+	"net/http"
 	"os"
 	"sort"
+	"strings"
 
 	"golang.org/x/tools/go/packages"
 	"gopkg.in/yaml.v3"
@@ -21,12 +23,7 @@ const (
 	ExpectedSDKModule     = "k8s.io/client-go"
 	ExpectedSDKVersion    = "v0.36.2"
 	ExpectedOpenAPISHA256 = "a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8"
-	ClientsetPkg          = "k8s.io/client-go/kubernetes"
-	RestPkg               = "k8s.io/client-go/rest"
 	DefaultConstructor    = "k8s.io/client-go/kubernetes.NewForConfig"
-	CoreV1TypedPkg        = "k8s.io/client-go/kubernetes/typed/core/v1"
-	CoreV1APIPkg          = "k8s.io/api/core/v1"
-	MetaV1Pkg             = "k8s.io/apimachinery/pkg/apis/meta/v1"
 	FixtureNamespace      = "demo"
 	FixtureObjectName     = "fixture-item"
 )
@@ -146,20 +143,21 @@ type ConditionOp struct {
 }
 
 type CaseSpec struct {
-	RuleID      string      `json:"ruleId"`
-	SDKMethod   string      `json:"sdkMethod"`
-	Getter      string      `json:"getter"`
-	Interface   string      `json:"interface"`
-	Scope       string      `json:"scope"`
-	Verb        string      `json:"verb"`
-	MethodName  string      `json:"methodName"`
-	Resource    string      `json:"resource"`
-	ObjectName  string      `json:"objectName"`
-	OperationID string      `json:"operationId"`
-	OpenAPIPath string      `json:"openapiPath"`
-	Namespace   string      `json:"namespace,omitempty"`
-	FixtureName string      `json:"fixtureName,omitempty"`
-	Condition   ConditionOp `json:"condition"`
+	RuleID       string      `json:"ruleId"`
+	SDKMethod    string      `json:"sdkMethod"`
+	Getter       string      `json:"getter"`
+	InterfacePkg string      `json:"interfacePkg,omitempty"`
+	Interface    string      `json:"interface"`
+	Scope        string      `json:"scope"`
+	Verb         string      `json:"verb"`
+	MethodName   string      `json:"methodName"`
+	Resource     string      `json:"resource"`
+	ObjectName   string      `json:"objectName"`
+	OperationID  string      `json:"operationId"`
+	OpenAPIPath  string      `json:"openapiPath"`
+	Namespace    string      `json:"namespace,omitempty"`
+	FixtureName  string      `json:"fixtureName,omitempty"`
+	Condition    ConditionOp `json:"condition"`
 }
 
 type CaseManifest struct {
@@ -170,9 +168,21 @@ type CaseManifest struct {
 	Cases         []CaseSpec `json:"cases"`
 }
 
+type NamedTypeRef struct {
+	PkgPath  string
+	PkgName  string
+	TypeName string
+}
+
+type TerminalArg struct {
+	Kind    string // "context" | "fixtureName" | "emptyComposite"
+	TypeRef NamedTypeRef
+}
+
 type ResolvedCase struct {
-	Spec  CaseSpec
-	Chain *chaindiscover.ChainPlan
+	Spec         CaseSpec
+	Chain        *chaindiscover.ChainPlan
+	TerminalArgs []TerminalArg
 }
 
 type ChainDiagnostics struct {
@@ -184,6 +194,7 @@ type ChainDiagnostics struct {
 
 type ResolvedPlan struct {
 	Manifest    *CaseManifest
+	SeedType    NamedTypeRef
 	Cases       []ResolvedCase
 	Diagnostics *ChainDiagnostics
 }
@@ -292,18 +303,19 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 		}
 
 		spec := CaseSpec{
-			RuleID:      id,
-			SDKMethod:   fmt.Sprintf("%s.%s.%s", CoreV1TypedPkg, c.SDK.InterfaceName, c.SDK.MethodName),
-			Getter:      c.SDK.GetterName,
-			Interface:   c.SDK.InterfaceName,
-			Scope:       c.SDK.Scope,
-			Verb:        condOp.Verb,
-			MethodName:  c.SDK.MethodName,
-			Resource:    condOp.Resource,
-			ObjectName:  c.SDK.ObjectName,
-			OperationID: c.OpenAPI.OperationID,
-			OpenAPIPath: c.OpenAPI.Path,
-			Condition:   condOp,
+			RuleID:       id,
+			SDKMethod:    fmt.Sprintf("%s.%s.%s", r.Match.Method.Receiver.Package, c.SDK.InterfaceName, c.SDK.MethodName),
+			Getter:       c.SDK.GetterName,
+			InterfacePkg: r.Match.Method.Receiver.Package,
+			Interface:    c.SDK.InterfaceName,
+			Scope:        c.SDK.Scope,
+			Verb:         condOp.Verb,
+			MethodName:   c.SDK.MethodName,
+			Resource:     condOp.Resource,
+			ObjectName:   c.SDK.ObjectName,
+			OperationID:  c.OpenAPI.OperationID,
+			OpenAPIPath:  c.OpenAPI.Path,
+			Condition:    condOp,
 		}
 		if c.SDK.Scope == "namespaced" {
 			spec.Namespace = FixtureNamespace
@@ -316,9 +328,11 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 
 	var resolved []ResolvedCase
 	var diag *ChainDiagnostics
+	var seedRef NamedTypeRef
 	if sdkDir != "" {
 		var err error
-		resolved, diag, err = validateCasesAndDiscoverChains(sdkDir, cases, explicitConstructor)
+		loadPkgs := collectMappingPackages(m)
+		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, loadPkgs, cases, explicitConstructor)
 		if err != nil {
 			return nil, err
 		}
@@ -335,20 +349,43 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 		ExtensionID:   prov.ExtensionID,
 		Cases:         cases,
 	}
-	return &ResolvedPlan{Manifest: manifest, Cases: resolved, Diagnostics: diag}, nil
+	return &ResolvedPlan{Manifest: manifest, SeedType: seedRef, Cases: resolved, Diagnostics: diag}, nil
 }
 
-func validateCasesAndDiscoverChains(sdkDir string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, error) {
+func collectMappingPackages(m Mapping) []string {
+	seen := map[string]bool{}
+	for _, r := range m.Rules {
+		if pkg := r.Match.Method.Receiver.Package; pkg != "" {
+			seen[pkg] = true
+		}
+		for _, a := range r.Match.Method.Arguments {
+			if a.Type != nil && a.Type.Package != "" {
+				seen[a.Type.Package] = true
+			}
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for p := range seen {
+		out = append(out, p)
+	}
+	sort.Strings(out)
+	return out
+}
+
+func validateCasesAndDiscoverChains(sdkDir, sdkModule string, loadPkgs []string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
+	if len(loadPkgs) == 0 {
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("no SDK packages declared in mapping")
+	}
 	cfg := &packages.Config{
 		Dir:  sdkDir,
 		Mode: packages.NeedName | packages.NeedTypes | packages.NeedDeps | packages.NeedImports | packages.NeedModule,
 	}
-	pkgs, err := packages.Load(cfg, RestPkg, ClientsetPkg, CoreV1TypedPkg, CoreV1APIPkg, MetaV1Pkg)
+	pkgs, err := packages.Load(cfg, loadPkgs...)
 	if err != nil {
-		return nil, nil, fmt.Errorf("load sdk packages: %w", err)
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("load sdk packages: %w", err)
 	}
 	if len(pkgs) == 0 || packages.PrintErrors(pkgs) > 0 {
-		return nil, nil, fmt.Errorf("sdk package loading failed")
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("sdk package loading failed")
 	}
 	byPath := map[string]*packages.Package{}
 	modules := map[string]*packages.Module{}
@@ -358,29 +395,28 @@ func validateCasesAndDiscoverChains(sdkDir string, cases []CaseSpec, explicitCon
 			modules[p.Module.Path] = p.Module
 		}
 	})
-	for _, modPath := range []string{"k8s.io/api", "k8s.io/apimachinery", "k8s.io/client-go"} {
+	for _, modPath := range []string{"k8s.io/api", "k8s.io/apimachinery", sdkModule} {
 		mod, ok := modules[modPath]
 		if !ok || mod.Replace != nil || mod.Version != ExpectedSDKVersion {
-			return nil, nil, fmt.Errorf("invalid module %s", modPath)
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("invalid module %s", modPath)
 		}
 	}
 
-	restPkg := byPath[RestPkg]
-	coreTyped := byPath[CoreV1TypedPkg]
-	csPkg := byPath[ClientsetPkg]
-	if restPkg == nil || coreTyped == nil || csPkg == nil || restPkg.Types == nil || coreTyped.Types == nil || csPkg.Types == nil {
-		return nil, nil, fmt.Errorf("missing required SDK packages")
+	seedType, seedRef, err := findHTTPConfigSeed(byPath, sdkModule)
+	if err != nil {
+		return nil, nil, NamedTypeRef{}, err
 	}
-	restCfgObj := restPkg.Types.Scope().Lookup("Config")
-	if restCfgObj == nil {
-		return nil, nil, fmt.Errorf("rest.Config not found")
+	seeds := []chaindiscover.Seed{{Type: seedType, Expr: "config", Role: "config"}}
+
+	var searchPkgs []*packages.Package
+	for _, pkgPath := range loadPkgs {
+		if p := byPath[pkgPath]; p != nil && p.Types != nil {
+			searchPkgs = append(searchPkgs, p)
+		}
 	}
-	restCfgType := types.NewPointer(restCfgObj.Type())
-	seeds := []chaindiscover.Seed{{Type: restCfgType, Expr: "config", Role: "config"}}
-	searchPkgs := []*packages.Package{csPkg, coreTyped}
 
 	diag := &ChainDiagnostics{
-		SeedTypes:           []string{restCfgType.String()},
+		SeedTypes:           []string{seedType.String()},
 		ExplicitConstructor: explicitConstructor,
 		Cases:               map[string]*chaindiscover.ChainPlan{},
 	}
@@ -388,17 +424,30 @@ func validateCasesAndDiscoverChains(sdkDir string, cases []CaseSpec, explicitCon
 	seenCtors := map[string]bool{}
 	resolved := make([]ResolvedCase, 0, len(cases))
 	for _, c := range cases {
-		resObj := coreTyped.Types.Scope().Lookup(c.Interface)
+		targetPkg := byPath[c.InterfacePkg]
+		if targetPkg == nil || targetPkg.Types == nil {
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("target package %s not loaded", c.InterfacePkg)
+		}
+		resObj := targetPkg.Types.Scope().Lookup(c.Interface)
 		if resObj == nil {
-			return nil, nil, fmt.Errorf("target interface %s not found in %s", c.Interface, CoreV1TypedPkg)
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("target interface %s not found in %s", c.Interface, c.InterfacePkg)
 		}
 		resIface, ok := resObj.Type().Underlying().(*types.Interface)
 		if !ok {
-			return nil, nil, fmt.Errorf("%s is not an interface", c.Interface)
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("%s is not an interface", c.Interface)
 		}
 		resIface.Complete()
-		if types.NewMethodSet(resObj.Type()).Lookup(nil, c.MethodName) == nil {
-			return nil, nil, fmt.Errorf("method %s.%s not found", c.Interface, c.MethodName)
+		mSel := types.NewMethodSet(resObj.Type()).Lookup(nil, c.MethodName)
+		if mSel == nil {
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s not found", c.Interface, c.MethodName)
+		}
+		sig, ok := mSel.Type().(*types.Signature)
+		if !ok {
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s has no signature", c.Interface, c.MethodName)
+		}
+		termArgs, err := resolveTerminalArgs(sig)
+		if err != nil {
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s: %w", c.Interface, c.MethodName, err)
 		}
 
 		pol := chaindiscover.DefaultPolicy()
@@ -406,7 +455,7 @@ func validateCasesAndDiscoverChains(sdkDir string, cases []CaseSpec, explicitCon
 		pol.FixtureNamespace = c.Namespace
 		plan, err := chaindiscover.DiscoverChain(searchPkgs, seeds, resObj.Type(), c.Scope, c.Getter, pol)
 		if err != nil {
-			return nil, nil, fmt.Errorf("discover chain for %s: %w", c.RuleID, err)
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("discover chain for %s: %w", c.RuleID, err)
 		}
 		for _, cand := range plan.Candidates {
 			if cand.Kind == "constructor" && !seenCtors[cand.Symbol] {
@@ -415,9 +464,125 @@ func validateCasesAndDiscoverChains(sdkDir string, cases []CaseSpec, explicitCon
 			}
 		}
 		diag.Cases[c.RuleID] = plan
-		resolved = append(resolved, ResolvedCase{Spec: c, Chain: plan})
+		resolved = append(resolved, ResolvedCase{Spec: c, Chain: plan, TerminalArgs: termArgs})
 	}
-	return resolved, diag, nil
+	return resolved, diag, seedRef, nil
+}
+
+// findHTTPConfigSeed discovers the SDK's transport config struct by capability
+// (exported struct with Host string and WrapTransport(http.RoundTripper) http.RoundTripper)
+// rather than hardcoding a package path.
+func findHTTPConfigSeed(byPath map[string]*packages.Package, sdkModule string) (types.Type, NamedTypeRef, error) {
+	var paths []string
+	for p := range byPath {
+		if p == sdkModule || strings.HasPrefix(p, sdkModule+"/") {
+			paths = append(paths, p)
+		}
+	}
+	sort.Strings(paths)
+
+	var matches []struct {
+		typ types.Type
+		ref NamedTypeRef
+	}
+	for _, pkgPath := range paths {
+		p := byPath[pkgPath]
+		if p == nil || p.Types == nil || p.Types.Scope() == nil {
+			continue
+		}
+		names := p.Types.Scope().Names()
+		sort.Strings(names)
+		for _, name := range names {
+			obj, ok := p.Types.Scope().Lookup(name).(*types.TypeName)
+			if !ok || !obj.Exported() {
+				continue
+			}
+			st, ok := obj.Type().Underlying().(*types.Struct)
+			if !ok {
+				continue
+			}
+			if hasHTTPTransportConfigFields(st) {
+				matches = append(matches, struct {
+					typ types.Type
+					ref NamedTypeRef
+				}{
+					typ: types.NewPointer(obj.Type()),
+					ref: NamedTypeRef{PkgPath: p.PkgPath, PkgName: p.Name, TypeName: obj.Name()},
+				})
+			}
+		}
+	}
+	if len(matches) == 0 {
+		return nil, NamedTypeRef{}, fmt.Errorf("no HTTP transport config struct found in %s import graph", sdkModule)
+	}
+	if len(matches) > 1 {
+		var syms []string
+		for _, m := range matches {
+			syms = append(syms, m.typ.String())
+		}
+		return nil, NamedTypeRef{}, fmt.Errorf("ambiguous HTTP transport config structs (%d): %s", len(syms), strings.Join(syms, ", "))
+	}
+	return matches[0].typ, matches[0].ref, nil
+}
+
+func hasHTTPTransportConfigFields(st *types.Struct) bool {
+	var hasHost, hasWrap bool
+	for i := 0; i < st.NumFields(); i++ {
+		f := st.Field(i)
+		switch f.Name() {
+		case "Host":
+			hasHost = types.Identical(types.Unalias(f.Type()), types.Typ[types.String])
+		case "WrapTransport":
+			sig, ok := f.Type().Underlying().(*types.Signature)
+			if ok && sig.Params().Len() == 1 && sig.Results().Len() == 1 &&
+				isHTTPRoundTripper(sig.Params().At(0).Type()) &&
+				isHTTPRoundTripper(sig.Results().At(0).Type()) {
+				hasWrap = true
+			}
+		}
+	}
+	_ = http.MethodGet
+	return hasHost && hasWrap
+}
+
+func isHTTPRoundTripper(t types.Type) bool {
+	named, ok := types.Unalias(t).(*types.Named)
+	if !ok || named.Obj().Pkg() == nil {
+		return false
+	}
+	return named.Obj().Pkg().Path() == "net/http" && named.Obj().Name() == "RoundTripper"
+}
+
+func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
+	args := make([]TerminalArg, 0, sig.Params().Len())
+	for i := 0; i < sig.Params().Len(); i++ {
+		pt := types.Unalias(sig.Params().At(i).Type())
+		if types.Identical(pt, types.Typ[types.String]) {
+			args = append(args, TerminalArg{Kind: "fixtureName"})
+			continue
+		}
+		named, ok := pt.(*types.Named)
+		if !ok || named.Obj().Pkg() == nil {
+			return nil, fmt.Errorf("unsupported terminal param %d (%s)", i, pt)
+		}
+		if named.Obj().Pkg().Path() == "context" && named.Obj().Name() == "Context" {
+			args = append(args, TerminalArg{Kind: "context"})
+			continue
+		}
+		if _, isStruct := named.Underlying().(*types.Struct); isStruct && named.Obj().Exported() {
+			args = append(args, TerminalArg{
+				Kind: "emptyComposite",
+				TypeRef: NamedTypeRef{
+					PkgPath:  named.Obj().Pkg().Path(),
+					PkgName:  named.Obj().Pkg().Name(),
+					TypeName: named.Obj().Name(),
+				},
+			})
+			continue
+		}
+		return nil, fmt.Errorf("unsupported terminal param %d (%s)", i, pt)
+	}
+	return args, nil
 }
 
 func parseStrictMapping(raw []byte) (Mapping, error) {

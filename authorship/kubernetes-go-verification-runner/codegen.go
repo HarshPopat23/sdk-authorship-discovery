@@ -12,32 +12,46 @@ import (
 )
 
 func GenerateGoCases(manifest *CaseManifest) ([]byte, error) {
+	const metaPkg = "k8s.io/apimachinery/pkg/apis/meta/v1"
 	resolved := make([]ResolvedCase, 0, len(manifest.Cases))
 	for _, c := range manifest.Cases {
 		var getterArgs []chaindiscover.ArgBinding
 		if c.Scope == "namespaced" {
 			getterArgs = []chaindiscover.ArgBinding{{Kind: "fixtureNamespace", Expr: c.Namespace, Role: "namespace", Type: "string"}}
 		}
+		termArgs := []TerminalArg{{Kind: "context"}}
+		if c.MethodName == "List" {
+			termArgs = append(termArgs, TerminalArg{Kind: "emptyComposite", TypeRef: NamedTypeRef{PkgPath: metaPkg, PkgName: "metav1", TypeName: "ListOptions"}})
+		} else {
+			termArgs = append(termArgs, TerminalArg{Kind: "fixtureName"}, TerminalArg{Kind: "emptyComposite", TypeRef: NamedTypeRef{PkgPath: metaPkg, PkgName: "metav1", TypeName: "GetOptions"}})
+		}
 		resolved = append(resolved, ResolvedCase{
 			Spec: c,
 			Chain: &chaindiscover.ChainPlan{
 				Steps: []chaindiscover.Step{
-					{Kind: "constructor", PkgPath: ClientsetPkg, PkgName: "kubernetes", FuncName: "NewForConfig", Args: []chaindiscover.ArgBinding{{Kind: "seed", Expr: "config"}}, ReturnsErr: true},
+					{Kind: "constructor", PkgPath: "k8s.io/client-go/kubernetes", PkgName: "kubernetes", FuncName: "NewForConfig", Args: []chaindiscover.ArgBinding{{Kind: "seed", Expr: "config"}}, ReturnsErr: true},
 					{Kind: "method", FuncName: "CoreV1"},
 					{Kind: "method", FuncName: c.Getter, Args: getterArgs},
 				},
 			},
+			TerminalArgs: termArgs,
 		})
 	}
-	return GenerateGoCasesFromPlan(&ResolvedPlan{Manifest: manifest, Cases: resolved})
+	return GenerateGoCasesFromPlan(&ResolvedPlan{
+		Manifest: manifest,
+		SeedType: NamedTypeRef{PkgPath: "k8s.io/client-go/rest", PkgName: "rest", TypeName: "Config"},
+		Cases:    resolved,
+	})
 }
 
 func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
+	if plan.SeedType.PkgPath == "" || plan.SeedType.TypeName == "" {
+		return nil, fmt.Errorf("missing resolved seed type in plan")
+	}
 	im := chaindiscover.NewImportManager("example.test/rc-client-go-verification-runner/invoke")
 	im.Qualifier("context", "context")
-	// shortcut: hardcodes metav1/rest package paths for the PoC, upgrade to capability/type-based package selection beyond client-go.
-	metaQual := im.Qualifier(MetaV1Pkg, "metav1")
-	restQual := im.Qualifier(RestPkg, "rest")
+	seedQual := im.Qualifier(plan.SeedType.PkgPath, plan.SeedType.PkgName)
+	seedParamType := fmt.Sprintf("*%s.%s", seedQual, plan.SeedType.TypeName)
 
 	var casesBuf bytes.Buffer
 	for _, rc := range plan.Cases {
@@ -45,7 +59,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 		if rc.Chain == nil || len(rc.Chain.Steps) == 0 {
 			return nil, fmt.Errorf("missing discovered construction chain for %s", c.RuleID)
 		}
-		casesBuf.WriteString(fmt.Sprintf("\t%s: func(ctx context.Context, config *%s.Config) (string, error, bool, error) {\n", strconv.Quote(c.RuleID), restQual))
+		casesBuf.WriteString(fmt.Sprintf("\t%s: func(ctx context.Context, config %s) (string, error, bool, error) {\n", strconv.Quote(c.RuleID), seedParamType))
 		var curVar string
 		for idx, step := range rc.Chain.Steps {
 			var args []string
@@ -78,11 +92,25 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 			curVar = nextVar
 		}
 
+		termCallArgs := make([]string, 0, len(rc.TerminalArgs))
+		for _, ta := range rc.TerminalArgs {
+			switch ta.Kind {
+			case "context":
+				termCallArgs = append(termCallArgs, "ctx")
+			case "fixtureName":
+				termCallArgs = append(termCallArgs, strconv.Quote(c.FixtureName))
+			case "emptyComposite":
+				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
+				termCallArgs = append(termCallArgs, fmt.Sprintf("%s.%s{}", qual, ta.TypeRef.TypeName))
+			default:
+				return nil, fmt.Errorf("unsupported terminal arg kind %q on %s", ta.Kind, c.RuleID)
+			}
+		}
+
+		casesBuf.WriteString(fmt.Sprintf("\t\tres, err := %s.%s(%s)\n", curVar, c.MethodName, strings.Join(termCallArgs, ", ")))
 		if c.MethodName == "List" {
-			casesBuf.WriteString(fmt.Sprintf("\t\tres, err := %s.List(ctx, %s.ListOptions{})\n", curVar, metaQual))
 			casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Items != nil && len(res.Items) == 0, err\n", strconv.Quote(c.SDKMethod)))
 		} else {
-			casesBuf.WriteString(fmt.Sprintf("\t\tres, err := %s.Get(ctx, %s, %s.GetOptions{})\n", curVar, strconv.Quote(c.FixtureName), metaQual))
 			if c.Scope == "namespaced" {
 				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Name == %s && res.Namespace == %s, err\n", strconv.Quote(c.SDKMethod), strconv.Quote(c.FixtureName), strconv.Quote(c.Namespace)))
 			} else {
@@ -97,7 +125,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	buf.WriteString("package main\n\n")
 	buf.WriteString(chaindiscover.FormatImports(im.Imports()))
 	buf.WriteString("\n\n")
-	buf.WriteString(fmt.Sprintf("type generatedCase func(ctx context.Context, config *%s.Config) (sdkMethod string, constructionErr error, responseVerified bool, err error)\n\n", restQual))
+	buf.WriteString(fmt.Sprintf("type generatedCase func(ctx context.Context, config %s) (sdkMethod string, constructionErr error, responseVerified bool, err error)\n\n", seedParamType))
 	buf.WriteString("var generatedCases = map[string]generatedCase{\n")
 	buf.Write(casesBuf.Bytes())
 	buf.WriteString("}\n")
