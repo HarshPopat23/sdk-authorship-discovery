@@ -10,8 +10,23 @@ Automatically verifies generated core-v1 `k8s.io/client-go` (`v0.36.2`) `List` a
   - `coverage.json`
 - **Authoritative OpenAPI v3 input**: Pinned Kubernetes `v1.36.2` `api__v1_openapi.json` (SHA-256 `a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8`), acquired explicitly via `python prepare.py`.
 - **Generated files** (mechanically emitted by `go run .` using `go/packages`, `go/types`, and `go/format`):
-  - [`invoke/generated_cases.go`](invoke/generated_cases.go): Typed `clientset.CoreV1().<Getter>(...).List/Get(...)` dispatch map.
+  - [`invoke/generated_cases.go`](invoke/generated_cases.go): Typed constructor and receiver-chain callbacks accepting `(ctx context.Context, config *rest.Config)` (no hardcoded `*kubernetes.Clientset`, `kubernetes.NewForConfig`, or `clientset.CoreV1()`).
   - [`results/cases.json`](results/cases.json): Deterministic candidate manifest.
+  - [`results/chains.json`](results/chains.json): Discovered construction-chain diagnostics (seed types, explicit constructor policy, selected steps, and excluded candidates).
+
+## Typed construction-chain discovery (`chaindiscover/`)
+
+[`chaindiscover/`](chaindiscover/) replaces hardcoded `kubernetes.NewForConfig` / `*kubernetes.Clientset` / `clientset.CoreV1()` assumptions with bounded `go/packages` + `go/types` graph discovery:
+
+- **Explicit seed & environment boundary**:
+  - Environment setup (`invoke/main.go`) configures only `*rest.Config` (Microcks URL, `WrapTransport`, `X-Trace-Id`, W3C `traceparent`) and `context.WithTimeout`.
+  - Discovery seeds: `*rest.Config` (`Role: "config"`) and fixture `namespace` (`"demo"`). Type information cannot infer URLs, credentials, or constructor purity/network-freeness.
+- **Constructor policy & ambiguity**:
+  - Supports exported functions returning `T` or `(T, error)` whose parameters match available seeds.
+  - Excludes variadic/generic/multi-result (>2) functions, unexported return types, and methods whose parameters cannot be satisfied by the configured seeds; prefers `(T, error)` constructors over non-error `T` constructors (`PreferErrorReturning`).
+  - Because `k8s.io/client-go/kubernetes` and `typed/core/v1` (or `typed/apps/v1`) each expose `NewForConfig(*rest.Config)`, omitting `--constructor` honestly fails with ambiguity; `--constructor` (`k8s.io/client-go/kubernetes.NewForConfig` by default) is a visible, documented selection rather than a hidden special case.
+- **Non-core (`apps/v1`) demonstration**:
+  - `TestRealAppsV1ChainDiscoveryAndCompile` in [`chaindiscover/discover_test.go`](chaindiscover/discover_test.go) runs the exact same `DiscoverChain` mechanism to discover and compile `kubernetes.NewForConfig(config) -> AppsV1() -> Deployments("demo")` for `appsv1.DeploymentInterface` without any `AppsV1` template (compile-verified only; not live-executed against Microcks).
 - **Why the old static fixture is not used**: `kubernetes-go-mapping-generator/fixture/main.go` is a small static replay fixture for `kubernetes-go-demo`. This runner derives its entire invocation surface directly from the generator's `runtimeconditions.sdk-mapping.yaml` + `provenance.json` so adding or removing a contract automatically updates the executable test suite.
 
 ## Authoritative mock inputs & example recipes

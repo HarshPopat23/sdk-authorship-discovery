@@ -209,8 +209,8 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
             cwd=ROOT,
             check=True,
         )
-        assert gen_go.read_bytes() == (ROOT / 'invoke' / 'generated_cases.go').read_bytes(), 'generated_cases.go drifted'
-        assert gen_manifest.read_bytes() == (ROOT / 'results' / 'cases.json').read_bytes(), 'cases.json drifted'
+        assert gen_go.read_bytes().replace(b'\r\n', b'\n') == (ROOT / 'invoke' / 'generated_cases.go').read_bytes().replace(b'\r\n', b'\n'), 'generated_cases.go drifted'
+        assert gen_manifest.read_bytes().replace(b'\r\n', b'\n') == (ROOT / 'results' / 'cases.json').read_bytes().replace(b'\r\n', b'\n'), 'cases.json drifted'
         manifest = json.loads(gen_manifest.read_bytes())
 
         binary_name = 'invoke.exe' if os.name == 'nt' else 'invoke'
@@ -250,6 +250,7 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
             seen_traces.add(invocation['traceId'])
             spans = trace(base, invocation['traceId'])
             result = verify_observation(invocation, spans, document, 'rc-kubernetes-core', candidate=candidate)
+            assert not invocation.get('constructionError'), f"unexpected constructionError on {rule_id}"
             assert result['request']['status'] == 200
             assert invocation['sdkSuccess'] and invocation['responseVerified']
             result['service'] = 'rc-kubernetes-core'

@@ -1,0 +1,1564 @@
+{
+  "seedTypes": [
+    "*k8s.io/client-go/rest.Config"
+  ],
+  "explicitConstructor": "k8s.io/client-go/kubernetes.NewForConfig",
+  "constructors": [
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes.New",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/client-go/rest.Interface)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+      "approved": true
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes.NewForConfigAndClient",
+      "approved": false,
+      "reason": "missing seed for param 1 (*net/http.Client)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes.NewForConfigOrDie",
+      "approved": true
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.GetInvolvedObjectNameFieldLabel",
+      "approved": false,
+      "reason": "missing seed for param 0 (string)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.New",
+      "approved": false,
+      "reason": "missing seed for param 0 (k8s.io/client-go/rest.Interface)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NewForConfig",
+      "approved": true
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NewForConfigAndClient",
+      "approved": false,
+      "reason": "missing seed for param 1 (*net/http.Client)"
+    },
+    {
+      "kind": "constructor",
+      "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.NewForConfigOrDie",
+      "approved": true
+    }
+  ],
+  "cases": {
+    "componentstatuses-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ComponentStatuses",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ComponentStatuses",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "componentstatuses-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ComponentStatuses",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ComponentStatuses",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "configmaps-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ConfigMaps",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ConfigMaps",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "configmaps-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ConfigMaps",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ConfigMaps",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "endpoints-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Endpoints",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Endpoints",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "endpoints-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Endpoints",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Endpoints",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "events-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Events",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Events",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "events-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Events",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Events",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "limitranges-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.LimitRanges",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "LimitRanges",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "limitranges-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.LimitRanges",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "LimitRanges",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "namespaces-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Namespaces",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Namespaces",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "namespaces-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Namespaces",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Namespaces",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "nodes-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Nodes",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Nodes",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "nodes-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Nodes",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Nodes",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "persistentvolumeclaims-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.PersistentVolumeClaims",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "PersistentVolumeClaims",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "persistentvolumeclaims-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.PersistentVolumeClaims",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "PersistentVolumeClaims",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "persistentvolumes-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.PersistentVolumes",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "PersistentVolumes",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "persistentvolumes-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.PersistentVolumes",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "PersistentVolumes",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "pods-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Pods",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Pods",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "pods-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Pods",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Pods",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "podtemplates-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.PodTemplates",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "PodTemplates",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "podtemplates-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.PodTemplates",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "PodTemplates",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "replicationcontrollers-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ReplicationControllers",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ReplicationControllers",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "replicationcontrollers-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ReplicationControllers",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ReplicationControllers",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "resourcequotas-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ResourceQuotas",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ResourceQuotas",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "resourcequotas-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ResourceQuotas",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ResourceQuotas",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "secrets-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Secrets",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Secrets",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "secrets-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Secrets",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Secrets",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "serviceaccounts-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ServiceAccounts",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ServiceAccounts",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "serviceaccounts-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.ServiceAccounts",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "ServiceAccounts",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "services-get": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Services",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Services",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    },
+    "services-list": {
+      "targetType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface",
+      "steps": [
+        {
+          "kind": "constructor",
+          "symbol": "k8s.io/client-go/kubernetes.NewForConfig",
+          "pkgPath": "k8s.io/client-go/kubernetes",
+          "pkgName": "kubernetes",
+          "funcName": "NewForConfig",
+          "args": [
+            {
+              "kind": "seed",
+              "expr": "config",
+              "role": "config",
+              "type": "*k8s.io/client-go/rest.Config"
+            }
+          ],
+          "resultType": "*k8s.io/client-go/kubernetes.Clientset",
+          "returnsError": true
+        },
+        {
+          "kind": "method",
+          "symbol": "*k8s.io/client-go/kubernetes.Clientset.CoreV1",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "CoreV1",
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface",
+          "returnsError": false
+        },
+        {
+          "kind": "method",
+          "symbol": "k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface.Services",
+          "pkgPath": "",
+          "pkgName": "",
+          "funcName": "Services",
+          "args": [
+            {
+              "kind": "fixtureNamespace",
+              "expr": "demo",
+              "role": "namespace",
+              "type": "string"
+            }
+          ],
+          "resultType": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface",
+          "returnsError": false
+        }
+      ],
+      "selection": "unique path (3 steps) from seed policy"
+    }
+  }
+}

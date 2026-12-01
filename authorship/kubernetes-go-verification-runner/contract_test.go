@@ -28,19 +28,19 @@ func loadRealInputs(t *testing.T) ([]byte, []byte, []byte) {
 
 func TestCrossValidateAndDeterministicCodegen(t *testing.T) {
 	mBytes, pBytes, oBytes := loadRealInputs(t)
-	manifest, err := ReadAndCrossValidate(mBytes, pBytes, oBytes, ".")
+	plan, err := ReadAndCrossValidatePlan(mBytes, pBytes, oBytes, ".", DefaultConstructor)
 	if err != nil {
-		t.Fatalf("ReadAndCrossValidate: %v", err)
+		t.Fatalf("ReadAndCrossValidatePlan: %v", err)
 	}
-	if len(manifest.Cases) == 0 {
+	if len(plan.Cases) == 0 {
 		t.Fatal("expected non-empty generated cases")
 	}
 
-	go1, err := GenerateGoCases(manifest)
+	go1, err := GenerateGoCasesFromPlan(plan)
 	if err != nil {
 		t.Fatal(err)
 	}
-	json1, err := GenerateManifestJSON(manifest)
+	json1, err := GenerateManifestJSON(plan.Manifest)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,15 +55,15 @@ func TestCrossValidateAndDeterministicCodegen(t *testing.T) {
 	}
 	pRev, _ := json.Marshal(prov)
 
-	manifest2, err := ReadAndCrossValidate(mBytes, pRev, oBytes, ".")
+	plan2, err := ReadAndCrossValidatePlan(mBytes, pRev, oBytes, ".", DefaultConstructor)
 	if err != nil {
 		t.Fatal(err)
 	}
-	go2, err := GenerateGoCases(manifest2)
+	go2, err := GenerateGoCasesFromPlan(plan2)
 	if err != nil {
 		t.Fatal(err)
 	}
-	json2, err := GenerateManifestJSON(manifest2)
+	json2, err := GenerateManifestJSON(plan2.Manifest)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -201,7 +201,7 @@ func TestAblationAndSyntheticContractAddition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(goSrc), `"widgets-list":`) || !strings.Contains(string(goSrc), `clientset.CoreV1().Widgets("demo").List`) {
+	if !strings.Contains(string(goSrc), `"widgets-list":`) || !strings.Contains(string(goSrc), `c1.Widgets("demo")`) || !strings.Contains(string(goSrc), `c2.List(ctx,`) {
 		t.Fatalf("generated Go source missing synthetic widgets-list case")
 	}
 }

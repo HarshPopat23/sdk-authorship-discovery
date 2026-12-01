@@ -1,8 +1,13 @@
 # Verification report
 
-Branch: `demo/client-go-generated-verification` (branched from upstream `main` at `c2ad63b`).
+Branch: `demo/client-go-construction-chains` (branched from upstream `main` at `0e1287ac716f229fbf4627ef3815807f0e519788`, merged PR #12; independent of unmerged `demo/client-go-typed-arguments`).
 
 ## Summary
+
+- Replaced hardcoded `kubernetes.NewForConfig`, `*kubernetes.Clientset`, and `clientset.CoreV1()` assumptions with [`chaindiscover/`](chaindiscover/), discovering `(*rest.Config) -> *kubernetes.Clientset -> CoreV1Interface -> <ResourceInterface>` from resolved `go/packages` + `go/types`.
+- Updated `invoke/generated_cases.go` callbacks to accept `(ctx context.Context, config *rest.Config)` and handle constructor errors explicitly (`constructionError` vs `sdkSuccess`).
+- Verified `chaindiscover` via synthetic compiled tests (positive chains, error-returning constructors, pointer/value method sets, embedded interfaces, package-name collisions, reordered inputs, ambiguity, cycles, budgets, signature mutation) and a real `apps/v1` `DeploymentInterface` discovery/compile test (`kubernetes.NewForConfig -> AppsV1 -> Deployments("demo")`, compile-verified only; not live Microcks executed).
+- Fixed pre-existing Windows CRLF line-ending comparison in `verify.py` (`test_failed_rerun_removes_stale_evidence`).
 
 - Cross-validated all 32 candidate terminal rules from `kubernetes-go-mapping-generator` (`runtimeconditions.sdk-mapping.yaml` + `provenance.json`) against `k8s.io/client-go v0.36.2` via `go/packages` + `go/types`.
 - Mechanically generated `invoke/generated_cases.go` and `results/cases.json` (verified deterministic across reversed contract order).

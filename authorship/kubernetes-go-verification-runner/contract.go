@@ -13,6 +13,8 @@ import (
 
 	"golang.org/x/tools/go/packages"
 	"gopkg.in/yaml.v3"
+
+	"example.test/rc-client-go-verification-runner/chaindiscover"
 )
 
 const (
@@ -20,6 +22,8 @@ const (
 	ExpectedSDKVersion    = "v0.36.2"
 	ExpectedOpenAPISHA256 = "a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8"
 	ClientsetPkg          = "k8s.io/client-go/kubernetes"
+	RestPkg               = "k8s.io/client-go/rest"
+	DefaultConstructor    = "k8s.io/client-go/kubernetes.NewForConfig"
 	CoreV1TypedPkg        = "k8s.io/client-go/kubernetes/typed/core/v1"
 	CoreV1APIPkg          = "k8s.io/api/core/v1"
 	MetaV1Pkg             = "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -166,7 +170,33 @@ type CaseManifest struct {
 	Cases         []CaseSpec `json:"cases"`
 }
 
+type ResolvedCase struct {
+	Spec  CaseSpec
+	Chain *chaindiscover.ChainPlan
+}
+
+type ChainDiagnostics struct {
+	SeedTypes           []string                            `json:"seedTypes"`
+	ExplicitConstructor string                              `json:"explicitConstructor"`
+	Constructors        []chaindiscover.CandidateRecord     `json:"constructors"`
+	Cases               map[string]*chaindiscover.ChainPlan `json:"cases"`
+}
+
+type ResolvedPlan struct {
+	Manifest    *CaseManifest
+	Cases       []ResolvedCase
+	Diagnostics *ChainDiagnostics
+}
+
 func ReadAndCrossValidate(mappingBytes, provBytes, openAPIBytes []byte, sdkDir string) (*CaseManifest, error) {
+	plan, err := ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes, sdkDir, DefaultConstructor)
+	if err != nil {
+		return nil, err
+	}
+	return plan.Manifest, nil
+}
+
+func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkDir, explicitConstructor string) (*ResolvedPlan, error) {
 	if openAPIBytes != nil {
 		actual := fmt.Sprintf("%x", sha256.Sum256(openAPIBytes))
 		if actual != ExpectedOpenAPISHA256 {
@@ -284,32 +314,41 @@ func ReadAndCrossValidate(mappingBytes, provBytes, openAPIBytes []byte, sdkDir s
 		cases = append(cases, spec)
 	}
 
+	var resolved []ResolvedCase
+	var diag *ChainDiagnostics
 	if sdkDir != "" {
-		if err := validateCasesAgainstSDKTypes(sdkDir, cases); err != nil {
+		var err error
+		resolved, diag, err = validateCasesAndDiscoverChains(sdkDir, cases, explicitConstructor)
+		if err != nil {
 			return nil, err
+		}
+	} else {
+		for _, c := range cases {
+			resolved = append(resolved, ResolvedCase{Spec: c})
 		}
 	}
 
-	return &CaseManifest{
+	manifest := &CaseManifest{
 		SDKModule:     prov.SDKModule,
 		SDKVersion:    prov.SDKVersion,
 		OpenAPISHA256: prov.OpenAPISHA256,
 		ExtensionID:   prov.ExtensionID,
 		Cases:         cases,
-	}, nil
+	}
+	return &ResolvedPlan{Manifest: manifest, Cases: resolved, Diagnostics: diag}, nil
 }
 
-func validateCasesAgainstSDKTypes(sdkDir string, cases []CaseSpec) error {
+func validateCasesAndDiscoverChains(sdkDir string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, error) {
 	cfg := &packages.Config{
 		Dir:  sdkDir,
 		Mode: packages.NeedName | packages.NeedTypes | packages.NeedDeps | packages.NeedImports | packages.NeedModule,
 	}
-	pkgs, err := packages.Load(cfg, ClientsetPkg, CoreV1TypedPkg, CoreV1APIPkg, MetaV1Pkg)
+	pkgs, err := packages.Load(cfg, RestPkg, ClientsetPkg, CoreV1TypedPkg, CoreV1APIPkg, MetaV1Pkg)
 	if err != nil {
-		return fmt.Errorf("load sdk packages: %w", err)
+		return nil, nil, fmt.Errorf("load sdk packages: %w", err)
 	}
 	if len(pkgs) == 0 || packages.PrintErrors(pkgs) > 0 {
-		return fmt.Errorf("sdk package loading failed")
+		return nil, nil, fmt.Errorf("sdk package loading failed")
 	}
 	byPath := map[string]*packages.Package{}
 	modules := map[string]*packages.Module{}
@@ -322,47 +361,63 @@ func validateCasesAgainstSDKTypes(sdkDir string, cases []CaseSpec) error {
 	for _, modPath := range []string{"k8s.io/api", "k8s.io/apimachinery", "k8s.io/client-go"} {
 		mod, ok := modules[modPath]
 		if !ok || mod.Replace != nil || mod.Version != ExpectedSDKVersion {
-			return fmt.Errorf("invalid module %s", modPath)
+			return nil, nil, fmt.Errorf("invalid module %s", modPath)
 		}
 	}
 
+	restPkg := byPath[RestPkg]
 	coreTyped := byPath[CoreV1TypedPkg]
-	if coreTyped == nil || coreTyped.Types == nil {
-		return fmt.Errorf("missing %s", CoreV1TypedPkg)
+	csPkg := byPath[ClientsetPkg]
+	if restPkg == nil || coreTyped == nil || csPkg == nil || restPkg.Types == nil || coreTyped.Types == nil || csPkg.Types == nil {
+		return nil, nil, fmt.Errorf("missing required SDK packages")
 	}
-	coreIfaceObj := coreTyped.Types.Scope().Lookup("CoreV1Interface")
-	if coreIfaceObj == nil {
-		return fmt.Errorf("CoreV1Interface not found")
+	restCfgObj := restPkg.Types.Scope().Lookup("Config")
+	if restCfgObj == nil {
+		return nil, nil, fmt.Errorf("rest.Config not found")
 	}
-	coreIface := coreIfaceObj.Type().Underlying().(*types.Interface)
-	coreIface.Complete()
-	coreMset := types.NewMethodSet(coreIfaceObj.Type())
+	restCfgType := types.NewPointer(restCfgObj.Type())
+	seeds := []chaindiscover.Seed{{Type: restCfgType, Expr: "config", Role: "config"}}
+	searchPkgs := []*packages.Package{csPkg, coreTyped}
 
-	for _, c := range cases {
-		getterSel := coreMset.Lookup(nil, c.Getter)
-		if getterSel == nil {
-			return fmt.Errorf("getter %s not found on CoreV1Interface", c.Getter)
-		}
-		getterSig := getterSel.Type().(*types.Signature)
-		wantParams := 0
-		if c.Scope == "namespaced" {
-			wantParams = 1
-		}
-		if getterSig.Params().Len() != wantParams || getterSig.Results().Len() != 1 {
-			return fmt.Errorf("getter %s signature mismatch for scope %s", c.Getter, c.Scope)
-		}
-		resNamed, ok := types.Unalias(getterSig.Results().At(0).Type()).(*types.Named)
-		if !ok || resNamed.Obj().Name() != c.Interface {
-			return fmt.Errorf("getter %s returns %v, expected %s", c.Getter, getterSig.Results().At(0).Type(), c.Interface)
-		}
-		resIface := resNamed.Underlying().(*types.Interface)
-		resIface.Complete()
-		mSel := types.NewMethodSet(resNamed).Lookup(nil, c.MethodName)
-		if mSel == nil {
-			return fmt.Errorf("method %s.%s not found", c.Interface, c.MethodName)
-		}
+	diag := &ChainDiagnostics{
+		SeedTypes:           []string{restCfgType.String()},
+		ExplicitConstructor: explicitConstructor,
+		Cases:               map[string]*chaindiscover.ChainPlan{},
 	}
-	return nil
+
+	seenCtors := map[string]bool{}
+	resolved := make([]ResolvedCase, 0, len(cases))
+	for _, c := range cases {
+		resObj := coreTyped.Types.Scope().Lookup(c.Interface)
+		if resObj == nil {
+			return nil, nil, fmt.Errorf("target interface %s not found in %s", c.Interface, CoreV1TypedPkg)
+		}
+		resIface, ok := resObj.Type().Underlying().(*types.Interface)
+		if !ok {
+			return nil, nil, fmt.Errorf("%s is not an interface", c.Interface)
+		}
+		resIface.Complete()
+		if types.NewMethodSet(resObj.Type()).Lookup(nil, c.MethodName) == nil {
+			return nil, nil, fmt.Errorf("method %s.%s not found", c.Interface, c.MethodName)
+		}
+
+		pol := chaindiscover.DefaultPolicy()
+		pol.ExplicitConstructor = explicitConstructor
+		pol.FixtureNamespace = c.Namespace
+		plan, err := chaindiscover.DiscoverChain(searchPkgs, seeds, resObj.Type(), c.Scope, c.Getter, pol)
+		if err != nil {
+			return nil, nil, fmt.Errorf("discover chain for %s: %w", c.RuleID, err)
+		}
+		for _, cand := range plan.Candidates {
+			if cand.Kind == "constructor" && !seenCtors[cand.Symbol] {
+				seenCtors[cand.Symbol] = true
+				diag.Constructors = append(diag.Constructors, cand)
+			}
+		}
+		diag.Cases[c.RuleID] = plan
+		resolved = append(resolved, ResolvedCase{Spec: c, Chain: plan})
+	}
+	return resolved, diag, nil
 }
 
 func parseStrictMapping(raw []byte) (Mapping, error) {

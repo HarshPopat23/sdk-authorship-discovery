@@ -15,7 +15,6 @@ import (
 	"strings"
 	"time"
 
-	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 )
 
@@ -51,12 +50,13 @@ func (r *Recorder) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 type Invocation struct {
-	Case             string    `json:"case"`
-	SDKMethod        string    `json:"sdkMethod"`
-	TraceID          string    `json:"traceId"`
-	Requests         []Request `json:"requests"`
-	SDKSuccess       bool      `json:"sdkSuccess"`
-	ResponseVerified bool      `json:"responseVerified"`
+	Case              string    `json:"case"`
+	SDKMethod         string    `json:"sdkMethod"`
+	TraceID           string    `json:"traceId"`
+	Requests          []Request `json:"requests"`
+	ConstructionError bool      `json:"constructionError"`
+	SDKSuccess        bool      `json:"sdkSuccess"`
+	ResponseVerified  bool      `json:"responseVerified"`
 }
 
 func invoke(ctx context.Context, host, service, name string) (Invocation, error) {
@@ -82,15 +82,15 @@ func invoke(ctx context.Context, host, service, name string) (Invocation, error)
 		recorder = &Recorder{Next: next, TraceID: out.TraceID, ParentSpanID: hex.EncodeToString(parentSpan)}
 		return recorder
 	}
-	clientset, err := kubernetes.NewForConfig(config)
-	if err != nil {
-		return out, err
-	}
-	sdkMethod, verified, callErr := fn(ctx, clientset)
+	sdkMethod, constructionErr, verified, callErr := fn(ctx, config)
 	out.SDKMethod = sdkMethod
-	out.SDKSuccess = callErr == nil
-	out.ResponseVerified = verified
+	out.ConstructionError = constructionErr != nil
+	out.SDKSuccess = constructionErr == nil && callErr == nil
+	out.ResponseVerified = constructionErr == nil && verified
 	if recorder == nil {
+		if constructionErr != nil {
+			return out, fmt.Errorf("constructor failed: %w", constructionErr)
+		}
 		return out, errors.New("transport was not constructed")
 	}
 	out.Requests = recorder.Requests
