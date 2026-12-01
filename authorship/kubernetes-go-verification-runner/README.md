@@ -11,8 +11,9 @@ Automatically verifies generated core-v1 `k8s.io/client-go` (`v0.36.2`) `List` a
 - **Authoritative OpenAPI v3 input**: Pinned Kubernetes `v1.36.2` `api__v1_openapi.json` (SHA-256 `a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8`), acquired explicitly via `python prepare.py`.
 - **Generated files** (mechanically emitted by `go run .` using `go/packages`, `go/types`, and `go/format`):
   - [`invoke/generated_cases.go`](invoke/generated_cases.go): Typed constructor and receiver-chain callbacks accepting `(ctx context.Context, config *rest.Config)` (no hardcoded `*kubernetes.Clientset`, `kubernetes.NewForConfig`, or `clientset.CoreV1()`).
-  - [`results/cases.json`](results/cases.json): Deterministic candidate manifest.
+  - [`results/cases.json`](results/cases.json): Deterministic candidate manifest discovered directly from the Go SDK (`DiscoverPlanFromSDK`), or cross-validated when `--mapping`/`--provenance` are passed.
   - [`results/chains.json`](results/chains.json): Discovered construction-chain diagnostics (seed types, explicit constructor policy, selected steps, and excluded candidates).
+  - `.cache/runtimeconditions.sdk-mapping.yaml` (or `--mapping-out`): `RuntimeConditionsSDKMapping` emitted by `verify.py` from live Microcks trace + OpenAPI correlation.
 
 ## Typed construction-chain discovery (`chaindiscover/`)
 

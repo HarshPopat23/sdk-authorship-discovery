@@ -27,9 +27,11 @@ func loadRealInputs(t *testing.T) ([]byte, []byte, []byte) {
 	return mBytes, pBytes, oBytes
 }
 
+const testConstructor = "k8s.io/client-go/kubernetes.NewForConfig"
+
 func TestCrossValidateAndDeterministicCodegen(t *testing.T) {
 	mBytes, pBytes, oBytes := loadRealInputs(t)
-	plan, err := ReadAndCrossValidatePlan(mBytes, pBytes, oBytes, ".", DefaultConstructor)
+	plan, err := ReadAndCrossValidatePlan(mBytes, pBytes, oBytes, ".", testConstructor)
 	if err != nil {
 		t.Fatalf("ReadAndCrossValidatePlan: %v", err)
 	}
@@ -56,7 +58,7 @@ func TestCrossValidateAndDeterministicCodegen(t *testing.T) {
 	}
 	pRev, _ := json.Marshal(prov)
 
-	plan2, err := ReadAndCrossValidatePlan(mBytes, pRev, oBytes, ".", DefaultConstructor)
+	plan2, err := ReadAndCrossValidatePlan(mBytes, pRev, oBytes, ".", testConstructor)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,95 +119,107 @@ func TestAblationAndSyntheticContractAddition(t *testing.T) {
 		t.Fatal("ablation setup failed")
 	}
 
-	// 2. Synthetic contract addition (without editing templates)
-	const coreTypedPkg = "k8s.io/client-go/kubernetes/typed/core/v1"
-	const coreAPIPkg = "k8s.io/api/core/v1"
-	var synthRule Rule
-	synthRule.ID = "widgets-list"
-	synthRule.Match.Method.Receiver = TypeRef{Package: coreTypedPkg, Name: "WidgetInterface"}
-	synthRule.Match.Method.Name = "List"
-	synthRule.Match.Method.ReceiverSurface = "widgets-client"
-	synthRule.Match.Method.ArgumentCount = 2
-	synthRule.Condition = &Condition{
-		Writes: []Write{
-			{Target: "kind", Value: "kubernetes.api"},
-			{Target: "interface.type", Value: "api"},
-			{Target: "interface.operations[]", Value: map[string]any{
-				"verb": "list", "apiGroup": "", "apiVersion": "v1", "resource": "widgets", "scope": "namespaced",
-			}},
-		},
+	// 2. Synthetic contract addition in a non-k8s.io TempDir module (without editing templates)
+	synthDir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(synthDir, "go.mod"), []byte("module example.test/synthsdk\n\ngo 1.26.0\n"), 0644); err != nil {
+		t.Fatal(err)
 	}
-	var synthProducer Rule
-	synthProducer.ID = "widgets-client"
-	synthProducer.Match.Method.Receiver = TypeRef{Package: coreTypedPkg, Name: "CoreV1Interface"}
-	synthProducer.Match.Method.Name = "Widgets"
-	synthProducer.Match.Method.ReceiverSurface = "core-client"
-	synthProducer.Match.Method.ArgumentCount = 1
-	synthProducer.Produces = &Produces{Surface: "widgets-client"}
+	synthGo := `package synthsdk
 
-	var synthContract MatchedContract
-	synthContract.RuleID = "widgets-list"
-	synthContract.SurfaceID = "widgets-client"
-	synthContract.SDK = ProvenanceSDK{
-		GetterName: "Widgets", InterfaceName: "WidgetInterface", Scope: "namespaced",
-		MethodName: "List", Action: "list", ObjectPackage: coreAPIPkg, ObjectName: "Widget",
-	}
-	synthContract.OpenAPI = ProvenanceOpenAPI{
-		HTTPMethod: "GET", Path: "/api/v1/namespaces/{namespace}/widgets",
-		OperationID: "listCoreV1NamespacedWidget", Action: "list", Scope: "namespaced", Resource: "widgets",
-	}
-	synthContract.OpenAPI.GVK.Version = "v1"
-	synthContract.OpenAPI.GVK.Kind = "Widget"
+import (
+	"context"
+	"net/http"
+)
 
-	prov.MatchedContracts = append(prov.MatchedContracts, synthContract)
-	pSynth, _ := json.Marshal(prov)
+type Config struct {
+	Host          string
+	WrapTransport func(http.RoundTripper) http.RoundTripper
+}
 
-	// Append synthetic YAML rules
-	synthYAML := string(mBytes) + `
-    - id: widgets-client
-      match:
-        method:
-          receiver:
-            package: k8s.io/client-go/kubernetes/typed/core/v1
-            name: CoreV1Interface
-          name: Widgets
-          receiverSurface: core-client
-          argumentCount: 1
-      produces:
-        surface: widgets-client
-    - id: widgets-list
-      match:
-        method:
-          receiver:
-            package: k8s.io/client-go/kubernetes/typed/core/v1
-            name: WidgetInterface
-          name: List
-          receiverSurface: widgets-client
-          argumentCount: 2
-      condition:
-        writes:
-            - target: kind
-              value: kubernetes.api
-            - target: interface.type
-              value: api
-            - target: interface.operations[]
-              value:
-                verb: list
-                apiGroup: ""
-                apiVersion: v1
-                resource: widgets
-                scope: namespaced
+type ListOptions struct{}
+type Widget struct{ Name string }
+type WidgetList struct{ Items []Widget }
+type WidgetInterface interface {
+	List(ctx context.Context, opts ListOptions) (*WidgetList, error)
+}
+type GroupInterface interface {
+	Widgets(ns string) WidgetInterface
+}
+type Client struct{}
+
+func NewClient(cfg *Config) (*Client, error) { return &Client{}, nil }
+func (*Client) CoreV1() GroupInterface      { return nil }
 `
-	manifest, err := ReadAndCrossValidate([]byte(synthYAML), pSynth, oBytes, "")
+	if err := os.WriteFile(filepath.Join(synthDir, "sdk.go"), []byte(synthGo), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	synthYAML := `apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1
+kind: RuntimeConditionsSDKMapping
+metadata:
+  name: synthsdk.kubernetes-api
+  version: 0.1.0
+sdk:
+  ecosystem: go
+  package: example.test/synthsdk
+  language: go
+extension:
+  id: https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml
+rules:
+  - id: core-client
+    match:
+      method:
+        receiver: { package: example.test/synthsdk, name: Client, pointer: true }
+        name: CoreV1
+        root: true
+        argumentCount: 0
+    produces: { surface: core-client }
+  - id: widgets-client
+    match:
+      method:
+        receiver: { package: example.test/synthsdk, name: GroupInterface }
+        name: Widgets
+        receiverSurface: core-client
+        argumentCount: 1
+    produces: { surface: widgets-client }
+  - id: widgets-list
+    match:
+      method:
+        receiver: { package: example.test/synthsdk, name: WidgetInterface }
+        name: List
+        receiverSurface: widgets-client
+        argumentCount: 2
+    condition:
+      writes:
+        - { target: kind, value: kubernetes.api }
+        - { target: interface.type, value: api }
+        - target: interface.operations[]
+          value: { verb: list, apiGroup: "", apiVersion: v1, resource: widgets, scope: namespaced }
+`
+	synthProv := Provenance{
+		SDKModule:     "example.test/synthsdk",
+		SDKVersion:    "local",
+		OpenAPISHA256: ExpectedOpenAPISHA256,
+		ExtensionID:   "https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
+		MatchedContracts: []MatchedContract{{
+			RuleID:    "widgets-list",
+			SurfaceID: "widgets-client",
+			SDK:       ProvenanceSDK{GetterName: "Widgets", InterfaceName: "WidgetInterface", Scope: "namespaced", MethodName: "List", Action: "list", ObjectPackage: "example.test/synthsdk", ObjectName: "Widget"},
+			OpenAPI:   ProvenanceOpenAPI{HTTPMethod: "GET", Path: "/api/v1/namespaces/{namespace}/widgets", OperationID: "listCoreV1NamespacedWidget", Action: "list", Scope: "namespaced", Resource: "widgets"},
+		}},
+	}
+	pSynth, _ := json.Marshal(synthProv)
+
+	plan, err := ReadAndCrossValidatePlan([]byte(synthYAML), pSynth, oBytes, synthDir, "")
 	if err != nil {
 		t.Fatalf("synthetic contract validation failed: %v", err)
 	}
-	goSrc, err := GenerateGoCases(manifest)
+	goSrc, err := GenerateGoCasesFromPlan(plan)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(goSrc), `"widgets-list":`) || !strings.Contains(string(goSrc), `c1.Widgets("demo")`) || !strings.Contains(string(goSrc), `c2.List(ctx,`) {
-		t.Fatalf("generated Go source missing synthetic widgets-list case")
+		t.Fatalf("generated Go source missing synthetic widgets-list case:\n%s", string(goSrc))
 	}
 }
 
@@ -347,8 +361,8 @@ rules:
           value: { verb: get, apiGroup: apps, apiVersion: v1, resource: deployments, scope: namespaced }
 `
 	prov := Provenance{
-		SDKModule:     ExpectedSDKModule,
-		SDKVersion:    ExpectedSDKVersion,
+		SDKModule:     "k8s.io/client-go",
+		SDKVersion:    "v0.36.2",
 		OpenAPISHA256: ExpectedOpenAPISHA256,
 		ExtensionID:   "https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
 		MatchedContracts: []MatchedContract{
@@ -374,7 +388,7 @@ rules:
 	}
 	pBytes, _ := json.Marshal(prov)
 
-	plan, err := ReadAndCrossValidatePlan([]byte(multiYAML), pBytes, nil, ".", DefaultConstructor)
+	plan, err := ReadAndCrossValidatePlan([]byte(multiYAML), pBytes, nil, ".", testConstructor)
 	if err != nil {
 		t.Fatalf("ReadAndCrossValidatePlan multi-group: %v", err)
 	}
@@ -426,5 +440,41 @@ rules:
 	cmd.Dir = compileDir
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("compiled multi-group generated cases failed: %v\n%s", err, out)
+	}
+}
+
+func TestDiscoverPlanFromSDKWithoutMapping(t *testing.T) {
+	plan, err := DiscoverPlanFromSDK(
+		[]byte(`{"openapi":"3.0.0"}`),
+		".",
+		[]string{
+			"k8s.io/client-go/kubernetes",
+			"k8s.io/client-go/kubernetes/typed/core/v1",
+			"k8s.io/client-go/kubernetes/typed/apps/v1",
+		},
+		testConstructor,
+		"https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
+	)
+	if err != nil {
+		t.Fatalf("DiscoverPlanFromSDK: %v", err)
+	}
+	if len(plan.Cases) < 34 {
+		t.Fatalf("expected core/v1 (32) + apps/v1 cases, got %d", len(plan.Cases))
+	}
+	seen := map[string]bool{}
+	for _, rc := range plan.Cases {
+		seen[rc.Spec.RuleID] = true
+	}
+	for _, want := range []string{"pods-list", "configmaps-get", "deployments-list", "deployments-get"} {
+		if !seen[want] {
+			t.Fatalf("missing SDK-discovered case %q", want)
+		}
+	}
+	goSrc, err := GenerateGoCasesFromPlan(plan)
+	if err != nil {
+		t.Fatalf("GenerateGoCasesFromPlan: %v", err)
+	}
+	if !strings.Contains(string(goSrc), `"pods-list":`) || !strings.Contains(string(goSrc), `"deployments-list":`) {
+		t.Fatalf("generated Go source missing expected discovered cases")
 	}
 }

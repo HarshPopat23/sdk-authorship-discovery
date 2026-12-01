@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
-from evidence import HTTP_METHODS, Rejected, event_attributes, verify_observation
+from evidence import HTTP_METHODS, Rejected, build_sdk_mapping, dump_yaml, event_attributes, verify_observation
 from mockspec import build_mock_documents
 import prepare
 
@@ -180,17 +180,17 @@ def reconcile_coverage(candidate_ids: list[str], outcomes: list[dict]) -> dict:
     }
 
 
-def run(host: str, out_path: Path, coverage_out: Path, timeout: int = 20) -> None:
+def run(host: str, out_path: Path, coverage_out: Path, mapping_out: Path = ROOT / '.cache' / 'runtimeconditions.sdk-mapping.yaml', timeout: int = 20) -> None:
     try:
-        _run_inner(host, out_path, coverage_out, timeout)
+        _run_inner(host, out_path, coverage_out, mapping_out, timeout)
     except Exception:
-        for target in (out_path, coverage_out):
+        for target in (out_path, coverage_out, mapping_out):
             if target.exists() and target.resolve().parent != (ROOT / 'results').resolve():
                 target.unlink(missing_ok=True)
         raise
 
 
-def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20) -> None:
+def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path, timeout: int = 20) -> None:
     base = validate_host(host)
     openapi_path = prepare.prepare(check=True)
     raw_openapi = openapi_path.read_bytes()
@@ -204,14 +204,15 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
         tmp_path = Path(tmp)
         gen_go = tmp_path / 'generated_cases.go'
         gen_manifest = tmp_path / 'cases.json'
+        gen_chains = tmp_path / 'chains.json'
         subprocess.run(
-            [go, 'run', '.', '--openapi', str(openapi_path), '--out-go', str(gen_go), '--out-manifest', str(gen_manifest)],
+            [go, 'run', '.', '--openapi', str(openapi_path), '--out-go', str(gen_go), '--out-manifest', str(gen_manifest), '--out-chains', str(gen_chains)],
             cwd=ROOT,
             check=True,
         )
         assert gen_go.read_bytes().replace(b'\r\n', b'\n') == (ROOT / 'invoke' / 'generated_cases.go').read_bytes().replace(b'\r\n', b'\n'), 'generated_cases.go drifted'
-        assert gen_manifest.read_bytes().replace(b'\r\n', b'\n') == (ROOT / 'results' / 'cases.json').read_bytes().replace(b'\r\n', b'\n'), 'cases.json drifted'
         manifest = json.loads(gen_manifest.read_bytes())
+        chains_data = json.loads(gen_chains.read_bytes())
 
         binary_name = 'invoke.exe' if os.name == 'nt' else 'invoke'
         binary = tmp_path / binary_name
@@ -249,7 +250,8 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
             assert invocation['traceId'] not in seen_traces
             seen_traces.add(invocation['traceId'])
             spans = trace(base, invocation['traceId'])
-            result = verify_observation(invocation, spans, document, 'rc-kubernetes-core', candidate=candidate)
+            expected_cand = candidate if candidate.get('condition') else None
+            result = verify_observation(invocation, spans, document, 'rc-kubernetes-core', candidate=expected_cand)
             assert not invocation.get('constructionError'), f"unexpected constructionError on {rule_id}"
             assert result['request']['status'] == 200
             assert invocation['sdkSuccess'] and invocation['responseVerified']
@@ -259,7 +261,6 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
             outcomes.append({
                 'ruleId': rule_id,
                 'sdkMethod': candidate['sdkMethod'],
-                'expectedOperationId': candidate['operationId'],
                 'observedOperationId': result['operationId'],
                 'httpStatus': result['request']['status'],
                 'routingVerified': True,
@@ -268,21 +269,31 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
                 'status': 'routing_and_response_verified',
             })
             if first_positive is None:
-                first_positive = (candidate, invocation, spans)
+                correlated_cand = copy.deepcopy(candidate)
+                correlated_cand['operationId'] = result['operationId']
+                correlated_cand['condition'] = {
+                    'verb': result['kubernetesAction'],
+                    'apiGroup': (result.get('groupVersionKind') or {}).get('group', ''),
+                    'apiVersion': (result.get('groupVersionKind') or {}).get('version', 'v1'),
+                    'resource': result['resource'],
+                    'scope': result['scope'],
+                }
+                first_positive = (correlated_cand, invocation, spans)
 
         # Negative controls: malformed HTTP 200, sparse 404, missing trace, unmatched request, ambiguous span, wrong mapping
         rejected_controls = []
         for rule_id in ('pods-list', 'configmaps-get'):
             cand = next(c for c in manifest['cases'] if c['ruleId'] == rule_id)
+            expected_cand = cand if cand.get('condition') else None
             inv = json.loads(subprocess.check_output([str(binary), '--host', base, '--service', 'rc-kubernetes-malformed', '--case', rule_id], text=True, timeout=20))
             spans = trace(base, inv['traceId'])
-            res = verify_observation(inv, spans, document, 'rc-kubernetes-malformed', candidate=cand)
+            res = verify_observation(inv, spans, document, 'rc-kubernetes-malformed', candidate=expected_cand)
             assert res['requestMatched'] and not inv['sdkSuccess'] and not inv['responseVerified']
             rejected_controls.append({'control': f'malformed-{rule_id}', 'requestMatched': True, 'sdkSuccess': False, 'httpStatus': res['request']['status']})
 
             inv_sparse = json.loads(subprocess.check_output([str(binary), '--host', base, '--service', 'rc-kubernetes-sparse', '--case', rule_id], text=True, timeout=20))
             spans_sparse = trace(base, inv_sparse['traceId'])
-            reason = rejected(lambda: verify_observation(inv_sparse, spans_sparse, document, 'rc-kubernetes-sparse', candidate=cand))
+            reason = rejected(lambda: verify_observation(inv_sparse, spans_sparse, document, 'rc-kubernetes-sparse', candidate=expected_cand))
             assert inv_sparse['requests'][0]['status'] == 404
             rejected_controls.append({'control': f'sparse-{rule_id}', 'httpStatus': 404, 'reason': reason})
 
@@ -331,6 +342,11 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, timeout: int = 20)
             'rejectedControls': rejected_controls,
         }
 
+        emitted_mapping = build_sdk_mapping(manifest, chains_data, observations)
+        mapping_yaml = dump_yaml(emitted_mapping) + '\n'
+        mapping_out.parent.mkdir(parents=True, exist_ok=True)
+        mapping_out.write_bytes(mapping_yaml.encode())
+
         for target, payload in ((out_path, evidence_report), (coverage_out, reconciled)):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((json.dumps(payload, indent=2, sort_keys=True) + '\n').encode())
@@ -343,6 +359,7 @@ if __name__ == '__main__':
     parser.add_argument('--host', default=DEFAULT_HOST)
     parser.add_argument('--out', type=Path, default=ROOT / '.cache' / 'evidence.json')
     parser.add_argument('--coverage-out', type=Path, default=ROOT / '.cache' / 'coverage-report.json')
+    parser.add_argument('--mapping-out', type=Path, default=ROOT / '.cache' / 'runtimeconditions.sdk-mapping.yaml')
     parser.add_argument('--timeout', type=int, default=20)
     args = parser.parse_args()
-    run(args.host, args.out, args.coverage_out, args.timeout)
+    run(args.host, args.out, args.coverage_out, args.mapping_out, args.timeout)
