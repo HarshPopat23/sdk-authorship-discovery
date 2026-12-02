@@ -11,39 +11,6 @@ import (
 	"example.test/rc-client-go-verification-runner/chaindiscover"
 )
 
-func GenerateGoCases(manifest *CaseManifest) ([]byte, error) {
-	const metaPkg = "k8s.io/apimachinery/pkg/apis/meta/v1"
-	resolved := make([]ResolvedCase, 0, len(manifest.Cases))
-	for _, c := range manifest.Cases {
-		var getterArgs []chaindiscover.ArgBinding
-		if c.Scope == "namespaced" {
-			getterArgs = []chaindiscover.ArgBinding{{Kind: "fixtureNamespace", Expr: c.Namespace, Role: "namespace", Type: "string"}}
-		}
-		termArgs := []TerminalArg{{Kind: "context"}}
-		if c.MethodName == "List" {
-			termArgs = append(termArgs, TerminalArg{Kind: "emptyComposite", TypeRef: NamedTypeRef{PkgPath: metaPkg, PkgName: "metav1", TypeName: "ListOptions"}})
-		} else {
-			termArgs = append(termArgs, TerminalArg{Kind: "fixtureName"}, TerminalArg{Kind: "emptyComposite", TypeRef: NamedTypeRef{PkgPath: metaPkg, PkgName: "metav1", TypeName: "GetOptions"}})
-		}
-		resolved = append(resolved, ResolvedCase{
-			Spec: c,
-			Chain: &chaindiscover.ChainPlan{
-				Steps: []chaindiscover.Step{
-					{Kind: "constructor", PkgPath: "k8s.io/client-go/kubernetes", PkgName: "kubernetes", FuncName: "NewForConfig", Args: []chaindiscover.ArgBinding{{Kind: "seed", Expr: "config"}}, ReturnsErr: true},
-					{Kind: "method", FuncName: "CoreV1"},
-					{Kind: "method", FuncName: c.Getter, Args: getterArgs},
-				},
-			},
-			TerminalArgs: termArgs,
-		})
-	}
-	return GenerateGoCasesFromPlan(&ResolvedPlan{
-		Manifest: manifest,
-		SeedType: NamedTypeRef{PkgPath: "k8s.io/client-go/rest", PkgName: "rest", TypeName: "Config"},
-		Cases:    resolved,
-	})
-}
-
 func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	if plan.SeedType.PkgPath == "" || plan.SeedType.TypeName == "" {
 		return nil, fmt.Errorf("missing resolved seed type in plan")

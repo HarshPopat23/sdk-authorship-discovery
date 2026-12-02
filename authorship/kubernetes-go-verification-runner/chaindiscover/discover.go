@@ -69,14 +69,7 @@ type ChainPlan struct {
 	Candidates []CandidateRecord `json:"-"`
 }
 
-func DiscoverChain(
-	pkgs []*packages.Package,
-	seeds []Seed,
-	targetReceiver types.Type,
-	targetScope string,
-	expectedGetter string,
-	policy Policy,
-) (*ChainPlan, error) {
+func normalizePolicy(policy Policy) Policy {
 	def := DefaultPolicy()
 	if policy.MaxDepth <= 0 {
 		policy.MaxDepth = def.MaxDepth
@@ -90,15 +83,18 @@ func DiscoverChain(
 	if policy.MaxPaths <= 0 {
 		policy.MaxPaths = def.MaxPaths
 	}
-	if targetReceiver == nil {
-		return nil, fmt.Errorf("nil target receiver type")
+	if policy.FixtureNamespace == "" {
+		policy.FixtureNamespace = def.FixtureNamespace
 	}
+	return policy
+}
 
+func selectConstructors(pkgs []*packages.Package, seeds []Seed, policy Policy) ([]Step, []CandidateRecord, error) {
 	sortedPkgs := append([]*packages.Package(nil), pkgs...)
 	sort.Slice(sortedPkgs, func(i, j int) bool { return sortedPkgs[i].PkgPath < sortedPkgs[j].PkgPath })
 
 	var candidates []CandidateRecord
-	var approvedConstructors []Step
+	var approved []Step
 
 	for _, p := range sortedPkgs {
 		if p == nil || p.Types == nil || p.Types.Scope() == nil {
@@ -132,7 +128,7 @@ func DiscoverChain(
 				continue
 			}
 			candidates = append(candidates, CandidateRecord{Kind: "constructor", Symbol: symbol, Approved: true})
-			approvedConstructors = append(approvedConstructors, Step{
+			approved = append(approved, Step{
 				Kind:       "constructor",
 				Symbol:     symbol,
 				PkgPath:    p.PkgPath,
@@ -146,43 +142,58 @@ func DiscoverChain(
 		}
 	}
 
-	if len(approvedConstructors) == 0 {
-		return &ChainPlan{TargetType: targetReceiver.String(), Candidates: candidates},
-			fmt.Errorf("no approved constructor found for target %s from available seeds", targetReceiver)
+	if len(approved) == 0 {
+		return nil, candidates, fmt.Errorf("no approved constructor found from available seeds")
 	}
-
 	if policy.ExplicitConstructor != "" {
 		var filtered []Step
-		for _, c := range approvedConstructors {
+		for _, c := range approved {
 			if c.Symbol == policy.ExplicitConstructor {
 				filtered = append(filtered, c)
 			}
 		}
 		if len(filtered) != 1 {
-			return &ChainPlan{TargetType: targetReceiver.String(), Candidates: candidates},
-				fmt.Errorf("explicit constructor %q not uniquely found among approved constructors", policy.ExplicitConstructor)
+			return nil, candidates, fmt.Errorf("explicit constructor %q not uniquely found among approved constructors", policy.ExplicitConstructor)
 		}
-		approvedConstructors = filtered
-	} else if len(approvedConstructors) > 1 {
-		if policy.PreferErrorReturning {
-			var errOnly []Step
-			for _, c := range approvedConstructors {
-				if c.ReturnsErr {
-					errOnly = append(errOnly, c)
-				}
-			}
-			if len(errOnly) == 1 {
-				approvedConstructors = errOnly
+		return filtered, candidates, nil
+	}
+	if len(approved) > 1 && policy.PreferErrorReturning {
+		var errOnly []Step
+		for _, c := range approved {
+			if c.ReturnsErr {
+				errOnly = append(errOnly, c)
 			}
 		}
-		if len(approvedConstructors) > 1 {
-			syms := make([]string, len(approvedConstructors))
-			for i, c := range approvedConstructors {
-				syms[i] = c.Symbol
-			}
-			return &ChainPlan{TargetType: targetReceiver.String(), Candidates: candidates},
-				fmt.Errorf("ambiguous approved constructors (%d): %s", len(syms), strings.Join(syms, ", "))
+		if len(errOnly) == 1 {
+			return errOnly, candidates, nil
 		}
+	}
+	if len(approved) > 1 {
+		syms := make([]string, len(approved))
+		for i, c := range approved {
+			syms[i] = c.Symbol
+		}
+		return nil, candidates, fmt.Errorf("ambiguous approved constructors (%d): %s", len(syms), strings.Join(syms, ", "))
+	}
+	return approved, candidates, nil
+}
+
+func DiscoverChain(
+	pkgs []*packages.Package,
+	seeds []Seed,
+	targetReceiver types.Type,
+	targetScope string,
+	expectedGetter string,
+	policy Policy,
+) (*ChainPlan, error) {
+	policy = normalizePolicy(policy)
+	if targetReceiver == nil {
+		return nil, fmt.Errorf("nil target receiver type")
+	}
+
+	approvedConstructors, candidates, err := selectConstructors(pkgs, seeds, policy)
+	if err != nil {
+		return &ChainPlan{TargetType: targetReceiver.String(), Candidates: candidates}, err
 	}
 
 	// Breadth-first search over producer method chains from approved constructor(s) to targetReceiver.
@@ -343,6 +354,142 @@ func DiscoverChain(
 		Selection:  fmt.Sprintf("unique path (%d steps) from seed policy", len(validPaths[0])),
 		Candidates: candidates,
 	}, nil
+}
+
+// DiscoverSDKTargets walks reachable producer chains from approved constructor(s)
+// within scopePkgs and returns one ChainPlan per discovered interface target.
+func DiscoverSDKTargets(
+	pkgs []*packages.Package,
+	scopePkgs map[string]bool,
+	seeds []Seed,
+	policy Policy,
+) ([]*ChainPlan, []CandidateRecord, error) {
+	policy = normalizePolicy(policy)
+	approvedConstructors, candidates, err := selectConstructors(pkgs, seeds, policy)
+	if err != nil {
+		return nil, candidates, err
+	}
+
+	type queueItem struct {
+		curType types.Type
+		path    []Step
+		active  map[types.Type]bool
+	}
+	var queue []queueItem
+	for _, ctor := range approvedConstructors {
+		queue = append(queue, queueItem{
+			curType: ctor.ResTypeObj,
+			path:    []Step{ctor},
+			active:  map[types.Type]bool{},
+		})
+	}
+
+	var plans []*ChainPlan
+	nodes := 0
+	edges := 0
+	for len(queue) > 0 {
+		item := queue[0]
+		queue = queue[1:]
+		nodes++
+		if nodes > policy.MaxNodes || len(item.path) > policy.MaxDepth {
+			break
+		}
+		if len(item.path) >= 2 && isInterfaceType(item.curType) && scopePkgs[typePkgPath(item.curType)] {
+			plans = append(plans, &ChainPlan{
+				TargetType: item.curType.String(),
+				Steps:      item.path,
+				Selection:  fmt.Sprintf("discovered SDK path (%d steps)", len(item.path)),
+				Candidates: candidates,
+			})
+		}
+		if len(item.path) == policy.MaxDepth {
+			continue
+		}
+		canon := types.Unalias(item.curType)
+		if item.active[canon] {
+			continue
+		}
+		nextActive := make(map[types.Type]bool, len(item.active)+1)
+		for k, v := range item.active {
+			nextActive[k] = v
+		}
+		nextActive[canon] = true
+
+		completeIfInterface(item.curType)
+		mset := types.NewMethodSet(item.curType)
+		var methodNames []string
+		selections := map[string]*types.Selection{}
+		for i := 0; i < mset.Len(); i++ {
+			sel := mset.At(i)
+			methodNames = append(methodNames, sel.Obj().Name())
+			selections[sel.Obj().Name()] = sel
+		}
+		sort.Strings(methodNames)
+
+		for _, mName := range methodNames {
+			edges++
+			if edges > policy.MaxEdges {
+				return plans, candidates, nil
+			}
+			sel := selections[mName]
+			fn, ok := sel.Obj().(*types.Func)
+			if !ok || !fn.Exported() {
+				continue
+			}
+			sig, ok := sel.Type().(*types.Signature)
+			if !ok {
+				continue
+			}
+			resType, retErr, reason := classifyCallableResult(sig)
+			if reason != "" || !isExportedType(resType) || !scopePkgs[typePkgPath(resType)] {
+				continue
+			}
+			var args []ArgBinding
+			if sig.Params().Len() == 1 && types.Identical(types.Unalias(sig.Params().At(0).Type()), types.Typ[types.String]) {
+				args = []ArgBinding{{
+					Kind: "fixtureNamespace",
+					Expr: policy.FixtureNamespace,
+					Role: "namespace",
+					Type: "string",
+				}}
+			} else {
+				args, reason = bindConstructorParams(sig, seeds)
+				if reason != "" {
+					continue
+				}
+			}
+			step := Step{
+				Kind:       "method",
+				Symbol:     fmt.Sprintf("%s.%s", item.curType.String(), mName),
+				FuncName:   mName,
+				Args:       args,
+				ResultType: resType.String(),
+				ReturnsErr: retErr,
+				ResTypeObj: resType,
+			}
+			nextPath := make([]Step, len(item.path)+1)
+			copy(nextPath, item.path)
+			nextPath[len(item.path)] = step
+			queue = append(queue, queueItem{curType: resType, path: nextPath, active: nextActive})
+		}
+	}
+	return plans, candidates, nil
+}
+
+func isInterfaceType(t types.Type) bool {
+	_, ok := types.Unalias(t).Underlying().(*types.Interface)
+	return ok
+}
+
+func typePkgPath(t types.Type) string {
+	u := types.Unalias(t)
+	if ptr, ok := u.(*types.Pointer); ok {
+		u = types.Unalias(ptr.Elem())
+	}
+	if named, ok := u.(*types.Named); ok && named.Obj().Pkg() != nil {
+		return named.Obj().Pkg().Path()
+	}
+	return ""
 }
 
 // classifyCallableResult checks whether a constructor or producer method can be

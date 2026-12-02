@@ -20,10 +20,7 @@ import (
 )
 
 const (
-	ExpectedSDKModule     = "k8s.io/client-go"
-	ExpectedSDKVersion    = "v0.36.2"
 	ExpectedOpenAPISHA256 = "a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8"
-	DefaultConstructor    = "k8s.io/client-go/kubernetes.NewForConfig"
 	FixtureNamespace      = "demo"
 	FixtureObjectName     = "fixture-item"
 )
@@ -143,21 +140,21 @@ type ConditionOp struct {
 }
 
 type CaseSpec struct {
-	RuleID       string      `json:"ruleId"`
-	SDKMethod    string      `json:"sdkMethod"`
-	Getter       string      `json:"getter"`
-	InterfacePkg string      `json:"interfacePkg,omitempty"`
-	Interface    string      `json:"interface"`
-	Scope        string      `json:"scope"`
-	Verb         string      `json:"verb"`
-	MethodName   string      `json:"methodName"`
-	Resource     string      `json:"resource"`
-	ObjectName   string      `json:"objectName"`
-	OperationID  string      `json:"operationId"`
-	OpenAPIPath  string      `json:"openapiPath"`
-	Namespace    string      `json:"namespace,omitempty"`
-	FixtureName  string      `json:"fixtureName,omitempty"`
-	Condition    ConditionOp `json:"condition"`
+	RuleID       string       `json:"ruleId"`
+	SDKMethod    string       `json:"sdkMethod"`
+	Getter       string       `json:"getter"`
+	InterfacePkg string       `json:"interfacePkg,omitempty"`
+	Interface    string       `json:"interface"`
+	Scope        string       `json:"scope"`
+	Verb         string       `json:"verb,omitempty"`
+	MethodName   string       `json:"methodName"`
+	Resource     string       `json:"resource,omitempty"`
+	ObjectName   string       `json:"objectName,omitempty"`
+	OperationID  string       `json:"operationId,omitempty"`
+	OpenAPIPath  string       `json:"openapiPath,omitempty"`
+	Namespace    string       `json:"namespace,omitempty"`
+	FixtureName  string       `json:"fixtureName,omitempty"`
+	Condition    *ConditionOp `json:"condition,omitempty"`
 }
 
 type CaseManifest struct {
@@ -200,7 +197,7 @@ type ResolvedPlan struct {
 }
 
 func ReadAndCrossValidate(mappingBytes, provBytes, openAPIBytes []byte, sdkDir string) (*CaseManifest, error) {
-	plan, err := ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes, sdkDir, DefaultConstructor)
+	plan, err := ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes, sdkDir, "")
 	if err != nil {
 		return nil, err
 	}
@@ -224,11 +221,11 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 		return nil, fmt.Errorf("parse provenance.json: %w", err)
 	}
 
-	if prov.SDKModule != ExpectedSDKModule || m.SDK.Package != prov.SDKModule {
+	if prov.SDKModule == "" || m.SDK.Package != prov.SDKModule {
 		return nil, fmt.Errorf("SDK module mismatch: mapping=%q provenance=%q", m.SDK.Package, prov.SDKModule)
 	}
-	if prov.SDKVersion != ExpectedSDKVersion {
-		return nil, fmt.Errorf("unexpected SDK version %q != %q", prov.SDKVersion, ExpectedSDKVersion)
+	if prov.SDKVersion == "" {
+		return nil, fmt.Errorf("missing provenance SDK version")
 	}
 	if prov.OpenAPISHA256 != ExpectedOpenAPISHA256 {
 		return nil, fmt.Errorf("provenance openapiSha256 %q != %q", prov.OpenAPISHA256, ExpectedOpenAPISHA256)
@@ -315,7 +312,7 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 			ObjectName:   c.SDK.ObjectName,
 			OperationID:  c.OpenAPI.OperationID,
 			OpenAPIPath:  c.OpenAPI.Path,
-			Condition:    condOp,
+			Condition:    &condOp,
 		}
 		if c.SDK.Scope == "namespaced" {
 			spec.Namespace = FixtureNamespace
@@ -332,7 +329,7 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 	if sdkDir != "" {
 		var err error
 		loadPkgs := collectMappingPackages(m)
-		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, loadPkgs, cases, explicitConstructor)
+		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, prov.SDKVersion, loadPkgs, cases, explicitConstructor)
 		if err != nil {
 			return nil, err
 		}
@@ -372,7 +369,7 @@ func collectMappingPackages(m Mapping) []string {
 	return out
 }
 
-func validateCasesAndDiscoverChains(sdkDir, sdkModule string, loadPkgs []string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
+func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string, loadPkgs []string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
 	if len(loadPkgs) == 0 {
 		return nil, nil, NamedTypeRef{}, fmt.Errorf("no SDK packages declared in mapping")
 	}
@@ -395,10 +392,16 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule string, loadPkgs []string,
 			modules[p.Module.Path] = p.Module
 		}
 	})
-	for _, modPath := range []string{"k8s.io/api", "k8s.io/apimachinery", sdkModule} {
-		mod, ok := modules[modPath]
-		if !ok || mod.Replace != nil || mod.Version != ExpectedSDKVersion {
-			return nil, nil, NamedTypeRef{}, fmt.Errorf("invalid module %s", modPath)
+	mod, ok := modules[sdkModule]
+	if !ok || mod.Replace != nil {
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("invalid module %s", sdkModule)
+	}
+	if !mod.Main && mod.Version != expectedSDKVersion {
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("module %s version %q != %q", sdkModule, mod.Version, expectedSDKVersion)
+	}
+	for modPath, m := range modules {
+		if m.Replace != nil {
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("module %s uses unsupported replace directive", modPath)
 		}
 	}
 
@@ -583,6 +586,214 @@ func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
 		return nil, fmt.Errorf("unsupported terminal param %d (%s)", i, pt)
 	}
 	return args, nil
+}
+
+// DiscoverPlanFromSDK discovers invocation cases directly from a Go SDK module
+// without requiring a pre-authored mapping or provenance file.
+func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, explicitConstructor, extensionID string) (*ResolvedPlan, error) {
+	var openAPISHA string
+	if openAPIBytes != nil {
+		openAPISHA = fmt.Sprintf("%x", sha256.Sum256(openAPIBytes))
+	}
+	if len(sdkPkgs) == 0 {
+		return nil, fmt.Errorf("no SDK packages specified")
+	}
+
+	cfg := &packages.Config{
+		Dir:  sdkDir,
+		Mode: packages.NeedName | packages.NeedTypes | packages.NeedDeps | packages.NeedImports | packages.NeedModule,
+	}
+	pkgs, err := packages.Load(cfg, sdkPkgs...)
+	if err != nil {
+		return nil, fmt.Errorf("load sdk packages: %w", err)
+	}
+	if len(pkgs) == 0 || packages.PrintErrors(pkgs) > 0 {
+		return nil, fmt.Errorf("sdk package loading failed")
+	}
+
+	byPath := map[string]*packages.Package{}
+	modules := map[string]*packages.Module{}
+	packages.Visit(pkgs, nil, func(p *packages.Package) {
+		byPath[p.PkgPath] = p
+		if p.Module != nil {
+			modules[p.Module.Path] = p.Module
+		}
+	})
+	for modPath, m := range modules {
+		if m.Replace != nil {
+			return nil, fmt.Errorf("module %s uses unsupported replace directive", modPath)
+		}
+	}
+
+	var sdkModule, sdkVersion string
+	if pkgs[0].Module != nil {
+		sdkModule = pkgs[0].Module.Path
+		sdkVersion = pkgs[0].Module.Version
+		if sdkVersion == "" {
+			sdkVersion = "local"
+		}
+	} else {
+		sdkModule = pkgs[0].PkgPath
+		sdkVersion = "local"
+	}
+
+	seedType, seedRef, err := findHTTPConfigSeed(byPath, sdkModule)
+	if err != nil {
+		return nil, err
+	}
+	seeds := []chaindiscover.Seed{{Type: seedType, Expr: "config", Role: "config"}}
+
+	scopePkgs := map[string]bool{}
+	var searchPkgs []*packages.Package
+	for _, pkgPath := range sdkPkgs {
+		if p := byPath[pkgPath]; p != nil && p.Types != nil {
+			scopePkgs[p.PkgPath] = true
+			searchPkgs = append(searchPkgs, p)
+		}
+	}
+
+	pol := chaindiscover.DefaultPolicy()
+	pol.ExplicitConstructor = explicitConstructor
+	pol.FixtureNamespace = FixtureNamespace
+	targetPlans, ctors, err := chaindiscover.DiscoverSDKTargets(searchPkgs, scopePkgs, seeds, pol)
+	if err != nil {
+		return nil, err
+	}
+
+	diag := &ChainDiagnostics{
+		SeedTypes:           []string{seedType.String()},
+		ExplicitConstructor: explicitConstructor,
+		Constructors:        ctors,
+		Cases:               map[string]*chaindiscover.ChainPlan{},
+	}
+
+	var resolved []ResolvedCase
+	seenRuleIDs := map[string]bool{}
+	for _, plan := range targetPlans {
+		lastStep := plan.Steps[len(plan.Steps)-1]
+		resType := lastStep.ResTypeObj
+		named, ok := types.Unalias(resType).(*types.Named)
+		if !ok || named.Obj().Pkg() == nil {
+			continue
+		}
+		iface, ok := named.Underlying().(*types.Interface)
+		if !ok {
+			continue
+		}
+		iface.Complete()
+
+		scope := "cluster"
+		var ns string
+		if len(lastStep.Args) == 1 && lastStep.Args[0].Kind == "fixtureNamespace" {
+			scope = "namespaced"
+			ns = FixtureNamespace
+		}
+
+		mset := types.NewMethodSet(named)
+		for i := 0; i < mset.Len(); i++ {
+			sel := mset.At(i)
+			fn, ok := sel.Obj().(*types.Func)
+			if !ok || !fn.Exported() {
+				continue
+			}
+			mName := fn.Name()
+			if mName != "List" && mName != "Get" {
+				continue
+			}
+			sig, ok := sel.Type().(*types.Signature)
+			if !ok || !isTerminalListOrGetSignature(mName, sig) {
+				continue
+			}
+			termArgs, err := resolveTerminalArgs(sig)
+			if err != nil {
+				continue
+			}
+
+			ruleID := strings.ToLower(lastStep.FuncName) + "-" + strings.ToLower(mName)
+			if seenRuleIDs[ruleID] {
+				ruleID = strings.ToLower(named.Obj().Pkg().Name()) + "-" + ruleID
+			}
+			seenRuleIDs[ruleID] = true
+
+			ifacePkg := named.Obj().Pkg().Path()
+			ifaceName := named.Obj().Name()
+			spec := CaseSpec{
+				RuleID:       ruleID,
+				SDKMethod:    fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
+				Getter:       lastStep.FuncName,
+				InterfacePkg: ifacePkg,
+				Interface:    ifaceName,
+				Scope:        scope,
+				MethodName:   mName,
+				Namespace:    ns,
+			}
+			if mName == "Get" {
+				spec.FixtureName = FixtureObjectName
+			}
+			diag.Cases[ruleID] = plan
+			resolved = append(resolved, ResolvedCase{
+				Spec:         spec,
+				Chain:        plan,
+				TerminalArgs: termArgs,
+			})
+		}
+	}
+
+	sort.Slice(resolved, func(i, j int) bool {
+		return resolved[i].Spec.RuleID < resolved[j].Spec.RuleID
+	})
+	if len(resolved) == 0 {
+		return nil, fmt.Errorf("no List/Get terminal cases discovered in %v", sdkPkgs)
+	}
+
+	cases := make([]CaseSpec, len(resolved))
+	for i, rc := range resolved {
+		cases[i] = rc.Spec
+	}
+	return &ResolvedPlan{
+		Manifest: &CaseManifest{
+			SDKModule:     sdkModule,
+			SDKVersion:    sdkVersion,
+			OpenAPISHA256: openAPISHA,
+			ExtensionID:   extensionID,
+			Cases:         cases,
+		},
+		SeedType:    seedRef,
+		Cases:       resolved,
+		Diagnostics: diag,
+	}, nil
+}
+
+func isTerminalListOrGetSignature(methodName string, sig *types.Signature) bool {
+	if sig.Variadic() || sig.TypeParams().Len() > 0 || sig.Results().Len() != 2 {
+		return false
+	}
+	errType := types.Universe.Lookup("error").Type()
+	if !types.Identical(types.Unalias(sig.Results().At(1).Type()), errType) {
+		return false
+	}
+	ptr, ok := types.Unalias(sig.Results().At(0).Type()).(*types.Pointer)
+	if !ok {
+		return false
+	}
+	st, ok := types.Unalias(ptr.Elem()).Underlying().(*types.Struct)
+	if !ok {
+		return false
+	}
+	if methodName == "List" {
+		if sig.Params().Len() != 2 {
+			return false
+		}
+		for i := 0; i < st.NumFields(); i++ {
+			if st.Field(i).Name() == "Items" {
+				if _, isSlice := types.Unalias(st.Field(i).Type()).Underlying().(*types.Slice); isSlice {
+					return true
+				}
+			}
+		}
+		return false
+	}
+	return methodName == "Get" && sig.Params().Len() == 3
 }
 
 func parseStrictMapping(raw []byte) (Mapping, error) {

@@ -117,3 +117,135 @@ def verify_observation(invocation, spans, document, service, candidate=None):
         'sdkSuccess': invocation['sdkSuccess'],
         'responseVerified': invocation['responseVerified'],
     }
+
+
+def _yaml_scalar(v) -> str:
+    if isinstance(v, bool):
+        return 'true' if v else 'false'
+    if isinstance(v, int):
+        return str(v)
+    s = str(v)
+    if s == '' or any(ch in s for ch in ':#{}[]&*!|>\'"%@`\n') or s[0] in '-? ':
+        return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    return s
+
+
+def dump_yaml(value, indent: int = 0) -> str:
+    pad = '  ' * indent
+    if isinstance(value, dict):
+        lines = []
+        for k, v in value.items():
+            if isinstance(v, (dict, list)) and v:
+                lines.append(f'{pad}{k}:')
+                lines.append(dump_yaml(v, indent + 1))
+            elif isinstance(v, list):
+                lines.append(f'{pad}{k}: []')
+            elif isinstance(v, dict):
+                lines.append(f'{pad}{k}: {{}}')
+            else:
+                lines.append(f'{pad}{k}: {_yaml_scalar(v)}')
+        return '\n'.join(lines)
+    if isinstance(value, list):
+        lines = []
+        for item in value:
+            if isinstance(item, dict) and item:
+                first, *rest = list(item.items())
+                fk, fv = first
+                if isinstance(fv, (dict, list)) and fv:
+                    lines.append(f'{pad}- {fk}:')
+                    lines.append(dump_yaml(fv, indent + 2))
+                else:
+                    lines.append(f'{pad}- {fk}: {_yaml_scalar(fv)}')
+                for rk, rv in rest:
+                    if isinstance(rv, (dict, list)) and rv:
+                        lines.append(f'{pad}  {rk}:')
+                        lines.append(dump_yaml(rv, indent + 2))
+                    else:
+                        lines.append(f'{pad}  {rk}: {_yaml_scalar(rv)}')
+            else:
+                lines.append(f'{pad}- {_yaml_scalar(item)}')
+        return '\n'.join(lines)
+    return f'{pad}{_yaml_scalar(value)}'
+
+
+def build_sdk_mapping(manifest: dict, chains_data: dict, observations: list[dict]) -> dict:
+    """Build RuntimeConditionsSDKMapping from discovered Go SDK chains and Microcks/OpenAPI observations."""
+    obs_by_case = {o['case']: o for o in observations}
+    rules = []
+    seen_rules = set()
+    chain_cases = (chains_data or {}).get('cases', {})
+
+    for case in manifest['cases']:
+        rule_id = case['ruleId']
+        obs = obs_by_case.get(rule_id)
+        if not obs:
+            raise Rejected(f'missing correlated observation for {rule_id}')
+        steps = (chain_cases.get(rule_id) or {}).get('steps', [])
+        if len(steps) < 2:
+            raise Rejected(f'expected constructor + method steps for {rule_id}')
+
+        parent_surface = None
+        for idx, step in enumerate(steps[1:], start=1):
+            is_root = idx == 1
+            surface = f"{step['funcName'].lower()}-client"
+            prod_id = surface
+            if prod_id not in seen_rules:
+                seen_rules.add(prod_id)
+                recv_type = steps[idx - 1]['resultType'].lstrip('*')
+                recv_pkg, _, recv_name = recv_type.rpartition('.')
+                method_obj = {
+                    'receiver': {'package': recv_pkg, 'name': recv_name},
+                    'name': step['funcName'],
+                    'argumentCount': len(step.get('args') or []),
+                }
+                if steps[idx - 1]['resultType'].startswith('*'):
+                    method_obj['receiver']['pointer'] = True
+                if is_root:
+                    method_obj['root'] = True
+                else:
+                    method_obj['receiverSurface'] = parent_surface
+                rules.append({
+                    'id': prod_id,
+                    'match': {'method': method_obj},
+                    'produces': {'surface': surface},
+                })
+            parent_surface = surface
+
+        gvk = obs.get('groupVersionKind') or {}
+        arg_count = 2 if case['methodName'] == 'List' else 3
+        rules.append({
+            'id': rule_id,
+            'match': {
+                'method': {
+                    'receiver': {'package': case['interfacePkg'], 'name': case['interface']},
+                    'name': case['methodName'],
+                    'receiverSurface': parent_surface,
+                    'argumentCount': arg_count,
+                }
+            },
+            'condition': {
+                'writes': [
+                    {'target': 'kind', 'value': 'kubernetes.api'},
+                    {'target': 'interface.type', 'value': 'api'},
+                    {
+                        'target': 'interface.operations[]',
+                        'value': {
+                            'verb': obs['kubernetesAction'],
+                            'apiGroup': gvk.get('group', ''),
+                            'apiVersion': gvk.get('version', 'v1'),
+                            'resource': obs['resource'],
+                            'scope': obs['scope'],
+                        },
+                    },
+                ]
+            },
+        })
+
+    return {
+        'apiVersion': 'runtimeconditions.io/sdk-mapping/v1alpha1',
+        'kind': 'RuntimeConditionsSDKMapping',
+        'metadata': {'name': 'client-go.kubernetes-api', 'version': '0.1.0'},
+        'sdk': {'ecosystem': 'go', 'package': manifest['sdkModule'], 'language': 'go'},
+        'extension': {'id': manifest['extensionId']},
+        'rules': rules,
+    }

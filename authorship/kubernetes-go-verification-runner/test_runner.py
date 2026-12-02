@@ -1,7 +1,7 @@
 import copy
 import json
 import unittest
-from evidence import Rejected, verify_observation
+from evidence import Rejected, build_sdk_mapping, dump_yaml, verify_observation
 from mockspec import build_mock_documents
 import prepare
 import verify
@@ -101,6 +101,40 @@ class RunnerTests(unittest.TestCase):
                 verify.run('http://127.0.0.1:59999', stale_ev, stale_cov, timeout=1)
             self.assertFalse(stale_ev.exists())
             self.assertFalse(stale_cov.exists())
+
+    def test_behavioral_correlation_emits_sdk_mapping_yaml(self):
+        _, invocation, spans, document = positive_fixture()
+        obs = verify_observation(invocation, spans, document, SERVICE, candidate=None)
+        manifest = {
+            'sdkModule': 'k8s.io/client-go',
+            'extensionId': 'https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml',
+            'cases': [{
+                'ruleId': 'pods-list',
+                'interfacePkg': 'k8s.io/client-go/kubernetes/typed/core/v1',
+                'interface': 'PodInterface',
+                'methodName': 'List',
+            }],
+        }
+        chains = {
+            'cases': {
+                'pods-list': {
+                    'steps': [
+                        {'funcName': 'NewForConfig', 'resultType': '*k8s.io/client-go/kubernetes.Clientset'},
+                        {'funcName': 'CoreV1', 'resultType': 'k8s.io/client-go/kubernetes/typed/core/v1.CoreV1Interface', 'args': []},
+                        {'funcName': 'Pods', 'resultType': 'k8s.io/client-go/kubernetes/typed/core/v1.PodInterface', 'args': [{'kind': 'fixtureNamespace'}]},
+                    ]
+                }
+            }
+        }
+        mapping = build_sdk_mapping(manifest, chains, [obs])
+        self.assertEqual(mapping['kind'], 'RuntimeConditionsSDKMapping')
+        rule_ids = [r['id'] for r in mapping['rules']]
+        self.assertEqual(rule_ids, ['corev1-client', 'pods-client', 'pods-list'])
+        op = mapping['rules'][-1]['condition']['writes'][2]['value']
+        self.assertEqual(op, {'verb': 'list', 'apiGroup': '', 'apiVersion': 'v1', 'resource': 'pods', 'scope': 'namespaced'})
+        yaml_text = dump_yaml(mapping)
+        self.assertIn('apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1', yaml_text)
+        self.assertIn('resource: pods', yaml_text)
 
 
 if __name__ == '__main__':

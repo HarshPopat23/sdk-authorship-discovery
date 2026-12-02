@@ -11,20 +11,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ComponentStatusInterface",
       "scope": "cluster",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "componentstatuses",
-      "objectName": "ComponentStatus",
-      "operationId": "readCoreV1ComponentStatus",
-      "openapiPath": "/api/v1/componentstatuses/{name}",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "componentstatuses",
-        "scope": "cluster"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "componentstatuses-list",
@@ -33,19 +21,7 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ComponentStatusInterface",
       "scope": "cluster",
-      "verb": "list",
-      "methodName": "List",
-      "resource": "componentstatuses",
-      "objectName": "ComponentStatus",
-      "operationId": "listCoreV1ComponentStatus",
-      "openapiPath": "/api/v1/componentstatuses",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "componentstatuses",
-        "scope": "cluster"
-      }
+      "methodName": "List"
     },
     {
       "ruleId": "configmaps-get",
@@ -54,21 +30,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ConfigMapInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "configmaps",
-      "objectName": "ConfigMap",
-      "operationId": "readCoreV1NamespacedConfigMap",
-      "openapiPath": "/api/v1/namespaces/{namespace}/configmaps/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "configmaps",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "configmaps-list",
@@ -77,20 +41,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ConfigMapInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "configmaps",
-      "objectName": "ConfigMap",
-      "operationId": "listCoreV1NamespacedConfigMap",
-      "openapiPath": "/api/v1/namespaces/{namespace}/configmaps",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "configmaps",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "endpoints-get",
@@ -99,21 +51,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "EndpointsInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "endpoints",
-      "objectName": "Endpoints",
-      "operationId": "readCoreV1NamespacedEndpoints",
-      "openapiPath": "/api/v1/namespaces/{namespace}/endpoints/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "endpoints",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "endpoints-list",
@@ -122,20 +62,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "EndpointsInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "endpoints",
-      "objectName": "Endpoints",
-      "operationId": "listCoreV1NamespacedEndpoints",
-      "openapiPath": "/api/v1/namespaces/{namespace}/endpoints",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "endpoints",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "events-get",
@@ -144,21 +72,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "EventInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "events",
-      "objectName": "Event",
-      "operationId": "readCoreV1NamespacedEvent",
-      "openapiPath": "/api/v1/namespaces/{namespace}/events/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "events",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "events-list",
@@ -167,20 +83,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "EventInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "events",
-      "objectName": "Event",
-      "operationId": "listCoreV1NamespacedEvent",
-      "openapiPath": "/api/v1/namespaces/{namespace}/events",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "events",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "limitranges-get",
@@ -189,21 +93,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "LimitRangeInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "limitranges",
-      "objectName": "LimitRange",
-      "operationId": "readCoreV1NamespacedLimitRange",
-      "openapiPath": "/api/v1/namespaces/{namespace}/limitranges/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "limitranges",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "limitranges-list",
@@ -212,20 +104,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "LimitRangeInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "limitranges",
-      "objectName": "LimitRange",
-      "operationId": "listCoreV1NamespacedLimitRange",
-      "openapiPath": "/api/v1/namespaces/{namespace}/limitranges",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "limitranges",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "namespaces-get",
@@ -234,20 +114,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "NamespaceInterface",
       "scope": "cluster",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "namespaces",
-      "objectName": "Namespace",
-      "operationId": "readCoreV1Namespace",
-      "openapiPath": "/api/v1/namespaces/{name}",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "namespaces",
-        "scope": "cluster"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "namespaces-list",
@@ -256,19 +124,7 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "NamespaceInterface",
       "scope": "cluster",
-      "verb": "list",
-      "methodName": "List",
-      "resource": "namespaces",
-      "objectName": "Namespace",
-      "operationId": "listCoreV1Namespace",
-      "openapiPath": "/api/v1/namespaces",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "namespaces",
-        "scope": "cluster"
-      }
+      "methodName": "List"
     },
     {
       "ruleId": "nodes-get",
@@ -277,20 +133,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "NodeInterface",
       "scope": "cluster",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "nodes",
-      "objectName": "Node",
-      "operationId": "readCoreV1Node",
-      "openapiPath": "/api/v1/nodes/{name}",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "nodes",
-        "scope": "cluster"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "nodes-list",
@@ -299,19 +143,7 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "NodeInterface",
       "scope": "cluster",
-      "verb": "list",
-      "methodName": "List",
-      "resource": "nodes",
-      "objectName": "Node",
-      "operationId": "listCoreV1Node",
-      "openapiPath": "/api/v1/nodes",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "nodes",
-        "scope": "cluster"
-      }
+      "methodName": "List"
     },
     {
       "ruleId": "persistentvolumeclaims-get",
@@ -320,21 +152,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PersistentVolumeClaimInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "persistentvolumeclaims",
-      "objectName": "PersistentVolumeClaim",
-      "operationId": "readCoreV1NamespacedPersistentVolumeClaim",
-      "openapiPath": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "persistentvolumeclaims",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "persistentvolumeclaims-list",
@@ -343,20 +163,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PersistentVolumeClaimInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "persistentvolumeclaims",
-      "objectName": "PersistentVolumeClaim",
-      "operationId": "listCoreV1NamespacedPersistentVolumeClaim",
-      "openapiPath": "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "persistentvolumeclaims",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "persistentvolumes-get",
@@ -365,20 +173,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PersistentVolumeInterface",
       "scope": "cluster",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "persistentvolumes",
-      "objectName": "PersistentVolume",
-      "operationId": "readCoreV1PersistentVolume",
-      "openapiPath": "/api/v1/persistentvolumes/{name}",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "persistentvolumes",
-        "scope": "cluster"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "persistentvolumes-list",
@@ -387,19 +183,7 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PersistentVolumeInterface",
       "scope": "cluster",
-      "verb": "list",
-      "methodName": "List",
-      "resource": "persistentvolumes",
-      "objectName": "PersistentVolume",
-      "operationId": "listCoreV1PersistentVolume",
-      "openapiPath": "/api/v1/persistentvolumes",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "persistentvolumes",
-        "scope": "cluster"
-      }
+      "methodName": "List"
     },
     {
       "ruleId": "pods-get",
@@ -408,21 +192,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PodInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "pods",
-      "objectName": "Pod",
-      "operationId": "readCoreV1NamespacedPod",
-      "openapiPath": "/api/v1/namespaces/{namespace}/pods/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "pods",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "pods-list",
@@ -431,20 +203,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PodInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "pods",
-      "objectName": "Pod",
-      "operationId": "listCoreV1NamespacedPod",
-      "openapiPath": "/api/v1/namespaces/{namespace}/pods",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "pods",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "podtemplates-get",
@@ -453,21 +213,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PodTemplateInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "podtemplates",
-      "objectName": "PodTemplate",
-      "operationId": "readCoreV1NamespacedPodTemplate",
-      "openapiPath": "/api/v1/namespaces/{namespace}/podtemplates/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "podtemplates",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "podtemplates-list",
@@ -476,20 +224,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PodTemplateInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "podtemplates",
-      "objectName": "PodTemplate",
-      "operationId": "listCoreV1NamespacedPodTemplate",
-      "openapiPath": "/api/v1/namespaces/{namespace}/podtemplates",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "podtemplates",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "replicationcontrollers-get",
@@ -498,21 +234,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ReplicationControllerInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "replicationcontrollers",
-      "objectName": "ReplicationController",
-      "operationId": "readCoreV1NamespacedReplicationController",
-      "openapiPath": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "replicationcontrollers",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "replicationcontrollers-list",
@@ -521,20 +245,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ReplicationControllerInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "replicationcontrollers",
-      "objectName": "ReplicationController",
-      "operationId": "listCoreV1NamespacedReplicationController",
-      "openapiPath": "/api/v1/namespaces/{namespace}/replicationcontrollers",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "replicationcontrollers",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "resourcequotas-get",
@@ -543,21 +255,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ResourceQuotaInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "resourcequotas",
-      "objectName": "ResourceQuota",
-      "operationId": "readCoreV1NamespacedResourceQuota",
-      "openapiPath": "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "resourcequotas",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "resourcequotas-list",
@@ -566,20 +266,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ResourceQuotaInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "resourcequotas",
-      "objectName": "ResourceQuota",
-      "operationId": "listCoreV1NamespacedResourceQuota",
-      "openapiPath": "/api/v1/namespaces/{namespace}/resourcequotas",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "resourcequotas",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "secrets-get",
@@ -588,21 +276,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "SecretInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "secrets",
-      "objectName": "Secret",
-      "operationId": "readCoreV1NamespacedSecret",
-      "openapiPath": "/api/v1/namespaces/{namespace}/secrets/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "secrets",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "secrets-list",
@@ -611,20 +287,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "SecretInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "secrets",
-      "objectName": "Secret",
-      "operationId": "listCoreV1NamespacedSecret",
-      "openapiPath": "/api/v1/namespaces/{namespace}/secrets",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "secrets",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "serviceaccounts-get",
@@ -633,21 +297,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ServiceAccountInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "serviceaccounts",
-      "objectName": "ServiceAccount",
-      "operationId": "readCoreV1NamespacedServiceAccount",
-      "openapiPath": "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "serviceaccounts",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "serviceaccounts-list",
@@ -656,20 +308,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ServiceAccountInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "serviceaccounts",
-      "objectName": "ServiceAccount",
-      "operationId": "listCoreV1NamespacedServiceAccount",
-      "openapiPath": "/api/v1/namespaces/{namespace}/serviceaccounts",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "serviceaccounts",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     },
     {
       "ruleId": "services-get",
@@ -678,21 +318,9 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ServiceInterface",
       "scope": "namespaced",
-      "verb": "get",
       "methodName": "Get",
-      "resource": "services",
-      "objectName": "Service",
-      "operationId": "readCoreV1NamespacedService",
-      "openapiPath": "/api/v1/namespaces/{namespace}/services/{name}",
       "namespace": "demo",
-      "fixtureName": "fixture-item",
-      "condition": {
-        "verb": "get",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "services",
-        "scope": "namespaced"
-      }
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "services-list",
@@ -701,20 +329,8 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ServiceInterface",
       "scope": "namespaced",
-      "verb": "list",
       "methodName": "List",
-      "resource": "services",
-      "objectName": "Service",
-      "operationId": "listCoreV1NamespacedService",
-      "openapiPath": "/api/v1/namespaces/{namespace}/services",
-      "namespace": "demo",
-      "condition": {
-        "verb": "list",
-        "apiGroup": "",
-        "apiVersion": "v1",
-        "resource": "services",
-        "scope": "namespaced"
-      }
+      "namespace": "demo"
     }
   ]
 }
