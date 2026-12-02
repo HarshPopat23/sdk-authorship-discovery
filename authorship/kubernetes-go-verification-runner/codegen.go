@@ -28,6 +28,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 		}
 		casesBuf.WriteString(fmt.Sprintf("\t%s: func(ctx context.Context, config %s) (string, error, bool, error) {\n", strconv.Quote(c.RuleID), seedParamType))
 		var curVar string
+		errDeclared := false
 		for idx, step := range rc.Chain.Steps {
 			var args []string
 			for _, a := range step.Args {
@@ -51,6 +52,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 			}
 
 			if step.ReturnsErr {
+				errDeclared = true
 				casesBuf.WriteString(fmt.Sprintf("\t\t%s, err := %s\n", nextVar, callExpr))
 				casesBuf.WriteString(fmt.Sprintf("\t\tif err != nil {\n\t\t\treturn %s, err, false, nil\n\t\t}\n", strconv.Quote(c.SDKMethod)))
 			} else {
@@ -69,19 +71,43 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 			case "emptyComposite":
 				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
 				termCallArgs = append(termCallArgs, fmt.Sprintf("%s.%s{}", qual, ta.TypeRef.TypeName))
+			case "objectPtr":
+				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
+				if ta.NameDirect {
+					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{Name: %s}", qual, ta.TypeRef.TypeName, strconv.Quote(c.FixtureName)))
+				} else if ta.NameField != "" {
+					metaQual := im.Qualifier(ta.NameFieldRef.PkgPath, ta.NameFieldRef.PkgName)
+					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{%s: %s.%s{Name: %s}}", qual, ta.TypeRef.TypeName, ta.NameField, metaQual, ta.NameFieldRef.TypeName, strconv.Quote(c.FixtureName)))
+				} else {
+					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{}", qual, ta.TypeRef.TypeName))
+				}
+			case "patchType":
+				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
+				termCallArgs = append(termCallArgs, fmt.Sprintf(`%s.%s("application/merge-patch+json")`, qual, ta.TypeRef.TypeName))
+			case "byteSlice":
+				termCallArgs = append(termCallArgs, `[]byte("{}")`)
 			default:
 				return nil, fmt.Errorf("unsupported terminal arg kind %q on %s", ta.Kind, c.RuleID)
 			}
 		}
 
-		casesBuf.WriteString(fmt.Sprintf("\t\tres, err := %s.%s(%s)\n", curVar, c.MethodName, strings.Join(termCallArgs, ", ")))
-		if c.MethodName == "List" {
-			casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Items != nil && len(res.Items) == 0, err\n", strconv.Quote(c.SDKMethod)))
+		if rc.ReturnsErrOnly {
+			assign := ":="
+			if errDeclared {
+				assign = "="
+			}
+			casesBuf.WriteString(fmt.Sprintf("\t\terr %s %s.%s(%s)\n", assign, curVar, c.MethodName, strings.Join(termCallArgs, ", ")))
+			casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil, err\n", strconv.Quote(c.SDKMethod)))
 		} else {
-			if c.Scope == "namespaced" {
+			casesBuf.WriteString(fmt.Sprintf("\t\tres, err := %s.%s(%s)\n", curVar, c.MethodName, strings.Join(termCallArgs, ", ")))
+			if rc.ResponseHasItems {
+				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Items != nil && len(res.Items) == 0, err\n", strconv.Quote(c.SDKMethod)))
+			} else if rc.ResponseHasName && rc.ResponseHasNamespace && c.Scope == "namespaced" {
 				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Name == %s && res.Namespace == %s, err\n", strconv.Quote(c.SDKMethod), strconv.Quote(c.FixtureName), strconv.Quote(c.Namespace)))
-			} else {
+			} else if rc.ResponseHasName {
 				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Name == %s, err\n", strconv.Quote(c.SDKMethod), strconv.Quote(c.FixtureName)))
+			} else {
+				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil, err\n", strconv.Quote(c.SDKMethod)))
 			}
 		}
 		casesBuf.WriteString("\t},\n")

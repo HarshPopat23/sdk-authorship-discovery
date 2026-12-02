@@ -59,6 +59,8 @@ class RunnerTests(unittest.TestCase):
             ex['paths']['/api/v1/namespaces/{namespace}/events/{name}']['get']['responses']['200']['content']['application/json']['examples']['fixture']['value']['involvedObject'],
             {},
         )
+        actions = {e['action'] for e in enriched}
+        self.assertTrue({'list', 'get', 'create', 'update', 'patch', 'delete'}.issubset(actions))
 
     def test_non_circular_mapping_mutations_rejected(self):
         mutations = {
@@ -135,6 +137,24 @@ class RunnerTests(unittest.TestCase):
         yaml_text = dump_yaml(mapping)
         self.assertIn('apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1', yaml_text)
         self.assertIn('resource: pods', yaml_text)
+
+    def test_write_action_post_maps_to_create_verb(self):
+        _, invocation, spans, document = positive_fixture()
+        invocation['case'] = 'pods-create'
+        invocation['sdkMethod'] = 'PodInterface.Create'
+        invocation['requests'][0]['method'] = 'POST'
+        spans[0]['attributes']['operation.name'] = 'POST ' + TEMPLATE
+        spans[0]['attributes']['operation.method'] = 'POST'
+        ev_data = spans[0]['events'][0]['attributes']['data']
+        ev_data[3] = 'POST'
+        document['paths'][TEMPLATE]['post'] = {
+            'operationId': 'createCoreV1NamespacedPod',
+            'x-kubernetes-action': 'post',
+            'x-kubernetes-group-version-kind': {'group': '', 'version': 'v1', 'kind': 'Pod'},
+        }
+        obs = verify_observation(invocation, spans, document, SERVICE, candidate=None)
+        self.assertEqual(obs['kubernetesAction'], 'create')
+        self.assertEqual(obs['operationId'], 'createCoreV1NamespacedPod')
 
 
 if __name__ == '__main__':

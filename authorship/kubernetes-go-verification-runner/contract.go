@@ -140,21 +140,22 @@ type ConditionOp struct {
 }
 
 type CaseSpec struct {
-	RuleID       string       `json:"ruleId"`
-	SDKMethod    string       `json:"sdkMethod"`
-	Getter       string       `json:"getter"`
-	InterfacePkg string       `json:"interfacePkg,omitempty"`
-	Interface    string       `json:"interface"`
-	Scope        string       `json:"scope"`
-	Verb         string       `json:"verb,omitempty"`
-	MethodName   string       `json:"methodName"`
-	Resource     string       `json:"resource,omitempty"`
-	ObjectName   string       `json:"objectName,omitempty"`
-	OperationID  string       `json:"operationId,omitempty"`
-	OpenAPIPath  string       `json:"openapiPath,omitempty"`
-	Namespace    string       `json:"namespace,omitempty"`
-	FixtureName  string       `json:"fixtureName,omitempty"`
-	Condition    *ConditionOp `json:"condition,omitempty"`
+	RuleID        string       `json:"ruleId"`
+	SDKMethod     string       `json:"sdkMethod"`
+	Getter        string       `json:"getter"`
+	InterfacePkg  string       `json:"interfacePkg,omitempty"`
+	Interface     string       `json:"interface"`
+	Scope         string       `json:"scope"`
+	Verb          string       `json:"verb,omitempty"`
+	MethodName    string       `json:"methodName"`
+	ArgumentCount int          `json:"argumentCount,omitempty"`
+	Resource      string       `json:"resource,omitempty"`
+	ObjectName    string       `json:"objectName,omitempty"`
+	OperationID   string       `json:"operationId,omitempty"`
+	OpenAPIPath   string       `json:"openapiPath,omitempty"`
+	Namespace     string       `json:"namespace,omitempty"`
+	FixtureName   string       `json:"fixtureName,omitempty"`
+	Condition     *ConditionOp `json:"condition,omitempty"`
 }
 
 type CaseManifest struct {
@@ -172,14 +173,21 @@ type NamedTypeRef struct {
 }
 
 type TerminalArg struct {
-	Kind    string // "context" | "fixtureName" | "emptyComposite"
-	TypeRef NamedTypeRef
+	Kind         string // "context" | "fixtureName" | "emptyComposite" | "objectPtr" | "patchType" | "byteSlice"
+	TypeRef      NamedTypeRef
+	NameDirect   bool
+	NameField    string
+	NameFieldRef NamedTypeRef
 }
 
 type ResolvedCase struct {
-	Spec         CaseSpec
-	Chain        *chaindiscover.ChainPlan
-	TerminalArgs []TerminalArg
+	Spec                 CaseSpec
+	Chain                *chaindiscover.ChainPlan
+	TerminalArgs         []TerminalArg
+	ReturnsErrOnly       bool
+	ResponseHasItems     bool
+	ResponseHasName      bool
+	ResponseHasNamespace bool
 }
 
 type ChainDiagnostics struct {
@@ -452,6 +460,10 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 		if err != nil {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s: %w", c.Interface, c.MethodName, err)
 		}
+		returnsErrOnly, hasItems, hasName, hasNS, ok := classifyTerminalReturn(sig)
+		if !ok {
+			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s has unsupported return signature", c.Interface, c.MethodName)
+		}
 
 		pol := chaindiscover.DefaultPolicy()
 		pol.ExplicitConstructor = explicitConstructor
@@ -467,7 +479,15 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 			}
 		}
 		diag.Cases[c.RuleID] = plan
-		resolved = append(resolved, ResolvedCase{Spec: c, Chain: plan, TerminalArgs: termArgs})
+		resolved = append(resolved, ResolvedCase{
+			Spec:                 c,
+			Chain:                plan,
+			TerminalArgs:         termArgs,
+			ReturnsErrOnly:       returnsErrOnly,
+			ResponseHasItems:     hasItems,
+			ResponseHasName:      hasName,
+			ResponseHasNamespace: hasNS,
+		})
 	}
 	return resolved, diag, seedRef, nil
 }
@@ -557,12 +577,41 @@ func isHTTPRoundTripper(t types.Type) bool {
 }
 
 func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
-	args := make([]TerminalArg, 0, sig.Params().Len())
-	for i := 0; i < sig.Params().Len(); i++ {
+	nParams := sig.Params().Len()
+	if sig.Variadic() {
+		nParams--
+	}
+	args := make([]TerminalArg, 0, nParams)
+	for i := 0; i < nParams; i++ {
 		pt := types.Unalias(sig.Params().At(i).Type())
 		if types.Identical(pt, types.Typ[types.String]) {
 			args = append(args, TerminalArg{Kind: "fixtureName"})
 			continue
+		}
+		if sl, ok := pt.(*types.Slice); ok && types.Identical(types.Unalias(sl.Elem()), types.Typ[types.Byte]) {
+			args = append(args, TerminalArg{Kind: "byteSlice"})
+			continue
+		}
+		if ptr, ok := pt.(*types.Pointer); ok {
+			elemNamed, ok := types.Unalias(ptr.Elem()).(*types.Named)
+			if ok && elemNamed.Obj().Pkg() != nil && elemNamed.Obj().Exported() {
+				if st, isStruct := elemNamed.Underlying().(*types.Struct); isStruct {
+					direct, fieldName, fieldRef := findNameCarrier(st)
+					args = append(args, TerminalArg{
+						Kind: "objectPtr",
+						TypeRef: NamedTypeRef{
+							PkgPath:  elemNamed.Obj().Pkg().Path(),
+							PkgName:  elemNamed.Obj().Pkg().Name(),
+							TypeName: elemNamed.Obj().Name(),
+						},
+						NameDirect:   direct,
+						NameField:    fieldName,
+						NameFieldRef: fieldRef,
+					})
+					continue
+				}
+			}
+			return nil, fmt.Errorf("unsupported pointer terminal param %d (%s)", i, pt)
 		}
 		named, ok := pt.(*types.Named)
 		if !ok || named.Obj().Pkg() == nil {
@@ -570,6 +619,17 @@ func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
 		}
 		if named.Obj().Pkg().Path() == "context" && named.Obj().Name() == "Context" {
 			args = append(args, TerminalArg{Kind: "context"})
+			continue
+		}
+		if basic, isBasic := named.Underlying().(*types.Basic); isBasic && basic.Kind() == types.String && named.Obj().Exported() {
+			args = append(args, TerminalArg{
+				Kind: "patchType",
+				TypeRef: NamedTypeRef{
+					PkgPath:  named.Obj().Pkg().Path(),
+					PkgName:  named.Obj().Pkg().Name(),
+					TypeName: named.Obj().Name(),
+				},
+			})
 			continue
 		}
 		if _, isStruct := named.Underlying().(*types.Struct); isStruct && named.Obj().Exported() {
@@ -586,6 +646,60 @@ func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
 		return nil, fmt.Errorf("unsupported terminal param %d (%s)", i, pt)
 	}
 	return args, nil
+}
+
+func hasStringField(st *types.Struct, name string) bool {
+	for i := 0; i < st.NumFields(); i++ {
+		f := st.Field(i)
+		if f.Name() == name && types.Identical(types.Unalias(f.Type()), types.Typ[types.String]) {
+			return true
+		}
+		if f.Embedded() {
+			if named, ok := types.Unalias(f.Type()).(*types.Named); ok {
+				if sub, ok := named.Underlying().(*types.Struct); ok && hasStringField(sub, name) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+func hasItemsSliceField(st *types.Struct) bool {
+	for i := 0; i < st.NumFields(); i++ {
+		if st.Field(i).Name() == "Items" {
+			if _, isSlice := types.Unalias(st.Field(i).Type()).Underlying().(*types.Slice); isSlice {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func findNameCarrier(st *types.Struct) (direct bool, fieldName string, ref NamedTypeRef) {
+	if hasStringField(st, "Name") {
+		for i := 0; i < st.NumFields(); i++ {
+			f := st.Field(i)
+			if f.Name() == "Name" && types.Identical(types.Unalias(f.Type()), types.Typ[types.String]) {
+				return true, "", NamedTypeRef{}
+			}
+		}
+	}
+	for i := 0; i < st.NumFields(); i++ {
+		f := st.Field(i)
+		named, ok := types.Unalias(f.Type()).(*types.Named)
+		if !ok || named.Obj().Pkg() == nil {
+			continue
+		}
+		if sub, isStruct := named.Underlying().(*types.Struct); isStruct && hasStringField(sub, "Name") {
+			return false, f.Name(), NamedTypeRef{
+				PkgPath:  named.Obj().Pkg().Path(),
+				PkgName:  named.Obj().Pkg().Name(),
+				TypeName: named.Obj().Name(),
+			}
+		}
+	}
+	return false, "", NamedTypeRef{}
 }
 
 // DiscoverPlanFromSDK discovers invocation cases directly from a Go SDK module
@@ -697,11 +811,12 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 				continue
 			}
 			mName := fn.Name()
-			if mName != "List" && mName != "Get" {
+			sig, ok := sel.Type().(*types.Signature)
+			if !ok {
 				continue
 			}
-			sig, ok := sel.Type().(*types.Signature)
-			if !ok || !isTerminalListOrGetSignature(mName, sig) {
+			returnsErrOnly, hasItems, hasName, hasNS, ok := classifyTerminalReturn(sig)
+			if !ok {
 				continue
 			}
 			termArgs, err := resolveTerminalArgs(sig)
@@ -718,23 +833,31 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 			ifacePkg := named.Obj().Pkg().Path()
 			ifaceName := named.Obj().Name()
 			spec := CaseSpec{
-				RuleID:       ruleID,
-				SDKMethod:    fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
-				Getter:       lastStep.FuncName,
-				InterfacePkg: ifacePkg,
-				Interface:    ifaceName,
-				Scope:        scope,
-				MethodName:   mName,
-				Namespace:    ns,
+				RuleID:        ruleID,
+				SDKMethod:     fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
+				Getter:        lastStep.FuncName,
+				InterfacePkg:  ifacePkg,
+				Interface:     ifaceName,
+				Scope:         scope,
+				MethodName:    mName,
+				ArgumentCount: len(termArgs),
+				Namespace:     ns,
 			}
-			if mName == "Get" {
-				spec.FixtureName = FixtureObjectName
+			for _, ta := range termArgs {
+				if ta.Kind == "fixtureName" || (ta.Kind == "objectPtr" && (ta.NameDirect || ta.NameField != "")) {
+					spec.FixtureName = FixtureObjectName
+					break
+				}
 			}
 			diag.Cases[ruleID] = plan
 			resolved = append(resolved, ResolvedCase{
-				Spec:         spec,
-				Chain:        plan,
-				TerminalArgs: termArgs,
+				Spec:                 spec,
+				Chain:                plan,
+				TerminalArgs:         termArgs,
+				ReturnsErrOnly:       returnsErrOnly,
+				ResponseHasItems:     hasItems,
+				ResponseHasName:      hasName,
+				ResponseHasNamespace: hasNS,
 			})
 		}
 	}
@@ -743,7 +866,7 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 		return resolved[i].Spec.RuleID < resolved[j].Spec.RuleID
 	})
 	if len(resolved) == 0 {
-		return nil, fmt.Errorf("no List/Get terminal cases discovered in %v", sdkPkgs)
+		return nil, fmt.Errorf("no supported terminal cases discovered in %v", sdkPkgs)
 	}
 
 	cases := make([]CaseSpec, len(resolved))
@@ -764,36 +887,30 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 	}, nil
 }
 
-func isTerminalListOrGetSignature(methodName string, sig *types.Signature) bool {
-	if sig.Variadic() || sig.TypeParams().Len() > 0 || sig.Results().Len() != 2 {
-		return false
+func classifyTerminalReturn(sig *types.Signature) (returnsErrOnly, hasItems, hasName, hasNamespace, ok bool) {
+	if sig.TypeParams().Len() > 0 {
+		return false, false, false, false, false
 	}
 	errType := types.Universe.Lookup("error").Type()
-	if !types.Identical(types.Unalias(sig.Results().At(1).Type()), errType) {
-		return false
-	}
-	ptr, ok := types.Unalias(sig.Results().At(0).Type()).(*types.Pointer)
-	if !ok {
-		return false
-	}
-	st, ok := types.Unalias(ptr.Elem()).Underlying().(*types.Struct)
-	if !ok {
-		return false
-	}
-	if methodName == "List" {
-		if sig.Params().Len() != 2 {
-			return false
+	switch sig.Results().Len() {
+	case 1:
+		return true, false, false, false, types.Identical(types.Unalias(sig.Results().At(0).Type()), errType)
+	case 2:
+		if !types.Identical(types.Unalias(sig.Results().At(1).Type()), errType) {
+			return false, false, false, false, false
 		}
-		for i := 0; i < st.NumFields(); i++ {
-			if st.Field(i).Name() == "Items" {
-				if _, isSlice := types.Unalias(st.Field(i).Type()).Underlying().(*types.Slice); isSlice {
-					return true
-				}
-			}
+		ptr, isPtr := types.Unalias(sig.Results().At(0).Type()).(*types.Pointer)
+		if !isPtr {
+			return false, false, false, false, false
 		}
-		return false
+		st, isStruct := types.Unalias(ptr.Elem()).Underlying().(*types.Struct)
+		if !isStruct {
+			return false, false, false, false, false
+		}
+		return false, hasItemsSliceField(st), hasStringField(st, "Name"), hasStringField(st, "Namespace"), true
+	default:
+		return false, false, false, false, false
 	}
-	return methodName == "Get" && sig.Params().Len() == 3
 }
 
 func parseStrictMapping(raw []byte) (Mapping, error) {

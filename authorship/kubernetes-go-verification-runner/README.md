@@ -13,7 +13,7 @@ Automatically verifies generated core-v1 `k8s.io/client-go` (`v0.36.2`) `List` a
   - [`invoke/generated_cases.go`](invoke/generated_cases.go): Typed constructor and receiver-chain callbacks accepting `(ctx context.Context, config *rest.Config)` (no hardcoded `*kubernetes.Clientset`, `kubernetes.NewForConfig`, or `clientset.CoreV1()`).
   - [`results/cases.json`](results/cases.json): Deterministic candidate manifest discovered directly from the Go SDK (`DiscoverPlanFromSDK`), or cross-validated when `--mapping`/`--provenance` are passed.
   - [`results/chains.json`](results/chains.json): Discovered construction-chain diagnostics (seed types, explicit constructor policy, selected steps, and excluded candidates).
-  - `.cache/runtimeconditions.sdk-mapping.yaml` (or `--mapping-out`): `RuntimeConditionsSDKMapping` emitted by `verify.py` from live Microcks trace + OpenAPI correlation.
+  - [`results/runtimeconditions.sdk-mapping.yaml`](results/runtimeconditions.sdk-mapping.yaml) (or `--mapping-out`): `RuntimeConditionsSDKMapping` emitted by `verify.py` from live Microcks trace + OpenAPI correlation.
 
 ## Typed construction-chain discovery (`chaindiscover/`)
 
@@ -41,14 +41,14 @@ Automatically verifies generated core-v1 `k8s.io/client-go` (`v0.36.2`) `List` a
 
 ## Measured coverage (`k8s.io/client-go v0.36.2`)
 
-- **Candidate terminal rules**: 32 (across 16 core-v1 resources: 12 namespaced, 4 cluster-scoped; `List` + `Get` each).
-- **Generated cases**: 32/32.
-- **Executed & verified against live Microcks**: 32/32 (`routing_and_response_verified`), with exact 1:1 candidate reconciliation in [`results/coverage.json`](results/coverage.json) and sanitized span evidence in [`results/evidence.json`](results/evidence.json).
-- **Unsupported / excluded**: Methods outside core-v1 `List`/`Get` (subresources, write verbs, watches, expansion methods, dynamic clients, CRDs, nonempty options) remain excluded upstream by the mapping generator.
+- **Core-v1 operations**: `List`, `Get`, `Create`, `Update`, `Patch`, and `Delete` across core-v1 resources (`12` namespaced + `4` cluster-scoped, where supported by each resource interface).
+- **Unsupported / excluded**: `DeleteCollection`, subresources (`UpdateStatus`, `GetScale`, `UpdateScale`), watches, expansion methods (`GetLogs`, `Evict`, `Bind`, `ProxyGet`), dynamic clients, CRDs, and nonempty options remain excluded.
 
-## Reproduce
+## Supported versions & reproduce
 
-Requires **Docker**, **Go 1.26.x**, and **Python 3.12+**.
+- **Go**: `1.26.x`
+- **Python**: `3.10+` (`jsonschema>=4.23.0,<5`)
+- **Microcks**: `quay.io/microcks/microcks-uber:latest-native` via Docker
 
 1. Acquire dependencies and pinned OpenAPI input:
 
