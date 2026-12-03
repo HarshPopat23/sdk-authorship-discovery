@@ -1,0 +1,108 @@
+{
+  "captures": [
+    {
+      "backend": "controlled_local_server",
+      "correlationId": "5132831044cd4082eb4be993e030092b",
+      "decodedQuery": {},
+      "method": "GET",
+      "operation": "Pod.List",
+      "path": "/api/v1/namespaces/perm-demo/pods",
+      "sdkOutcome": "list_decoded_ok",
+      "status": 200
+    },
+    {
+      "backend": "controlled_local_server",
+      "correlationId": "1b6784004af90ef14451b73bdc2580fb",
+      "decodedQuery": {
+        "watch": [
+          "true"
+        ]
+      },
+      "method": "GET",
+      "operation": "Pod.Watch",
+      "path": "/api/v1/namespaces/perm-demo/pods",
+      "sdkOutcome": "watch_stream_established_and_stopped",
+      "status": 200
+    }
+  ],
+  "consumerResults": {
+    "identicalConsumerResult": true,
+    "listConditionDerived": {
+      "actionablePolicy": null,
+      "apiGroup": "",
+      "apiVersion": "v1",
+      "candidateVerbs": [
+        "list",
+        "watch"
+      ],
+      "evidenceReferences": [
+        "openapi:paths./api/v1/namespaces/{namespace}/pods.get",
+        "openapi:paths./api/v1/namespaces/{namespace}/pods.get.parameters[name=watch]",
+        "k8s.io/apiserver/pkg/endpoints/request/requestinfo.go:NewRequestInfo"
+      ],
+      "explanation": "Kubernetes-specific interpretation: GET /api/v1/namespaces/{namespace}/pods maps to resource \"pods\" (group=\"\", version=\"v1\"), but the referenced OpenAPI operation declares an optional \"watch\" query parameter (required=False) and the generic api/http Condition does not record whether the workload sent watch=true or omitted watch. An x-kubernetes-action marker (\"list\") cannot resolve this because k8s.io/apiserver RequestInfo changes Verb from \"list\" to \"watch\" based on the live query.",
+      "k8sInterpretation": true,
+      "missingInformation": [
+        "Selected runtime value of query parameter \"watch\" (optional in OpenAPI; determines Kubernetes verb \"list\" vs \"watch\")",
+        "Concrete target namespace (path carries template \"{namespace}\" only)"
+      ],
+      "resource": "pods",
+      "scope": "namespaced",
+      "status": "ambiguous"
+    },
+    "watchConditionDerived": {
+      "actionablePolicy": null,
+      "apiGroup": "",
+      "apiVersion": "v1",
+      "candidateVerbs": [
+        "list",
+        "watch"
+      ],
+      "evidenceReferences": [
+        "openapi:paths./api/v1/namespaces/{namespace}/pods.get",
+        "openapi:paths./api/v1/namespaces/{namespace}/pods.get.parameters[name=watch]",
+        "k8s.io/apiserver/pkg/endpoints/request/requestinfo.go:NewRequestInfo"
+      ],
+      "explanation": "Kubernetes-specific interpretation: GET /api/v1/namespaces/{namespace}/pods maps to resource \"pods\" (group=\"\", version=\"v1\"), but the referenced OpenAPI operation declares an optional \"watch\" query parameter (required=False) and the generic api/http Condition does not record whether the workload sent watch=true or omitted watch. An x-kubernetes-action marker (\"list\") cannot resolve this because k8s.io/apiserver RequestInfo changes Verb from \"list\" to \"watch\" based on the live query.",
+      "k8sInterpretation": true,
+      "missingInformation": [
+        "Selected runtime value of query parameter \"watch\" (optional in OpenAPI; determines Kubernetes verb \"list\" vs \"watch\")",
+        "Concrete target namespace (path carries template \"{namespace}\" only)"
+      ],
+      "resource": "pods",
+      "scope": "namespaced",
+      "status": "ambiguous"
+    }
+  },
+  "genericInterfaceComparison": {
+    "identicalInterfaceContent": true,
+    "listInterface": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/namespaces/{namespace}/pods"
+        }
+      ],
+      "spec": {
+        "format": "openapi",
+        "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+      },
+      "type": "http"
+    },
+    "watchInterface": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/namespaces/{namespace}/pods"
+        }
+      ],
+      "spec": {
+        "format": "openapi",
+        "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+      },
+      "type": "http"
+    }
+  },
+  "namespaceUsedInCapture": "perm-demo",
+  "scope": "namespaced Pod List and Pod Watch only"
+}

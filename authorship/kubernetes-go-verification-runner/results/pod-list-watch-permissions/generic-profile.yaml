@@ -1,0 +1,30 @@
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsProfile
+metadata:
+  name: client-go-common-integrations-experiment
+workload:
+  uri: github.com/runtimeconditions/sdk-authorship-discovery/experiment/common-integrations-sdk-api
+  version: v0.36.2
+extensions:
+  - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+conditions:
+  - name: pods-list
+    kind: api
+    interface:
+      type: http
+      spec:
+        format: openapi
+        uri: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+      operations:
+        - method: GET
+          path: "/api/v1/namespaces/{namespace}/pods"
+  - name: pods-watch
+    kind: api
+    interface:
+      type: http
+      spec:
+        format: openapi
+        uri: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+      operations:
+        - method: GET
+          path: "/api/v1/namespaces/{namespace}/pods"

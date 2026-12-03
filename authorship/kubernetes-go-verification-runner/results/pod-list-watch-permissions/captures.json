@@ -1,0 +1,26 @@
+[
+  {
+    "backend": "controlled_local_server",
+    "correlationId": "5132831044cd4082eb4be993e030092b",
+    "decodedQuery": {},
+    "method": "GET",
+    "operation": "Pod.List",
+    "path": "/api/v1/namespaces/perm-demo/pods",
+    "sdkOutcome": "list_decoded_ok",
+    "status": 200
+  },
+  {
+    "backend": "controlled_local_server",
+    "correlationId": "1b6784004af90ef14451b73bdc2580fb",
+    "decodedQuery": {
+      "watch": [
+        "true"
+      ]
+    },
+    "method": "GET",
+    "operation": "Pod.Watch",
+    "path": "/api/v1/namespaces/perm-demo/pods",
+    "sdkOutcome": "watch_stream_established_and_stopped",
+    "status": 200
+  }
+]

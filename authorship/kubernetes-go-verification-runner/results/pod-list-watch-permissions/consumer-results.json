@@ -1,0 +1,49 @@
+{
+  "identicalConsumerResult": true,
+  "listConditionDerived": {
+    "actionablePolicy": null,
+    "apiGroup": "",
+    "apiVersion": "v1",
+    "candidateVerbs": [
+      "list",
+      "watch"
+    ],
+    "evidenceReferences": [
+      "openapi:paths./api/v1/namespaces/{namespace}/pods.get",
+      "openapi:paths./api/v1/namespaces/{namespace}/pods.get.parameters[name=watch]",
+      "k8s.io/apiserver/pkg/endpoints/request/requestinfo.go:NewRequestInfo"
+    ],
+    "explanation": "Kubernetes-specific interpretation: GET /api/v1/namespaces/{namespace}/pods maps to resource \"pods\" (group=\"\", version=\"v1\"), but the referenced OpenAPI operation declares an optional \"watch\" query parameter (required=False) and the generic api/http Condition does not record whether the workload sent watch=true or omitted watch. An x-kubernetes-action marker (\"list\") cannot resolve this because k8s.io/apiserver RequestInfo changes Verb from \"list\" to \"watch\" based on the live query.",
+    "k8sInterpretation": true,
+    "missingInformation": [
+      "Selected runtime value of query parameter \"watch\" (optional in OpenAPI; determines Kubernetes verb \"list\" vs \"watch\")",
+      "Concrete target namespace (path carries template \"{namespace}\" only)"
+    ],
+    "resource": "pods",
+    "scope": "namespaced",
+    "status": "ambiguous"
+  },
+  "watchConditionDerived": {
+    "actionablePolicy": null,
+    "apiGroup": "",
+    "apiVersion": "v1",
+    "candidateVerbs": [
+      "list",
+      "watch"
+    ],
+    "evidenceReferences": [
+      "openapi:paths./api/v1/namespaces/{namespace}/pods.get",
+      "openapi:paths./api/v1/namespaces/{namespace}/pods.get.parameters[name=watch]",
+      "k8s.io/apiserver/pkg/endpoints/request/requestinfo.go:NewRequestInfo"
+    ],
+    "explanation": "Kubernetes-specific interpretation: GET /api/v1/namespaces/{namespace}/pods maps to resource \"pods\" (group=\"\", version=\"v1\"), but the referenced OpenAPI operation declares an optional \"watch\" query parameter (required=False) and the generic api/http Condition does not record whether the workload sent watch=true or omitted watch. An x-kubernetes-action marker (\"list\") cannot resolve this because k8s.io/apiserver RequestInfo changes Verb from \"list\" to \"watch\" based on the live query.",
+    "k8sInterpretation": true,
+    "missingInformation": [
+      "Selected runtime value of query parameter \"watch\" (optional in OpenAPI; determines Kubernetes verb \"list\" vs \"watch\")",
+      "Concrete target namespace (path carries template \"{namespace}\" only)"
+    ],
+    "resource": "pods",
+    "scope": "namespaced",
+    "status": "ambiguous"
+  }
+}
