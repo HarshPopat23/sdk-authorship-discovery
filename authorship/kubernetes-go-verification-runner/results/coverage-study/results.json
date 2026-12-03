@@ -1,0 +1,2502 @@
+{
+  "collisions": {
+    "header-orders-collision": {
+      "caseIds": [
+        "param-header-required-idempotency",
+        "param-header-collision-audit"
+      ],
+      "identicalGenericOperations": true,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/orders"
+        }
+      ],
+      "whyItMattersToWorkload": "Required headers such as Idempotency-Key (exactly-once mutation safety) and X-Tenant/X-Audit-Mode (tenant isolation and audit enforcement) alter the operational contract of POST /orders; collapsing both to {method: POST, path: /orders} drops header-level runtime requirements."
+    },
+    "k8s-list-watch-collision": {
+      "identicalGenericCondition": true,
+      "k8sRbacDifference": "list vs watch",
+      "listOperation": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/{namespace}/pods"
+      },
+      "watchOperation": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/{namespace}/pods"
+      },
+      "whyItMattersToWorkload": "In Kubernetes RBAC, list and watch are separate authorization verbs with distinct privilege and long-lived streaming implications; collapsing ?watch=true and plain List to identical {method: GET, path: /api/v1/namespaces/{namespace}/pods} loses the verb distinction."
+    },
+    "query-items-collision": {
+      "caseIds": [
+        "param-query-required-limit",
+        "param-query-collision-filter"
+      ],
+      "identicalGenericOperations": true,
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/items"
+        }
+      ],
+      "whyItMattersToWorkload": "When a workload requires specific query parameters (e.g., bounded pagination limit=25 vs filtered/sorted mode filter=active&sort=desc) for correctness, authorization scope, or SLA safety, collapsing both to {method: GET, path: /items} prevents downstream policy or validation from enforcing the required query parameters. (If query parameters are merely incidental runtime values, this collapse is not a schema gap.)"
+    }
+  },
+  "commonExtensionId": "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml",
+  "counts": {
+    "a": {
+      "environment_blocked": 0,
+      "expected_rejection": 2,
+      "generated_and_correlated": 9,
+      "generation_unsupported": 2,
+      "handwritten_and_correlated": 1,
+      "not_run": 0,
+      "raw_http_correlated": 22,
+      "static_spec_validated": 1,
+      "unexpected_failure": 0
+    },
+    "b": {
+      "inconclusive": 0,
+      "not_assessed": 2,
+      "partially_represented": 4,
+      "rejected_input": 2,
+      "representation_collision": 5,
+      "represented_directly": 4,
+      "represented_via_referenced_spec": 20
+    },
+    "backend": {
+      "controlled_local_server": 24,
+      "microcks": 8,
+      "none_discovery_only": 2,
+      "none_openapi_only": 3,
+      "not_run": 0
+    },
+    "c": {
+      "adapter_not_exercised": 37,
+      "demonstrated_by_adapter": 0,
+      "inconclusive": 0
+    },
+    "controlKind": {
+      "expected_negative_control": 4,
+      "positive_or_gap_probe": 33
+    },
+    "expectedRejectionControls": 4,
+    "invocationOrigin": {
+      "generated_real_sdk": 10,
+      "generated_synthetic_sdk": 1,
+      "handwritten_real_sdk": 1,
+      "raw_http_synthetic": 25
+    },
+    "total": 37,
+    "unexpectedFailures": 0
+  },
+  "k8sExtensionId": "https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
+  "results": [
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "pods-list",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "Pod",
+            "version": "v1"
+          },
+          "kubernetesAction": "list",
+          "operationId": "listCoreV1NamespacedPod",
+          "pathTemplate": "/api/v1/namespaces/{namespace}/pods",
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/namespaces/demo/pods",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "pods",
+          "responseVerified": true,
+          "scope": "namespaced",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+          "sdkSuccess": true,
+          "serverOperation": "GET /api/v1/namespaces/{namespace}/pods",
+          "spanId": "811a01c01ed2d607",
+          "traceId": "f076e37845320051c0df03a73d746597"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "listCoreV1NamespacedPod",
+          "resource": "pods",
+          "scope": "namespaced",
+          "verb": "list"
+        },
+        "ruleId": "pods-list",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+        "spanCount": 1
+      },
+      "httpStatus": 200,
+      "id": "http-get-pods-list",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/namespaces/{namespace}/pods"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/api/v1/namespaces/{namespace}/pods"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-get-pods-list"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-get-pods-list"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "configmaps-create",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "ConfigMap",
+            "version": "v1"
+          },
+          "kubernetesAction": "create",
+          "operationId": "createCoreV1NamespacedConfigMap",
+          "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps",
+          "request": {
+            "method": "POST",
+            "path": "/api/v1/namespaces/demo/configmaps",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "configmaps",
+          "responseVerified": true,
+          "scope": "namespaced",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Create",
+          "sdkSuccess": true,
+          "serverOperation": "POST /api/v1/namespaces/{namespace}/configmaps",
+          "spanId": "e3303e99c740e3c4",
+          "traceId": "0e84bd3ebfa8a81d6c0ee360842ad242"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "createCoreV1NamespacedConfigMap",
+          "resource": "configmaps",
+          "scope": "namespaced",
+          "verb": "create"
+        },
+        "ruleId": "configmaps-create",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Create",
+        "spanCount": 1
+      },
+      "httpStatus": 200,
+      "id": "http-post-configmaps-create",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/namespaces/{namespace}/configmaps"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/api/v1/namespaces/{namespace}/configmaps"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-post-configmaps-create"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-post-configmaps-create"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "configmaps-update",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "ConfigMap",
+            "version": "v1"
+          },
+          "kubernetesAction": "update",
+          "operationId": "replaceCoreV1NamespacedConfigMap",
+          "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+          "request": {
+            "method": "PUT",
+            "path": "/api/v1/namespaces/demo/configmaps/fixture-item",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "configmaps",
+          "responseVerified": true,
+          "scope": "namespaced",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Update",
+          "sdkSuccess": true,
+          "serverOperation": "PUT /api/v1/namespaces/{namespace}/configmaps/{name}",
+          "spanId": "3c5563a88bac65af",
+          "traceId": "8294a43fd24a32b78acda41b0707855d"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "replaceCoreV1NamespacedConfigMap",
+          "resource": "configmaps",
+          "scope": "namespaced",
+          "verb": "update"
+        },
+        "ruleId": "configmaps-update",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Update",
+        "spanCount": 1
+      },
+      "httpStatus": 200,
+      "id": "http-put-configmaps-replace",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "PUT",
+          "path": "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "PUT",
+                  "path": "/api/v1/namespaces/{namespace}/configmaps/{name}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-put-configmaps-replace"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-put-configmaps-replace"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "configmaps-patch",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "ConfigMap",
+            "version": "v1"
+          },
+          "kubernetesAction": "patch",
+          "operationId": "patchCoreV1NamespacedConfigMap",
+          "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/v1/namespaces/demo/configmaps/fixture-item",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "configmaps",
+          "responseVerified": true,
+          "scope": "namespaced",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Patch",
+          "sdkSuccess": true,
+          "serverOperation": "PATCH /api/v1/namespaces/{namespace}/configmaps/{name}",
+          "spanId": "308e8c5d545220f8",
+          "traceId": "712e8059ac62420f12a19fff178df30b"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "patchCoreV1NamespacedConfigMap",
+          "resource": "configmaps",
+          "scope": "namespaced",
+          "verb": "patch"
+        },
+        "ruleId": "configmaps-patch",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Patch",
+        "spanCount": 1
+      },
+      "httpStatus": 200,
+      "id": "http-patch-configmaps-patch",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "PATCH",
+                  "path": "/api/v1/namespaces/{namespace}/configmaps/{name}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-patch-configmaps-patch"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-patch-configmaps-patch"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "configmaps-delete",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "ConfigMap",
+            "version": "v1"
+          },
+          "kubernetesAction": "delete",
+          "operationId": "deleteCoreV1NamespacedConfigMap",
+          "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/v1/namespaces/demo/configmaps/fixture-item",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "configmaps",
+          "responseVerified": true,
+          "scope": "namespaced",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Delete",
+          "sdkSuccess": true,
+          "serverOperation": "DELETE /api/v1/namespaces/{namespace}/configmaps/{name}",
+          "spanId": "550ba7194add4ddb",
+          "traceId": "a94f3c2da3a5cffe154b47c555d32d2e"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "deleteCoreV1NamespacedConfigMap",
+          "resource": "configmaps",
+          "scope": "namespaced",
+          "verb": "delete"
+        },
+        "ruleId": "configmaps-delete",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Delete",
+        "spanCount": 1
+      },
+      "httpStatus": 200,
+      "id": "http-delete-configmaps-delete",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "DELETE",
+          "path": "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "DELETE",
+                  "path": "/api/v1/namespaces/{namespace}/configmaps/{name}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-delete-configmaps-delete"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-delete-configmaps-delete"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_directly",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "bodyLen": 0,
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "http-head-item-exists",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "HEAD",
+          "path": "/items/{itemId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "HEAD",
+                  "path": "/items/{itemId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-head-item-exists"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-head-item-exists"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_directly",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "allow": "GET, HEAD, OPTIONS",
+        "status": 204
+      },
+      "httpStatus": 204,
+      "id": "http-options-cors-preflight",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "OPTIONS",
+          "path": "/items/{itemId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "OPTIONS",
+                  "path": "/items/{itemId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-options-cors-preflight"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-options-cors-preflight"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_directly",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "http_operations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "schemaErr": null,
+        "status": 200,
+        "syntheticLocalOnly": true,
+        "v1alpha4EnumAccepted": true
+      },
+      "httpStatus": 200,
+      "id": "http-trace-synthetic",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "TRACE",
+          "path": "/items/{itemId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "TRACE",
+                  "path": "/items/{itemId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "http-trace-synthetic"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "http-trace-synthetic"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "parameters_constraints",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "concretePath": "/tenants/acme/items/42",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "param-path-required",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/tenants/{tenantId}/items/{itemId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/tenants/{tenantId}/items/{itemId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "param-path-required"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "param-path-required"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "representation_collision",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "parameters_constraints",
+      "collisionGroup": "query-items-collision",
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "query": "limit=25",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "param-query-required-limit",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/items"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/items"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "param-query-required-limit"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "param-query-required-limit"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "representation_collision",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "parameters_constraints",
+      "collisionGroup": "query-items-collision",
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "query": "filter=active&sort=desc",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "param-query-collision-filter",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/items"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/items"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "param-query-collision-filter"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "param-query-collision-filter"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "parameters_constraints",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observedTags": [
+          "a",
+          "b"
+        ],
+        "openapiSerialization": "style=form, explode=true",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "param-query-repeated-tags",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/search"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/search"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "param-query-repeated-tags"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "param-query-repeated-tags"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "representation_collision",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "parameters_constraints",
+      "collisionGroup": "header-orders-collision",
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "headers": {
+          "idempotency-key": "key-123",
+          "x-tenant": "alpha"
+        },
+        "status": 201
+      },
+      "httpStatus": 201,
+      "id": "param-header-required-idempotency",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/orders"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/orders"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "param-header-required-idempotency"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "param-header-required-idempotency"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "representation_collision",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "parameters_constraints",
+      "collisionGroup": "header-orders-collision",
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "headers": {
+          "x-audit-mode": "strict",
+          "x-tenant": "beta"
+        },
+        "status": 201
+      },
+      "httpStatus": 201,
+      "id": "param-header-collision-audit",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/orders"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/orders"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "param-header-collision-audit"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "param-header-collision-audit"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "bodies_responses",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "response": {
+          "orderId": "ord-1",
+          "status": "created"
+        },
+        "status": 201
+      },
+      "httpStatus": 201,
+      "id": "body-json-required-props",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/orders"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/orders"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "body-json-required-props"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "body-json-required-props"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "bodies_responses",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "bodyLen": 0,
+        "status": 204
+      },
+      "httpStatus": 204,
+      "id": "body-empty-204",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "DELETE",
+          "path": "/orders/{orderId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "DELETE",
+                  "path": "/orders/{orderId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "body-empty-204"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "body-empty-204"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "bodies_responses",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "errorBody": {
+          "code": "NOT_FOUND",
+          "message": "order missing"
+        },
+        "status": 404
+      },
+      "httpStatus": 404,
+      "id": "body-documented-404",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/orders/{orderId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/orders/{orderId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "body-documented-404"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "body-documented-404"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "bodies_responses",
+      "collisionGroup": null,
+      "controlKind": "expected_negative_control",
+      "details": {
+        "decodeError": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "httpStatus": 200,
+        "responseParsingOutcome": "failed",
+        "transportSuccess": true
+      },
+      "httpStatus": 200,
+      "id": "body-malformed-200",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/items-malformed"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/items-malformed"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "body-malformed-200"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "body-malformed-200"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "failed",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "bodies_responses",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "status": 201
+      },
+      "httpStatus": 201,
+      "id": "body-multipart-upload",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/uploads"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/uploads"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "body-multipart-upload"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "body-multipart-upload"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "bodies_responses",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "bytesLen": 24,
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "body-binary-download",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/artifacts/{artifactId}/bundle"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/artifacts/{artifactId}/bundle"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "body-binary-download"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "body-binary-download"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "partially_represented",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "behavior_patterns",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "items": [
+          {
+            "id": "e1"
+          },
+          {
+            "id": "e2"
+          }
+        ],
+        "spanCount": 2
+      },
+      "httpStatus": 200,
+      "id": "behavior-pagination-multirequest",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/events"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/events"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "behavior-pagination-multirequest"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "behavior-pagination-multirequest"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "partially_represented",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "behavior_patterns",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "pollPath": "/jobs/job-1",
+        "spanCount": 2
+      },
+      "httpStatus": 200,
+      "id": "behavior-async-202-poll",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/jobs"
+        },
+        {
+          "method": "GET",
+          "path": "/jobs/{jobId}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/jobs"
+                },
+                {
+                  "method": "GET",
+                  "path": "/jobs/{jobId}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "behavior-async-202-poll"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "behavior-async-202-poll"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "partially_represented",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "behavior_patterns",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "eventsReceived": 2
+      },
+      "httpStatus": 200,
+      "id": "behavior-sse-stream-bounded",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/events/stream"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/events/stream"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "behavior-sse-stream-bounded"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "behavior-sse-stream-bounded"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "representation_collision",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "k8s_semantics",
+      "collisionGroup": "k8s-list-watch-collision",
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "pods-list",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "Pod",
+            "version": "v1"
+          },
+          "kubernetesAction": "list",
+          "operationId": "listCoreV1NamespacedPod",
+          "pathTemplate": "/api/v1/namespaces/{namespace}/pods",
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/namespaces/demo/pods",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "pods",
+          "responseVerified": true,
+          "scope": "namespaced",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+          "sdkSuccess": true,
+          "serverOperation": "GET /api/v1/namespaces/{namespace}/pods",
+          "spanId": "20cbcc80294d814b",
+          "traceId": "9c82b738f43c92958850d5df4f6c287e"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "listCoreV1NamespacedPod",
+          "resource": "pods",
+          "scope": "namespaced",
+          "verb": "list"
+        },
+        "ruleId": "pods-list",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+        "spanCount": 1,
+        "watchPairedComparison": {
+          "identicalGenericCondition": true,
+          "k8sRbacDifference": "list vs watch",
+          "listOperation": {
+            "method": "GET",
+            "path": "/api/v1/namespaces/{namespace}/pods"
+          },
+          "watchOperation": {
+            "method": "GET",
+            "path": "/api/v1/namespaces/{namespace}/pods"
+          }
+        }
+      },
+      "httpStatus": 200,
+      "id": "k8s-list-vs-watch-pair",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/namespaces/{namespace}/pods"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/api/v1/namespaces/{namespace}/pods"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "k8s-list-vs-watch-pair"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "k8s-list-vs-watch-pair"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "partially_represented",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "k8s_semantics",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "allNamespacesOpenAPIOp": {
+          "method": "GET",
+          "path": "/api/v1/pods"
+        },
+        "namespaced": {
+          "observed": {
+            "case": "pods-list",
+            "groupVersionKind": {
+              "group": "",
+              "kind": "Pod",
+              "version": "v1"
+            },
+            "kubernetesAction": "list",
+            "operationId": "listCoreV1NamespacedPod",
+            "pathTemplate": "/api/v1/namespaces/{namespace}/pods",
+            "request": {
+              "method": "GET",
+              "path": "/api/v1/namespaces/demo/pods",
+              "status": 200
+            },
+            "requestMatched": true,
+            "resource": "pods",
+            "responseVerified": true,
+            "scope": "namespaced",
+            "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+            "sdkSuccess": true,
+            "serverOperation": "GET /api/v1/namespaces/{namespace}/pods",
+            "spanId": "694b3b4cd7080e59",
+            "traceId": "aeb402c6ee74945fc3f19d9579d39029"
+          },
+          "recoveredFromOpenAPI": {
+            "apiGroup": "",
+            "apiVersion": "v1",
+            "operationId": "listCoreV1NamespacedPod",
+            "resource": "pods",
+            "scope": "namespaced",
+            "verb": "list"
+          },
+          "ruleId": "pods-list",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+          "spanCount": 1
+        }
+      },
+      "httpStatus": 200,
+      "id": "k8s-namespaced-vs-all-namespaces",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/namespaces/{namespace}/pods"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/pods"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/api/v1/namespaces/{namespace}/pods"
+                },
+                {
+                  "method": "GET",
+                  "path": "/api/v1/pods"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "k8s-namespaced-vs-all-namespaces"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "k8s-namespaced-vs-all-namespaces"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "microcks",
+      "c_status": "adapter_not_exercised",
+      "category": "k8s_semantics",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "observed": {
+          "case": "namespaces-list",
+          "groupVersionKind": {
+            "group": "",
+            "kind": "Namespace",
+            "version": "v1"
+          },
+          "kubernetesAction": "list",
+          "operationId": "listCoreV1Namespace",
+          "pathTemplate": "/api/v1/namespaces",
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/namespaces",
+            "status": 200
+          },
+          "requestMatched": true,
+          "resource": "namespaces",
+          "responseVerified": true,
+          "scope": "cluster",
+          "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.List",
+          "sdkSuccess": true,
+          "serverOperation": "GET /api/v1/namespaces",
+          "spanId": "c879a7fc8d02b7e3",
+          "traceId": "24574820df80845c51a17d31239a564c"
+        },
+        "recoveredFromOpenAPI": {
+          "apiGroup": "",
+          "apiVersion": "v1",
+          "operationId": "listCoreV1Namespace",
+          "resource": "namespaces",
+          "scope": "cluster",
+          "verb": "list"
+        },
+        "ruleId": "namespaces-list",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.List",
+        "spanCount": 1
+      },
+      "httpStatus": 200,
+      "id": "k8s-cluster-scoped-namespaces",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/namespaces"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/api/v1/namespaces"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "k8s-cluster-scoped-namespaces"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "k8s-cluster-scoped-namespaces"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generated_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "k8s_semantics",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "httpStatus": 200,
+        "note": "mockspec.py skips subresources on Microcks; exercised via real client-go against local controlled mock",
+        "recoveredFromOpenAPI": {
+          "rejected": "non-top-level core path /api/v1/namespaces/{namespace}/pods/{name}/status"
+        },
+        "ruleId": "pods-updatestatus",
+        "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateStatus"
+      },
+      "httpStatus": 200,
+      "id": "k8s-subresource-pods-status",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [
+        {
+          "method": "PUT",
+          "path": "/api/v1/namespaces/{namespace}/pods/{name}/status"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "PUT",
+                  "path": "/api/v1/namespaces/{namespace}/pods/{name}/status"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "k8s-subresource-pods-status"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "k8s-subresource-pods-status"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_directly",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "evidenceMatchOpenapiRejected": "missing operationId",
+        "operationId": null
+      },
+      "httpStatus": 200,
+      "id": "openapi-missing-operationid",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/ping"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/ping"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "openapi-missing-operationid"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "openapi-missing-operationid"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "expected_rejection",
+      "b_status": "rejected_input",
+      "backend": "none_openapi_only",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "expected_negative_control",
+      "details": {
+        "rejected": "duplicate operationId 'dupOp' on GET /b (already on GET /a)"
+      },
+      "httpStatus": null,
+      "id": "openapi-duplicate-operationid-reject",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [],
+      "profile": null,
+      "requestCorrelation": "rejected_before_http",
+      "responseVerification": "expected_rejection",
+      "schemaError": "no operations emitted",
+      "schemaValid": false,
+      "sdkDecodeOutcome": "not_applicable_static_spec"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "ref": "#/components/schemas/Item",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "openapi-local-ref",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/ref-local"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/ref-local"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "openapi-local-ref"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "openapi-local-ref"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "ref": "./schemas/item.json#/Item",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "openapi-pinned-relative-ref",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/ref-relative"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/ref-relative"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "openapi-pinned-relative-ref"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "openapi-pinned-relative-ref"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "raw_http_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "ref": "https://example.com/pinned/item.json#/Item",
+        "status": 200
+      },
+      "httpStatus": 200,
+      "id": "openapi-pinned-absolute-ref",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/ref-absolute"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/ref-absolute"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "openapi-pinned-absolute-ref"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "openapi-pinned-absolute-ref"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_raw_http"
+    },
+    {
+      "a_status": "expected_rejection",
+      "b_status": "rejected_input",
+      "backend": "none_openapi_only",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "expected_negative_control",
+      "details": {
+        "cyclicRejected": "cyclic $ref detected: #/components/schemas/A",
+        "missingRejected": "missing $ref target '#/components/schemas/Missing'"
+      },
+      "httpStatus": null,
+      "id": "openapi-cyclic-missing-ref-reject",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [],
+      "profile": null,
+      "requestCorrelation": "rejected_before_http",
+      "responseVerification": "expected_rejection",
+      "schemaError": "no operations emitted",
+      "schemaValid": false,
+      "sdkDecodeOutcome": "not_applicable_static_spec"
+    },
+    {
+      "a_status": "static_spec_validated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "none_openapi_only",
+      "c_status": "adapter_not_exercised",
+      "category": "openapi_variations",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "validated303": true,
+        "validated310": true
+      },
+      "httpStatus": null,
+      "id": "openapi-303-vs-310-dialect",
+      "invocationOrigin": "raw_http_synthetic",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/dialect"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/dialect"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "openapi-303-vs-310-dialect"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "openapi-303-vs-310-dialect"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "static_spec_matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "not_applicable_static_spec"
+    },
+    {
+      "a_status": "generation_unsupported",
+      "b_status": "not_assessed",
+      "backend": "none_discovery_only",
+      "c_status": "adapter_not_exercised",
+      "category": "non_k8s_sdk",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "discoveryFailureReason": "no HTTP transport config struct found in github.com/google/go-github/v69 import graph",
+        "sdk": "github.com/google/go-github/v69/github@v69.2.0"
+      },
+      "httpStatus": null,
+      "id": "nonk8s-gogithub-discovery-probe",
+      "invocationOrigin": "generated_real_sdk",
+      "operations": [],
+      "profile": null,
+      "requestCorrelation": "not_applicable_generation_unsupported",
+      "responseVerification": "not_applicable_generation_unsupported",
+      "schemaError": "no operations emitted",
+      "schemaValid": false,
+      "sdkDecodeOutcome": "not_applicable_generation_unsupported"
+    },
+    {
+      "a_status": "handwritten_and_correlated",
+      "b_status": "represented_via_referenced_spec",
+      "backend": "controlled_local_server",
+      "c_status": "adapter_not_exercised",
+      "category": "non_k8s_sdk",
+      "collisionGroup": null,
+      "controlKind": "positive_or_gap_probe",
+      "details": {
+        "sdk": "github.com/google/go-github/v69/github@v69.2.0",
+        "stdout": "method=GET path=/repos/octocat/Hello-World status=200 repo=octocat/Hello-World"
+      },
+      "httpStatus": 200,
+      "id": "nonk8s-gogithub-handwritten-get",
+      "invocationOrigin": "handwritten_real_sdk",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/repos/{owner}/{repo}"
+        }
+      ],
+      "profile": {
+        "apiVersion": "runtimeconditions.io/v1alpha1",
+        "conditions": [
+          {
+            "interface": {
+              "operations": [
+                {
+                  "method": "GET",
+                  "path": "/repos/{owner}/{repo}"
+                }
+              ],
+              "spec": {
+                "format": "openapi",
+                "uri": "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+              },
+              "type": "http"
+            },
+            "kind": "api",
+            "name": "nonk8s-gogithub-handwritten-get"
+          }
+        ],
+        "extensions": [
+          "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+        ],
+        "kind": "RuntimeConditionsProfile",
+        "metadata": {
+          "name": "nonk8s-gogithub-handwritten-get"
+        },
+        "workload": {
+          "uri": "github.com/runtimeconditions/sdk-authorship-discovery/coverage-study",
+          "version": "v0.0.0-study"
+        }
+      },
+      "requestCorrelation": "matched",
+      "responseVerification": "verified",
+      "schemaError": null,
+      "schemaValid": true,
+      "sdkDecodeOutcome": "succeeded"
+    },
+    {
+      "a_status": "generation_unsupported",
+      "b_status": "not_assessed",
+      "backend": "none_discovery_only",
+      "c_status": "adapter_not_exercised",
+      "category": "non_k8s_sdk",
+      "collisionGroup": null,
+      "controlKind": "expected_negative_control",
+      "details": {
+        "discoveryFailureReason": "no HTTP transport config struct found in example.com/nonk8ssdk import graph"
+      },
+      "httpStatus": null,
+      "id": "nonk8s-synthetic-sdk-discovery-reject",
+      "invocationOrigin": "generated_synthetic_sdk",
+      "operations": [],
+      "profile": null,
+      "requestCorrelation": "not_applicable_generation_unsupported",
+      "responseVerification": "expected_rejection",
+      "schemaError": "no operations emitted",
+      "schemaValid": false,
+      "sdkDecodeOutcome": "not_applicable_generation_unsupported"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1
+kind: RuntimeConditionsSDKMapping
+metadata:
+  name: client-go.common-integrations-experiment
+  version: 0.1.0
+sdk:
+  ecosystem: go
+  package: k8s.io/client-go
+  language: go
+extension:
+  id: "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+rules:
+  - id: corev1-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes
+          name: Clientset
+          pointer: true
+        name: CoreV1
+        argumentCount: 0
+        root: true
+    produces:
+      surface: corev1-client
+  - id: configmaps-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: ConfigMaps
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: configmaps-client
+  - id: configmaps-create
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Create
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    condition:
+      writes:
+        - target: kind
+          value: api
+        - target: interface.type
+          value: http
+        - target: interface.spec.format
+          value: openapi
+        - target: interface.spec.uri
+          value: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+        - target: "interface.operations[]"
+          value:
+            method: POST
+            path: "/api/v1/namespaces/{namespace}/configmaps"
+  - id: pods-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Pods
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: pods-client
+  - id: pods-list
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: List
+        receiverSurface: pods-client
+        argumentCount: 2
+    condition:
+      writes:
+        - target: kind
+          value: api
+        - target: interface.type
+          value: http
+        - target: interface.spec.format
+          value: openapi
+        - target: interface.spec.uri
+          value: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+        - target: "interface.operations[]"
+          value:
+            method: GET
+            path: "/api/v1/namespaces/{namespace}/pods"

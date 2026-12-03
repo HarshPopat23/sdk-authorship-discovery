@@ -1,0 +1,133 @@
+profiles:
+  - caseId: http-get-pods-list
+    profile:
+      apiVersion: runtimeconditions.io/v1alpha1
+      kind: RuntimeConditionsProfile
+      metadata:
+        name: http-get-pods-list
+      workload:
+        uri: github.com/runtimeconditions/sdk-authorship-discovery/coverage-study
+        version: v0.0.0-study
+      extensions:
+        - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+      conditions:
+        - name: http-get-pods-list
+          kind: api
+          interface:
+            type: http
+            spec:
+              format: openapi
+              uri: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+            operations:
+              - method: GET
+                path: "/api/v1/namespaces/{namespace}/pods"
+  - caseId: http-post-configmaps-create
+    profile:
+      apiVersion: runtimeconditions.io/v1alpha1
+      kind: RuntimeConditionsProfile
+      metadata:
+        name: http-post-configmaps-create
+      workload:
+        uri: github.com/runtimeconditions/sdk-authorship-discovery/coverage-study
+        version: v0.0.0-study
+      extensions:
+        - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+      conditions:
+        - name: http-post-configmaps-create
+          kind: api
+          interface:
+            type: http
+            spec:
+              format: openapi
+              uri: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+            operations:
+              - method: POST
+                path: "/api/v1/namespaces/{namespace}/configmaps"
+  - caseId: http-head-item-exists
+    profile:
+      apiVersion: runtimeconditions.io/v1alpha1
+      kind: RuntimeConditionsProfile
+      metadata:
+        name: http-head-item-exists
+      workload:
+        uri: github.com/runtimeconditions/sdk-authorship-discovery/coverage-study
+        version: v0.0.0-study
+      extensions:
+        - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+      conditions:
+        - name: http-head-item-exists
+          kind: api
+          interface:
+            type: http
+            spec:
+              format: openapi
+              uri: "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+            operations:
+              - method: HEAD
+                path: "/items/{itemId}"
+  - caseId: param-query-required-limit
+    profile:
+      apiVersion: runtimeconditions.io/v1alpha1
+      kind: RuntimeConditionsProfile
+      metadata:
+        name: param-query-required-limit
+      workload:
+        uri: github.com/runtimeconditions/sdk-authorship-discovery/coverage-study
+        version: v0.0.0-study
+      extensions:
+        - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+      conditions:
+        - name: param-query-required-limit
+          kind: api
+          interface:
+            type: http
+            spec:
+              format: openapi
+              uri: "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+            operations:
+              - method: GET
+                path: /items
+  - caseId: behavior-pagination-multirequest
+    profile:
+      apiVersion: runtimeconditions.io/v1alpha1
+      kind: RuntimeConditionsProfile
+      metadata:
+        name: behavior-pagination-multirequest
+      workload:
+        uri: github.com/runtimeconditions/sdk-authorship-discovery/coverage-study
+        version: v0.0.0-study
+      extensions:
+        - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+      conditions:
+        - name: behavior-pagination-multirequest
+          kind: api
+          interface:
+            type: http
+            spec:
+              format: openapi
+              uri: "https://example.invalid/specs/bounded-coverage/v1/openapi.json"
+            operations:
+              - method: GET
+                path: /events
+  - caseId: k8s-subresource-pods-status
+    profile:
+      apiVersion: runtimeconditions.io/v1alpha1
+      kind: RuntimeConditionsProfile
+      metadata:
+        name: k8s-subresource-pods-status
+      workload:
+        uri: github.com/runtimeconditions/sdk-authorship-discovery/coverage-study
+        version: v0.0.0-study
+      extensions:
+        - "https://runtimeconditions.io/extensions/rc/common-integrations/v1alpha4/runtimeconditions.extension.yaml"
+      conditions:
+        - name: k8s-subresource-pods-status
+          kind: api
+          interface:
+            type: http
+            spec:
+              format: openapi
+              uri: "https://raw.githubusercontent.com/kubernetes/kubernetes/24e2b02af5543d7910c2bb074c7264df5a8f0467/api/openapi-spec/v3/api__v1_openapi.json"
+            operations:
+              - method: PUT
+                path: "/api/v1/namespaces/{namespace}/pods/{name}/status"

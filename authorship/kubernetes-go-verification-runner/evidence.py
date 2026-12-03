@@ -120,6 +120,7 @@ def verify_observation(invocation, spans, document, service, candidate=None):
         'traceId': trace,
         'spanId': span['spanId'],
         'request': {'method': request['method'], 'path': path, 'status': request['status']},
+        'pathTemplate': template,
         'serverOperation': attrs['operation.name'],
         'operationId': operation['operationId'],
         'kubernetesAction': norm_k8s_action,
