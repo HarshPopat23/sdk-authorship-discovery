@@ -9,23 +9,26 @@ FIXTURE_NAMESPACE = 'demo'
 FIXTURE_OBJECT_NAME = 'fixture-item'
 
 
-def classify_top_level_core_path(path: str):
+def classify_top_level_core_path(path: str, method: str = 'get'):
     if not path.startswith('/api/v1/'):
         return None
     parts = path[len('/api/v1/'):].split('/')
     if any(not p for p in parts):
         return None
+    m = method.lower()
     is_param = lambda seg: len(seg) >= 3 and seg[0] == '{' and seg[-1] == '}'
-    if len(parts) == 1 and not is_param(parts[0]):
-        return ('cluster', parts[0], 'list')
-    if len(parts) == 2 and not is_param(parts[0]) and is_param(parts[1]):
-        return ('cluster', parts[0], 'get')
-    if len(parts) == 3 and parts[0] == 'namespaces' and is_param(parts[1]) and not is_param(parts[2]):
+    collection_verbs = {'get': 'list', 'post': 'create'}
+    item_verbs = {'get': 'get', 'put': 'update', 'patch': 'patch', 'delete': 'delete'}
+    if len(parts) == 1 and not is_param(parts[0]) and m in collection_verbs:
+        return ('cluster', parts[0], collection_verbs[m])
+    if len(parts) == 2 and not is_param(parts[0]) and is_param(parts[1]) and m in item_verbs:
+        return ('cluster', parts[0], item_verbs[m])
+    if len(parts) == 3 and parts[0] == 'namespaces' and is_param(parts[1]) and not is_param(parts[2]) and m in collection_verbs:
         if parts[2] in ('status', 'finalize'):
             return None
-        return ('namespaced', parts[2], 'list')
-    if len(parts) == 4 and parts[0] == 'namespaces' and is_param(parts[1]) and not is_param(parts[2]) and is_param(parts[3]):
-        return ('namespaced', parts[2], 'get')
+        return ('namespaced', parts[2], collection_verbs[m])
+    if len(parts) == 4 and parts[0] == 'namespaces' and is_param(parts[1]) and not is_param(parts[2]) and is_param(parts[3]) and m in item_verbs:
+        return ('namespaced', parts[2], item_verbs[m])
     return None
 
 
@@ -103,34 +106,38 @@ def build_mock_documents(raw_openapi: bytes) -> tuple[dict[str, bytes], list[dic
 
     enriched = []
     for path, item in sorted(examples['paths'].items()):
-        classified = classify_top_level_core_path(path)
-        if not classified or 'get' not in item:
-            continue
-        scope, resource, action = classified
-        op = item['get']
-        gvk = op.get('x-kubernetes-group-version-kind') or {}
-        if gvk.get('group') != '' or gvk.get('version') != 'v1' or not gvk.get('kind'):
-            continue
-        resp_200 = op.get('responses', {}).get('200', {}).get('content', {}).get('application/json')
-        if not resp_200 or 'schema' not in resp_200:
-            continue
+        for http_method in ('get', 'post', 'put', 'patch', 'delete'):
+            if http_method not in item:
+                continue
+            classified = classify_top_level_core_path(path, http_method)
+            if not classified:
+                continue
+            scope, resource, action = classified
+            op = item[http_method]
+            gvk = op.get('x-kubernetes-group-version-kind') or {}
+            if gvk.get('group') != '' or gvk.get('version') != 'v1' or not gvk.get('kind'):
+                continue
+            resp_200 = op.get('responses', {}).get('200', {}).get('content', {}).get('application/json')
+            if not resp_200 or 'schema' not in resp_200:
+                continue
 
-        for param in item.get('parameters', []):
-            if param.get('in') == 'path':
-                val = {'namespace': FIXTURE_NAMESPACE, 'name': FIXTURE_OBJECT_NAME}.get(param['name'])
-                if val is not None:
-                    param['examples'] = {'fixture': {'value': val}}
+            for param in item.get('parameters', []):
+                if param.get('in') == 'path':
+                    val = {'namespace': FIXTURE_NAMESPACE, 'name': FIXTURE_OBJECT_NAME}.get(param['name'])
+                    if val is not None:
+                        param['examples'] = {'fixture': {'value': val}}
 
-        value = build_example_from_schema(source, resp_200['schema'], scope, action, gvk['kind'])
-        validate_against_openapi_schema(source, resp_200['schema'], value)
-        resp_200['examples'] = {'fixture': {'value': value}}
-        enriched.append({
-            'path': path,
-            'operationId': op['operationId'],
-            'scope': scope,
-            'resource': resource,
-            'action': action,
-        })
+            value = build_example_from_schema(source, resp_200['schema'], scope, action, gvk['kind'])
+            validate_against_openapi_schema(source, resp_200['schema'], value)
+            resp_200['examples'] = {'fixture': {'value': value}}
+            enriched.append({
+                'path': path,
+                'method': http_method.upper(),
+                'operationId': op['operationId'],
+                'scope': scope,
+                'resource': resource,
+                'action': action,
+            })
 
     malformed = copy.deepcopy(examples)
     malformed['info']['title'] = 'rc-kubernetes-malformed'

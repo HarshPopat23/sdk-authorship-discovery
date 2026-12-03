@@ -4,6 +4,16 @@ from urllib.parse import urlsplit
 from mockspec import classify_top_level_core_path
 
 HTTP_METHODS = {'get', 'post', 'put', 'delete', 'patch', 'head', 'options', 'trace'}
+ACTION_TO_VERB = {
+    'list': 'list',
+    'get': 'get',
+    'post': 'create',
+    'create': 'create',
+    'put': 'update',
+    'update': 'update',
+    'patch': 'patch',
+    'delete': 'delete',
+}
 
 
 class Rejected(ValueError):
@@ -82,18 +92,21 @@ def verify_observation(invocation, spans, document, service, candidate=None):
     if uri.path != request['path'] or uri.query or uri.fragment or event.get('http.method') != request['method'] or event.get('query.string') != 'empty':
         raise Rejected('server request disagrees with client request')
 
-    classified = classify_top_level_core_path(template)
+    classified = classify_top_level_core_path(template, request['method'])
     if not classified:
         raise Rejected(f'unsupported OpenAPI path shape {template!r}')
     obs_scope, obs_resource, obs_action = classified
+    norm_k8s_action = ACTION_TO_VERB.get(operation.get('x-kubernetes-action', ''))
+    if not norm_k8s_action or norm_k8s_action != obs_action:
+        raise Rejected(f"OpenAPI action {operation.get('x-kubernetes-action')!r} disagrees with {obs_action!r}")
     gvk = operation.get('x-kubernetes-group-version-kind') or {}
 
     if candidate is not None:
         cond = candidate['condition']
         if operation['operationId'] != candidate['operationId']:
             raise Rejected(f"operationId mismatch: observed {operation['operationId']} != candidate {candidate['operationId']}")
-        if operation.get('x-kubernetes-action') != cond['verb'] or obs_action != cond['verb']:
-            raise Rejected(f"verb/action mismatch: observed {operation.get('x-kubernetes-action')} != candidate {cond['verb']}")
+        if norm_k8s_action != cond['verb']:
+            raise Rejected(f"verb/action mismatch: observed {norm_k8s_action} != candidate {cond['verb']}")
         if gvk.get('group', '') != cond['apiGroup'] or gvk.get('version') != cond['apiVersion']:
             raise Rejected('GVK disagrees with candidate Condition')
         if obs_resource != cond['resource']:
@@ -109,7 +122,7 @@ def verify_observation(invocation, spans, document, service, candidate=None):
         'request': {'method': request['method'], 'path': path, 'status': request['status']},
         'serverOperation': attrs['operation.name'],
         'operationId': operation['operationId'],
-        'kubernetesAction': operation.get('x-kubernetes-action'),
+        'kubernetesAction': norm_k8s_action,
         'groupVersionKind': gvk,
         'resource': obs_resource,
         'scope': obs_scope,
@@ -212,7 +225,7 @@ def build_sdk_mapping(manifest: dict, chains_data: dict, observations: list[dict
             parent_surface = surface
 
         gvk = obs.get('groupVersionKind') or {}
-        arg_count = 2 if case['methodName'] == 'List' else 3
+        arg_count = case.get('argumentCount', 0)
         rules.append({
             'id': rule_id,
             'match': {

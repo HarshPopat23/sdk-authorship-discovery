@@ -78,12 +78,26 @@ func TestCrossValidateAndDeterministicCodegen(t *testing.T) {
 		t.Fatal("generated cases.json is not deterministic across contract order")
 	}
 
-	// Verify generated files match committed artifacts
+	// Verify committed invoke/generated_cases.go matches standalone SDK discovery output
+	sdkPlan, err := DiscoverPlanFromSDK(
+		oBytes,
+		".",
+		[]string{"k8s.io/client-go/kubernetes", "k8s.io/client-go/kubernetes/typed/core/v1"},
+		testConstructor,
+		"https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
+	)
+	if err != nil {
+		t.Fatalf("DiscoverPlanFromSDK: %v", err)
+	}
+	sdkGo, err := GenerateGoCasesFromPlan(sdkPlan)
+	if err != nil {
+		t.Fatal(err)
+	}
 	committedGo, err := os.ReadFile(filepath.Join("invoke", "generated_cases.go"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !bytes.Equal(bytes.ReplaceAll(committedGo, []byte("\r\n"), []byte("\n")), bytes.ReplaceAll(go1, []byte("\r\n"), []byte("\n"))) {
+	if !bytes.Equal(bytes.ReplaceAll(committedGo, []byte("\r\n"), []byte("\n")), bytes.ReplaceAll(sdkGo, []byte("\r\n"), []byte("\n"))) {
 		t.Fatal("invoke/generated_cases.go differs from generator output")
 	}
 }
@@ -465,7 +479,10 @@ func TestDiscoverPlanFromSDKWithoutMapping(t *testing.T) {
 	for _, rc := range plan.Cases {
 		seen[rc.Spec.RuleID] = true
 	}
-	for _, want := range []string{"pods-list", "configmaps-get", "deployments-list", "deployments-get"} {
+	for _, want := range []string{
+		"pods-list", "pods-create", "pods-update", "pods-patch", "pods-delete",
+		"configmaps-get", "deployments-list", "deployments-create", "deployments-delete",
+	} {
 		if !seen[want] {
 			t.Fatalf("missing SDK-discovered case %q", want)
 		}
@@ -474,7 +491,20 @@ func TestDiscoverPlanFromSDKWithoutMapping(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GenerateGoCasesFromPlan: %v", err)
 	}
-	if !strings.Contains(string(goSrc), `"pods-list":`) || !strings.Contains(string(goSrc), `"deployments-list":`) {
-		t.Fatalf("generated Go source missing expected discovered cases")
+	src := string(goSrc)
+	for _, want := range []string{
+		`"pods-list":`,
+		`"pods-create":`,
+		`"pods-update":`,
+		`"pods-patch":`,
+		`"pods-delete":`,
+		`"deployments-list":`,
+		`ObjectMeta:`,
+		`"application/merge-patch+json"`,
+		`[]byte("{}")`,
+	} {
+		if !strings.Contains(src, want) {
+			t.Fatalf("generated Go source missing %q", want)
+		}
 	}
 }

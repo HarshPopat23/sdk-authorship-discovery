@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
-from evidence import HTTP_METHODS, Rejected, build_sdk_mapping, dump_yaml, event_attributes, verify_observation
+from evidence import HTTP_METHODS, Rejected, build_sdk_mapping, dump_yaml, event_attributes, match_openapi, verify_observation
 from mockspec import build_mock_documents
 import prepare
 
@@ -180,7 +180,13 @@ def reconcile_coverage(candidate_ids: list[str], outcomes: list[dict]) -> dict:
     }
 
 
-def run(host: str, out_path: Path, coverage_out: Path, mapping_out: Path = ROOT / '.cache' / 'runtimeconditions.sdk-mapping.yaml', timeout: int = 20) -> None:
+def run(
+    host: str,
+    out_path: Path,
+    coverage_out: Path,
+    mapping_out: Path = ROOT / 'results' / 'runtimeconditions.sdk-mapping.yaml',
+    timeout: int = 20,
+) -> None:
     try:
         _run_inner(host, out_path, coverage_out, mapping_out, timeout)
     except Exception:
@@ -234,23 +240,67 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path,
             assert len(imported) == len(expected_ops) and set(imported) == expected_ops
 
         observations = []
+        matched_cases = []
         outcomes = []
         seen_traces = set()
         first_positive = None
 
         for candidate in manifest['cases']:
             rule_id = candidate['ruleId']
-            invocation = json.loads(
-                subprocess.check_output(
-                    [str(binary), '--host', base, '--service', 'rc-kubernetes-core', '--case', rule_id],
-                    text=True,
-                    timeout=20,
-                )
+            expected_cand = candidate if candidate.get('condition') else None
+            proc = subprocess.run(
+                [str(binary), '--host', base, '--service', 'rc-kubernetes-core', '--case', rule_id],
+                capture_output=True,
+                text=True,
+                timeout=20,
             )
+            if proc.returncode != 0:
+                if expected_cand is None:
+                    outcomes.append({
+                        'ruleId': rule_id,
+                        'sdkMethod': candidate['sdkMethod'],
+                        'routingVerified': False,
+                        'sdkDecoded': False,
+                        'responseVerified': False,
+                        'status': 'local_invocation_error',
+                    })
+                    continue
+                raise RuntimeError(f'invoke failed on {rule_id}: {proc.stderr.strip()}')
+            invocation = json.loads(proc.stdout)
             assert invocation['traceId'] not in seen_traces
             seen_traces.add(invocation['traceId'])
+            if expected_cand is None and not invocation.get('requests'):
+                outcomes.append({
+                    'ruleId': rule_id,
+                    'sdkMethod': candidate['sdkMethod'],
+                    'routingVerified': False,
+                    'sdkDecoded': invocation['sdkSuccess'],
+                    'responseVerified': invocation['responseVerified'],
+                    'status': 'local_invocation_error',
+                })
+                continue
+            req0 = (invocation.get('requests') or [{}])[0]
+            prefix = '/rest/rc-kubernetes-core/v1.36.2'
+            req_path = req0.get('path', '')
+            if expected_cand is None and req0.get('status') != 200 and req_path.startswith(prefix + '/'):
+                try:
+                    match_openapi(document, req0['method'], req_path[len(prefix):])
+                    status_label = 'unverified_mock_route'
+                except Rejected:
+                    status_label = 'no_openapi_operation'
+                outcomes.append({
+                    'ruleId': rule_id,
+                    'sdkMethod': candidate['sdkMethod'],
+                    'httpStatus': req0.get('status'),
+                    'routingVerified': False,
+                    'sdkDecoded': invocation['sdkSuccess'],
+                    'responseVerified': invocation['responseVerified'],
+                    'status': status_label,
+                })
+                continue
+
             spans = trace(base, invocation['traceId'])
-            expected_cand = candidate if candidate.get('condition') else None
+
             result = verify_observation(invocation, spans, document, 'rc-kubernetes-core', candidate=expected_cand)
             assert not invocation.get('constructionError'), f"unexpected constructionError on {rule_id}"
             assert result['request']['status'] == 200
@@ -258,6 +308,7 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path,
             result['service'] = 'rc-kubernetes-core'
             result['spans'] = normalized_spans(spans)
             observations.append(result)
+            matched_cases.append(candidate)
             outcomes.append({
                 'ruleId': rule_id,
                 'sdkMethod': candidate['sdkMethod'],
@@ -330,7 +381,8 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path,
             })
 
         reconciled = reconcile_coverage([c['ruleId'] for c in manifest['cases']], outcomes)
-        assert reconciled['countsByStatus'] == {'routing_and_response_verified': len(manifest['cases'])}
+        assert reconciled['countsByStatus'].get('routing_and_response_verified', 0) == len(observations)
+        assert sum(reconciled['countsByStatus'].values()) == len(manifest['cases'])
 
         evidence_report = {
             'goVersion': go_version,
@@ -342,7 +394,7 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path,
             'rejectedControls': rejected_controls,
         }
 
-        emitted_mapping = build_sdk_mapping(manifest, chains_data, observations)
+        emitted_mapping = build_sdk_mapping({**manifest, 'cases': matched_cases}, chains_data, observations)
         mapping_yaml = dump_yaml(emitted_mapping) + '\n'
         mapping_out.parent.mkdir(parents=True, exist_ok=True)
         mapping_out.write_bytes(mapping_yaml.encode())
@@ -357,9 +409,9 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path,
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default=DEFAULT_HOST)
-    parser.add_argument('--out', type=Path, default=ROOT / '.cache' / 'evidence.json')
-    parser.add_argument('--coverage-out', type=Path, default=ROOT / '.cache' / 'coverage-report.json')
-    parser.add_argument('--mapping-out', type=Path, default=ROOT / '.cache' / 'runtimeconditions.sdk-mapping.yaml')
+    parser.add_argument('--out', type=Path, default=ROOT / 'results' / 'evidence.json')
+    parser.add_argument('--coverage-out', type=Path, default=ROOT / 'results' / 'coverage.json')
+    parser.add_argument('--mapping-out', type=Path, default=ROOT / 'results' / 'runtimeconditions.sdk-mapping.yaml')
     parser.add_argument('--timeout', type=int, default=20)
     args = parser.parse_args()
     run(args.host, args.out, args.coverage_out, args.mapping_out, args.timeout)

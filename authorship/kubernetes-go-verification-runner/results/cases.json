@@ -5,6 +5,48 @@
   "extensionId": "https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml",
   "cases": [
     {
+      "ruleId": "componentstatuses-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Apply",
+      "getter": "ComponentStatuses",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ComponentStatusInterface",
+      "scope": "cluster",
+      "methodName": "Apply",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "componentstatuses-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Create",
+      "getter": "ComponentStatuses",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ComponentStatusInterface",
+      "scope": "cluster",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "componentstatuses-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Delete",
+      "getter": "ComponentStatuses",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ComponentStatusInterface",
+      "scope": "cluster",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "componentstatuses-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.DeleteCollection",
+      "getter": "ComponentStatuses",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ComponentStatusInterface",
+      "scope": "cluster",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3
+    },
+    {
       "ruleId": "componentstatuses-get",
       "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Get",
       "getter": "ComponentStatuses",
@@ -12,6 +54,7 @@
       "interface": "ComponentStatusInterface",
       "scope": "cluster",
       "methodName": "Get",
+      "argumentCount": 3,
       "fixtureName": "fixture-item"
     },
     {
@@ -21,7 +64,76 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "ComponentStatusInterface",
       "scope": "cluster",
-      "methodName": "List"
+      "methodName": "List",
+      "argumentCount": 2
+    },
+    {
+      "ruleId": "componentstatuses-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Patch",
+      "getter": "ComponentStatuses",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ComponentStatusInterface",
+      "scope": "cluster",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "componentstatuses-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Update",
+      "getter": "ComponentStatuses",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ComponentStatusInterface",
+      "scope": "cluster",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "configmaps-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Apply",
+      "getter": "ConfigMaps",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ConfigMapInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "configmaps-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Create",
+      "getter": "ConfigMaps",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ConfigMapInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "configmaps-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Delete",
+      "getter": "ConfigMaps",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ConfigMapInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "configmaps-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.DeleteCollection",
+      "getter": "ConfigMaps",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ConfigMapInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
+      "namespace": "demo"
     },
     {
       "ruleId": "configmaps-get",
@@ -31,6 +143,7 @@
       "interface": "ConfigMapInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -42,6 +155,77 @@
       "interface": "ConfigMapInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "configmaps-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Patch",
+      "getter": "ConfigMaps",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ConfigMapInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "configmaps-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Update",
+      "getter": "ConfigMaps",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ConfigMapInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "endpoints-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Apply",
+      "getter": "Endpoints",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EndpointsInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "endpoints-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Create",
+      "getter": "Endpoints",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EndpointsInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "endpoints-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Delete",
+      "getter": "Endpoints",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EndpointsInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "endpoints-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.DeleteCollection",
+      "getter": "Endpoints",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EndpointsInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -52,6 +236,7 @@
       "interface": "EndpointsInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -63,6 +248,101 @@
       "interface": "EndpointsInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "endpoints-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Patch",
+      "getter": "Endpoints",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EndpointsInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "endpoints-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Update",
+      "getter": "Endpoints",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EndpointsInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Apply",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "events-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Create",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-createwitheventnamespace",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.CreateWithEventNamespace",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "CreateWithEventNamespace",
+      "argumentCount": 1,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-createwitheventnamespacewithcontext",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.CreateWithEventNamespaceWithContext",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "CreateWithEventNamespaceWithContext",
+      "argumentCount": 2,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Delete",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.DeleteCollection",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -73,6 +353,7 @@
       "interface": "EventInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -84,6 +365,125 @@
       "interface": "EventInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "events-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Patch",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-patchwitheventnamespace",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.PatchWithEventNamespace",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "PatchWithEventNamespace",
+      "argumentCount": 2,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-patchwitheventnamespacewithcontext",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.PatchWithEventNamespaceWithContext",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "PatchWithEventNamespaceWithContext",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Update",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-updatewitheventnamespace",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.UpdateWithEventNamespace",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateWithEventNamespace",
+      "argumentCount": 1,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "events-updatewitheventnamespacewithcontext",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.UpdateWithEventNamespaceWithContext",
+      "getter": "Events",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "EventInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateWithEventNamespaceWithContext",
+      "argumentCount": 2,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "limitranges-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Apply",
+      "getter": "LimitRanges",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "LimitRangeInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "limitranges-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Create",
+      "getter": "LimitRanges",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "LimitRangeInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "limitranges-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Delete",
+      "getter": "LimitRanges",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "LimitRangeInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "limitranges-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.DeleteCollection",
+      "getter": "LimitRanges",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "LimitRangeInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -94,6 +494,7 @@
       "interface": "LimitRangeInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -105,7 +506,85 @@
       "interface": "LimitRangeInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
       "namespace": "demo"
+    },
+    {
+      "ruleId": "limitranges-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Patch",
+      "getter": "LimitRanges",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "LimitRangeInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "limitranges-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Update",
+      "getter": "LimitRanges",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "LimitRangeInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "namespaces-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Apply",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "Apply",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "namespaces-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.ApplyStatus",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "namespaces-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Create",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "namespaces-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Delete",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "namespaces-finalize",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Finalize",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "Finalize",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "namespaces-get",
@@ -115,6 +594,7 @@
       "interface": "NamespaceInterface",
       "scope": "cluster",
       "methodName": "Get",
+      "argumentCount": 3,
       "fixtureName": "fixture-item"
     },
     {
@@ -124,7 +604,93 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "NamespaceInterface",
       "scope": "cluster",
-      "methodName": "List"
+      "methodName": "List",
+      "argumentCount": 2
+    },
+    {
+      "ruleId": "namespaces-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Patch",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "namespaces-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Update",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "namespaces-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.UpdateStatus",
+      "getter": "Namespaces",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NamespaceInterface",
+      "scope": "cluster",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "nodes-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Apply",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "Apply",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "nodes-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.ApplyStatus",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "nodes-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Create",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "nodes-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Delete",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "nodes-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.DeleteCollection",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3
     },
     {
       "ruleId": "nodes-get",
@@ -134,6 +700,7 @@
       "interface": "NodeInterface",
       "scope": "cluster",
       "methodName": "Get",
+      "argumentCount": 3,
       "fixtureName": "fixture-item"
     },
     {
@@ -143,7 +710,109 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "NodeInterface",
       "scope": "cluster",
-      "methodName": "List"
+      "methodName": "List",
+      "argumentCount": 2
+    },
+    {
+      "ruleId": "nodes-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Patch",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "nodes-patchstatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.PatchStatus",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "PatchStatus",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "nodes-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Update",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "nodes-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.UpdateStatus",
+      "getter": "Nodes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "NodeInterface",
+      "scope": "cluster",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Apply",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.ApplyStatus",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Create",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Delete",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.DeleteCollection",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
+      "namespace": "demo"
     },
     {
       "ruleId": "persistentvolumeclaims-get",
@@ -153,6 +822,7 @@
       "interface": "PersistentVolumeClaimInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -164,7 +834,96 @@
       "interface": "PersistentVolumeClaimInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
       "namespace": "demo"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Patch",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Update",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumeclaims-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.UpdateStatus",
+      "getter": "PersistentVolumeClaims",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeClaimInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumes-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Apply",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "Apply",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "persistentvolumes-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.ApplyStatus",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3
+    },
+    {
+      "ruleId": "persistentvolumes-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Create",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumes-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Delete",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumes-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.DeleteCollection",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3
     },
     {
       "ruleId": "persistentvolumes-get",
@@ -174,6 +933,7 @@
       "interface": "PersistentVolumeInterface",
       "scope": "cluster",
       "methodName": "Get",
+      "argumentCount": 3,
       "fixtureName": "fixture-item"
     },
     {
@@ -183,7 +943,146 @@
       "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
       "interface": "PersistentVolumeInterface",
       "scope": "cluster",
-      "methodName": "List"
+      "methodName": "List",
+      "argumentCount": 2
+    },
+    {
+      "ruleId": "persistentvolumes-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Patch",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumes-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Update",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "persistentvolumes-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.UpdateStatus",
+      "getter": "PersistentVolumes",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PersistentVolumeInterface",
+      "scope": "cluster",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Apply",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "pods-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.ApplyStatus",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "pods-bind",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Bind",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Bind",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Create",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Delete",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.DeleteCollection",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "pods-evict",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Evict",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Evict",
+      "argumentCount": 2,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-evictv1",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.EvictV1",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "EvictV1",
+      "argumentCount": 2,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-evictv1beta1",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.EvictV1beta1",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "EvictV1beta1",
+      "argumentCount": 2,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "pods-get",
@@ -193,6 +1092,7 @@
       "interface": "PodInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -204,6 +1104,113 @@
       "interface": "PodInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "pods-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Patch",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Update",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-updateephemeralcontainers",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateEphemeralContainers",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateEphemeralContainers",
+      "argumentCount": 4,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-updateresize",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateResize",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateResize",
+      "argumentCount": 4,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "pods-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateStatus",
+      "getter": "Pods",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "podtemplates-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Apply",
+      "getter": "PodTemplates",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodTemplateInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "podtemplates-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Create",
+      "getter": "PodTemplates",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodTemplateInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "podtemplates-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Delete",
+      "getter": "PodTemplates",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodTemplateInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "podtemplates-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.DeleteCollection",
+      "getter": "PodTemplates",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodTemplateInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -214,6 +1221,7 @@
       "interface": "PodTemplateInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -225,6 +1233,88 @@
       "interface": "PodTemplateInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "podtemplates-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Patch",
+      "getter": "PodTemplates",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodTemplateInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "podtemplates-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Update",
+      "getter": "PodTemplates",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "PodTemplateInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Apply",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "replicationcontrollers-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.ApplyStatus",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "replicationcontrollers-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Create",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Delete",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.DeleteCollection",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -235,6 +1325,19 @@
       "interface": "ReplicationControllerInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-getscale",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.GetScale",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "GetScale",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -246,6 +1349,112 @@
       "interface": "ReplicationControllerInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "replicationcontrollers-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Patch",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Update",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-updatescale",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.UpdateScale",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateScale",
+      "argumentCount": 4,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "replicationcontrollers-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.UpdateStatus",
+      "getter": "ReplicationControllers",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ReplicationControllerInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "resourcequotas-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Apply",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "resourcequotas-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.ApplyStatus",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "resourcequotas-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Create",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "resourcequotas-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Delete",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "resourcequotas-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.DeleteCollection",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -256,6 +1465,7 @@
       "interface": "ResourceQuotaInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -267,6 +1477,89 @@
       "interface": "ResourceQuotaInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "resourcequotas-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Patch",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "resourcequotas-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Update",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "resourcequotas-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.UpdateStatus",
+      "getter": "ResourceQuotas",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ResourceQuotaInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "secrets-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Apply",
+      "getter": "Secrets",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "SecretInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "secrets-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Create",
+      "getter": "Secrets",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "SecretInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "secrets-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Delete",
+      "getter": "Secrets",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "SecretInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "secrets-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.DeleteCollection",
+      "getter": "Secrets",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "SecretInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -277,6 +1570,7 @@
       "interface": "SecretInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -288,6 +1582,89 @@
       "interface": "SecretInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "secrets-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Patch",
+      "getter": "Secrets",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "SecretInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "secrets-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Update",
+      "getter": "Secrets",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "SecretInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "serviceaccounts-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Apply",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "serviceaccounts-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Create",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "serviceaccounts-createtoken",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.CreateToken",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "CreateToken",
+      "argumentCount": 4,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "serviceaccounts-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Delete",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "serviceaccounts-deletecollection",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.DeleteCollection",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "DeleteCollection",
+      "argumentCount": 3,
       "namespace": "demo"
     },
     {
@@ -298,6 +1675,7 @@
       "interface": "ServiceAccountInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -309,7 +1687,78 @@
       "interface": "ServiceAccountInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
       "namespace": "demo"
+    },
+    {
+      "ruleId": "serviceaccounts-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Patch",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "serviceaccounts-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Update",
+      "getter": "ServiceAccounts",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceAccountInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "services-apply",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Apply",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "Apply",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "services-applystatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.ApplyStatus",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "ApplyStatus",
+      "argumentCount": 3,
+      "namespace": "demo"
+    },
+    {
+      "ruleId": "services-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Create",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "Create",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "services-delete",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Delete",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "Delete",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "services-get",
@@ -319,6 +1768,7 @@
       "interface": "ServiceInterface",
       "scope": "namespaced",
       "methodName": "Get",
+      "argumentCount": 3,
       "namespace": "demo",
       "fixtureName": "fixture-item"
     },
@@ -330,7 +1780,44 @@
       "interface": "ServiceInterface",
       "scope": "namespaced",
       "methodName": "List",
+      "argumentCount": 2,
       "namespace": "demo"
+    },
+    {
+      "ruleId": "services-patch",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Patch",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "Patch",
+      "argumentCount": 5,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "services-update",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Update",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "Update",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
+    },
+    {
+      "ruleId": "services-updatestatus",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.UpdateStatus",
+      "getter": "Services",
+      "interfacePkg": "k8s.io/client-go/kubernetes/typed/core/v1",
+      "interface": "ServiceInterface",
+      "scope": "namespaced",
+      "methodName": "UpdateStatus",
+      "argumentCount": 3,
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     }
   ]
 }
