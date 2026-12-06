@@ -1,0 +1,1783 @@
+apiVersion: mocks.microcks.io/v1alpha1
+kind: APIExamples
+metadata:
+  name: Kubernetes
+  version: unversioned
+operations:
+  GET /api/v1/:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"groupVersion\":\"v1\",\"kind\":\"APIResourceList\",\"resources\":[]}"
+  GET /api/v1/componentstatuses:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ComponentStatusList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/componentstatuses/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ComponentStatus\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/configmaps:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ConfigMapList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/endpoints:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"EndpointsList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/events:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"EventList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/limitranges:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"LimitRangeList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/namespaces:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"NamespaceList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  POST /api/v1/namespaces:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+  POST /api/v1/namespaces/{namespace}/bindings:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Binding\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"},\"target\":{}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/configmaps:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/configmaps:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ConfigMapList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/configmaps:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ConfigMap\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/configmaps/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/configmaps/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ConfigMap\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/configmaps/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ConfigMap\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/configmaps/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ConfigMap\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/endpoints:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/endpoints:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"EndpointsList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/endpoints:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Endpoints\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/endpoints/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/endpoints/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Endpoints\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/endpoints/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Endpoints\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/endpoints/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Endpoints\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/events:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/events:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"EventList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/events:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"involvedObject\":{},\"kind\":\"Event\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/events/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/events/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"involvedObject\":{},\"kind\":\"Event\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/events/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"involvedObject\":{},\"kind\":\"Event\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/events/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"involvedObject\":{},\"kind\":\"Event\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/limitranges:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/limitranges:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"LimitRangeList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/limitranges:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"LimitRange\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/limitranges/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/limitranges/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"LimitRange\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/limitranges/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"LimitRange\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/limitranges/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"LimitRange\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/persistentvolumeclaims:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/persistentvolumeclaims:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PersistentVolumeClaimList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/persistentvolumeclaims:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/pods:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/pods:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PodList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/pods:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/pods/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/pods/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/pods/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/pods/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/pods/{name}/binding:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Binding\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"},\"target\":{}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/pods/{name}/eviction:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Eviction\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/pods/{name}/log:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "\"v1\""
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/pods/{name}/resize:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/pods/{name}/resize:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/pods/{name}/resize:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/pods/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/pods/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/pods/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/podtemplates:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/podtemplates:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PodTemplateList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/podtemplates:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PodTemplate\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/podtemplates/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PodTemplate\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/podtemplates/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PodTemplate\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/podtemplates/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PodTemplate\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/podtemplates/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PodTemplate\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/replicationcontrollers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/replicationcontrollers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ReplicationControllerList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/replicationcontrollers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/replicationcontrollers/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/replicationcontrollers/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/replicationcontrollers/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/replicationcontrollers/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Scale\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Scale\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Scale\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ReplicationController\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/resourcequotas:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/resourcequotas:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ResourceQuotaList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/resourcequotas:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/resourcequotas/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/resourcequotas/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/resourcequotas/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/resourcequotas/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/resourcequotas/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/resourcequotas/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/resourcequotas/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ResourceQuota\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/secrets:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/secrets:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"SecretList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/secrets:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Secret\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/secrets/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/secrets/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Secret\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/secrets/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Secret\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/secrets/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Secret\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/serviceaccounts:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/serviceaccounts:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ServiceAccountList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/serviceaccounts:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ServiceAccount\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/serviceaccounts/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ServiceAccount\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/serviceaccounts/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ServiceAccount\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/serviceaccounts/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ServiceAccount\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/serviceaccounts/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"ServiceAccount\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/serviceaccounts/{name}/token:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"TokenRequest\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/services:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/services:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ServiceList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  POST /api/v1/namespaces/{namespace}/services:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          namespace: demo
+  DELETE /api/v1/namespaces/{namespace}/services/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/services/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/services/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/services/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/namespaces/{namespace}/services/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PATCH /api/v1/namespaces/{namespace}/services/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  PUT /api/v1/namespaces/{namespace}/services/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"name\":\"fixture-item\",\"namespace\":\"demo\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  DELETE /api/v1/namespaces/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/namespaces/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PATCH /api/v1/namespaces/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/namespaces/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/namespaces/{name}/finalize:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/namespaces/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PATCH /api/v1/namespaces/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/namespaces/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  DELETE /api/v1/nodes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+  GET /api/v1/nodes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"NodeList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  POST /api/v1/nodes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+  DELETE /api/v1/nodes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/nodes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PATCH /api/v1/nodes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/nodes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/nodes/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PATCH /api/v1/nodes/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/nodes/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Node\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/persistentvolumeclaims:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PersistentVolumeClaimList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  DELETE /api/v1/persistentvolumes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"Status\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+  GET /api/v1/persistentvolumes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PersistentVolumeList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  POST /api/v1/persistentvolumes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+  DELETE /api/v1/persistentvolumes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/persistentvolumes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PATCH /api/v1/persistentvolumes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/persistentvolumes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/persistentvolumes/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PATCH /api/v1/persistentvolumes/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  PUT /api/v1/persistentvolumes/{name}/status:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolume\",\"metadata\":{\"name\":\"fixture-item\",\"resourceVersion\":\"1\"}}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/pods:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PodList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/podtemplates:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"PodTemplateList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/replicationcontrollers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ReplicationControllerList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/resourcequotas:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ResourceQuotaList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/secrets:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"SecretList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/serviceaccounts:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ServiceAccountList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/services:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"apiVersion\":\"v1\",\"items\":[],\"kind\":\"ServiceList\",\"metadata\":{\"resourceVersion\":\"1\"}}"
+  GET /api/v1/watch/configmaps:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/endpoints:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/events:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/limitranges:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/namespaces:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/namespaces/{namespace}/configmaps:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/configmaps/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/endpoints:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/endpoints/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/events:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/events/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/limitranges:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/limitranges/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/persistentvolumeclaims:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/persistentvolumeclaims/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/pods:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/pods/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/podtemplates:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/podtemplates/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/replicationcontrollers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/replicationcontrollers/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/resourcequotas:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/resourcequotas/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/secrets:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/secrets/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/serviceaccounts:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/serviceaccounts/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/services:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          namespace: demo
+  GET /api/v1/watch/namespaces/{namespace}/services/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+          namespace: demo
+  GET /api/v1/watch/namespaces/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/watch/nodes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/nodes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/watch/persistentvolumeclaims:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/persistentvolumes:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/persistentvolumes/{name}:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+      request:
+        parameters:
+          name: fixture-item
+  GET /api/v1/watch/pods:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/podtemplates:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/replicationcontrollers:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/resourcequotas:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/secrets:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/serviceaccounts:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
+  GET /api/v1/watch/services:
+    generated-fixture:
+      response:
+        status: 200
+        mediaType: application/json
+        body: "{\"object\":{},\"type\":\"v1\"}"
