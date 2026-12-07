@@ -20,6 +20,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	seedQual := im.Qualifier(plan.SeedType.PkgPath, plan.SeedType.PkgName)
 	seedParamType := fmt.Sprintf("*%s.%s", seedQual, plan.SeedType.TypeName)
 
+	usesStrPtr := false
 	var casesBuf bytes.Buffer
 	for _, rc := range plan.Cases {
 		c := rc.Spec
@@ -73,11 +74,29 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 				termCallArgs = append(termCallArgs, fmt.Sprintf("%s.%s{}", qual, ta.TypeRef.TypeName))
 			case "objectPtr":
 				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
+				nameVal := strconv.Quote(c.FixtureName)
+				if ta.NamePtr {
+					usesStrPtr = true
+					nameVal = fmt.Sprintf("rcStrPtr(%s)", nameVal)
+				}
+				nsPart := ""
+				if c.Scope == "namespaced" && ta.HasNamespace && c.Namespace != "" {
+					nsVal := strconv.Quote(c.Namespace)
+					if ta.NamespacePtr {
+						usesStrPtr = true
+						nsVal = fmt.Sprintf("rcStrPtr(%s)", nsVal)
+					}
+					nsPart = fmt.Sprintf(", Namespace: %s", nsVal)
+				}
 				if ta.NameDirect {
-					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{Name: %s}", qual, ta.TypeRef.TypeName, strconv.Quote(c.FixtureName)))
+					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{Name: %s%s}", qual, ta.TypeRef.TypeName, nameVal, nsPart))
 				} else if ta.NameField != "" {
 					metaQual := im.Qualifier(ta.NameFieldRef.PkgPath, ta.NameFieldRef.PkgName)
-					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{%s: %s.%s{Name: %s}}", qual, ta.TypeRef.TypeName, ta.NameField, metaQual, ta.NameFieldRef.TypeName, strconv.Quote(c.FixtureName)))
+					amp := ""
+					if ta.NameFieldPtr {
+						amp = "&"
+					}
+					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{%s: %s%s.%s{Name: %s%s}}", qual, ta.TypeRef.TypeName, ta.NameField, amp, metaQual, ta.NameFieldRef.TypeName, nameVal, nsPart))
 				} else {
 					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{}", qual, ta.TypeRef.TypeName))
 				}
@@ -118,6 +137,9 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	buf.WriteString("package main\n\n")
 	buf.WriteString(chaindiscover.FormatImports(im.Imports()))
 	buf.WriteString("\n\n")
+	if usesStrPtr {
+		buf.WriteString("func rcStrPtr(s string) *string { return &s }\n\n")
+	}
 	buf.WriteString(fmt.Sprintf("type generatedCase func(ctx context.Context, config %s) (sdkMethod string, constructionErr error, responseVerified bool, err error)\n\n", seedParamType))
 	buf.WriteString("var generatedCases = map[string]generatedCase{\n")
 	buf.Write(casesBuf.Bytes())

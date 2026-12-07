@@ -176,7 +176,11 @@ type TerminalArg struct {
 	Kind         string // "context" | "fixtureName" | "emptyComposite" | "objectPtr" | "patchType" | "byteSlice"
 	TypeRef      NamedTypeRef
 	NameDirect   bool
+	NamePtr      bool
+	HasNamespace bool
+	NamespacePtr bool
 	NameField    string
+	NameFieldPtr bool
 	NameFieldRef NamedTypeRef
 }
 
@@ -596,7 +600,7 @@ func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
 			elemNamed, ok := types.Unalias(ptr.Elem()).(*types.Named)
 			if ok && elemNamed.Obj().Pkg() != nil && elemNamed.Obj().Exported() {
 				if st, isStruct := elemNamed.Underlying().(*types.Struct); isStruct {
-					direct, fieldName, fieldRef := findNameCarrier(st)
+					carrier := findIdentityCarrier(st)
 					args = append(args, TerminalArg{
 						Kind: "objectPtr",
 						TypeRef: NamedTypeRef{
@@ -604,9 +608,13 @@ func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
 							PkgName:  elemNamed.Obj().Pkg().Name(),
 							TypeName: elemNamed.Obj().Name(),
 						},
-						NameDirect:   direct,
-						NameField:    fieldName,
-						NameFieldRef: fieldRef,
+						NameDirect:   carrier.NameDirect,
+						NamePtr:      carrier.NamePtr,
+						HasNamespace: carrier.HasNamespace,
+						NamespacePtr: carrier.NamespacePtr,
+						NameField:    carrier.FieldName,
+						NameFieldPtr: carrier.FieldPtr,
+						NameFieldRef: carrier.FieldRef,
 					})
 					continue
 				}
@@ -648,21 +656,46 @@ func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
 	return args, nil
 }
 
-func hasStringField(st *types.Struct, name string) bool {
+func stringFieldKind(st *types.Struct, name string, depth int, seen map[*types.Struct]bool) (found bool, isPtr bool) {
+	if depth > 3 || seen[st] {
+		return false, false
+	}
+	seen[st] = true
+	defer delete(seen, st)
 	for i := 0; i < st.NumFields(); i++ {
 		f := st.Field(i)
-		if f.Name() == name && types.Identical(types.Unalias(f.Type()), types.Typ[types.String]) {
-			return true
+		if !f.Exported() {
+			continue
+		}
+		ft := types.Unalias(f.Type())
+		if f.Name() == name {
+			if types.Identical(ft, types.Typ[types.String]) {
+				return true, false
+			}
+			if ptr, ok := ft.(*types.Pointer); ok && types.Identical(types.Unalias(ptr.Elem()), types.Typ[types.String]) {
+				return true, true
+			}
 		}
 		if f.Embedded() {
-			if named, ok := types.Unalias(f.Type()).(*types.Named); ok {
-				if sub, ok := named.Underlying().(*types.Struct); ok && hasStringField(sub, name) {
-					return true
+			var subType types.Type = ft
+			if ptr, ok := ft.(*types.Pointer); ok {
+				subType = types.Unalias(ptr.Elem())
+			}
+			if named, ok := subType.(*types.Named); ok {
+				if sub, ok := named.Underlying().(*types.Struct); ok {
+					if okSub, ptrSub := stringFieldKind(sub, name, depth+1, seen); okSub {
+						return true, ptrSub
+					}
 				}
 			}
 		}
 	}
-	return false
+	return false, false
+}
+
+func hasStringField(st *types.Struct, name string) bool {
+	found, _ := stringFieldKind(st, name, 0, map[*types.Struct]bool{})
+	return found
 }
 
 func hasItemsSliceField(st *types.Struct) bool {
@@ -676,30 +709,92 @@ func hasItemsSliceField(st *types.Struct) bool {
 	return false
 }
 
-func findNameCarrier(st *types.Struct) (direct bool, fieldName string, ref NamedTypeRef) {
-	if hasStringField(st, "Name") {
-		for i := 0; i < st.NumFields(); i++ {
-			f := st.Field(i)
-			if f.Name() == "Name" && types.Identical(types.Unalias(f.Type()), types.Typ[types.String]) {
-				return true, "", NamedTypeRef{}
+type identityCarrier struct {
+	NameDirect   bool
+	NamePtr      bool
+	HasNamespace bool
+	NamespacePtr bool
+	Embedded     bool
+	FieldName    string
+	FieldPtr     bool
+	FieldRef     NamedTypeRef
+}
+
+func findIdentityCarrier(st *types.Struct) identityCarrier {
+	// Check direct Name / Namespace fields on the struct first.
+	for i := 0; i < st.NumFields(); i++ {
+		f := st.Field(i)
+		if !f.Exported() || f.Name() != "Name" {
+			continue
+		}
+		ft := types.Unalias(f.Type())
+		isStr := types.Identical(ft, types.Typ[types.String])
+		ptr, isPtr := ft.(*types.Pointer)
+		isStrPtr := isPtr && types.Identical(types.Unalias(ptr.Elem()), types.Typ[types.String])
+		if isStr || isStrPtr {
+			hasNS, nsPtr := stringFieldKind(st, "Namespace", 0, map[*types.Struct]bool{})
+			return identityCarrier{
+				NameDirect:   true,
+				NamePtr:      isStrPtr,
+				HasNamespace: hasNS,
+				NamespacePtr: nsPtr,
 			}
 		}
 	}
+
+	// Otherwise inspect exported struct or *struct fields (including embedded *ObjectMetaApplyConfiguration).
+	var matches []identityCarrier
 	for i := 0; i < st.NumFields(); i++ {
 		f := st.Field(i)
-		named, ok := types.Unalias(f.Type()).(*types.Named)
-		if !ok || named.Obj().Pkg() == nil {
+		if !f.Exported() {
 			continue
 		}
-		if sub, isStruct := named.Underlying().(*types.Struct); isStruct && hasStringField(sub, "Name") {
-			return false, f.Name(), NamedTypeRef{
+		ft := types.Unalias(f.Type())
+		fieldPtr := false
+		if ptr, ok := ft.(*types.Pointer); ok {
+			fieldPtr = true
+			ft = types.Unalias(ptr.Elem())
+		}
+		named, ok := ft.(*types.Named)
+		if !ok || named.Obj().Pkg() == nil || !named.Obj().Exported() {
+			continue
+		}
+		sub, isStruct := named.Underlying().(*types.Struct)
+		if !isStruct {
+			continue
+		}
+		hasName, namePtr := stringFieldKind(sub, "Name", 0, map[*types.Struct]bool{})
+		if !hasName {
+			continue
+		}
+		hasNS, nsPtr := stringFieldKind(sub, "Namespace", 0, map[*types.Struct]bool{})
+		matches = append(matches, identityCarrier{
+			NamePtr:      namePtr,
+			HasNamespace: hasNS,
+			NamespacePtr: nsPtr,
+			Embedded:     f.Embedded(),
+			FieldName:    f.Name(),
+			FieldPtr:     fieldPtr,
+			FieldRef: NamedTypeRef{
 				PkgPath:  named.Obj().Pkg().Path(),
 				PkgName:  named.Obj().Pkg().Name(),
 				TypeName: named.Obj().Name(),
-			}
+			},
+		})
+	}
+	if len(matches) == 1 {
+		return matches[0]
+	}
+	var embeddedMatches []identityCarrier
+	for _, m := range matches {
+		if m.Embedded {
+			embeddedMatches = append(embeddedMatches, m)
 		}
 	}
-	return false, "", NamedTypeRef{}
+	if len(embeddedMatches) == 1 {
+		return embeddedMatches[0]
+	}
+	return identityCarrier{}
 }
 
 // DiscoverPlanFromSDK discovers invocation cases directly from a Go SDK module

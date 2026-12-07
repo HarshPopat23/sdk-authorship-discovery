@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
@@ -21,11 +22,12 @@ import (
 )
 
 type Request struct {
-	Method         string `json:"method"`
-	Path           string `json:"path"`
-	HasQuery       bool   `json:"hasQuery"`
-	Status         int    `json:"status"`
-	TransportError bool   `json:"transportError"`
+	Method         string   `json:"method"`
+	Path           string   `json:"path"`
+	HasQuery       bool     `json:"hasQuery"`
+	QueryKeys      []string `json:"queryKeys,omitempty"`
+	Status         int      `json:"status"`
+	TransportError bool     `json:"transportError"`
 }
 
 type Recorder struct {
@@ -43,7 +45,14 @@ func (r *Recorder) RoundTrip(req *http.Request) (*http.Response, error) {
 		clone.Header.Set("traceparent", "00-"+r.TraceID+"-"+r.ParentSpanID+"-01")
 	}
 	response, err := r.Next.RoundTrip(clone)
-	record := Request{Method: req.Method, Path: req.URL.EscapedPath(), HasQuery: req.URL.RawQuery != "", TransportError: err != nil}
+	var qKeys []string
+	if req.URL.RawQuery != "" {
+		for k := range req.URL.Query() {
+			qKeys = append(qKeys, k)
+		}
+		sort.Strings(qKeys)
+	}
+	record := Request{Method: req.Method, Path: req.URL.EscapedPath(), HasQuery: req.URL.RawQuery != "", QueryKeys: qKeys, Status: 0, TransportError: err != nil}
 	if response != nil {
 		record.Status = response.StatusCode
 	}
@@ -59,6 +68,42 @@ type Invocation struct {
 	ConstructionError bool      `json:"constructionError"`
 	SDKSuccess        bool      `json:"sdkSuccess"`
 	ResponseVerified  bool      `json:"responseVerified"`
+	Error             string    `json:"error,omitempty"`
+	ErrorCategory     string    `json:"errorCategory"`
+}
+
+func classifyCallError(constructionErr, callErr error, verified bool, reqs []Request) (string, string) {
+	if constructionErr != nil {
+		msg := constructionErr.Error()
+		if len(msg) > 240 {
+			msg = msg[:240]
+		}
+		return msg, "constructor_error"
+	}
+	if callErr == nil {
+		if verified {
+			return "", "none"
+		}
+		return "", "response_check_failed"
+	}
+	msg := callErr.Error()
+	if len(msg) > 240 {
+		msg = msg[:240]
+	}
+	if len(reqs) == 0 {
+		return msg, "sdk_error_before_request"
+	}
+	for _, r := range reqs {
+		if r.TransportError {
+			return msg, "transport_error"
+		}
+	}
+	for _, r := range reqs {
+		if r.Status >= 400 {
+			return msg, "http_api_error"
+		}
+	}
+	return msg, "sdk_decode_or_client_error"
 }
 
 func invoke(ctx context.Context, host, service, version, name string) (Invocation, error) {
@@ -116,6 +161,7 @@ func invoke(ctx context.Context, host, service, version, name string) (Invocatio
 		return out, errors.New("transport was not constructed")
 	}
 	out.Requests = recorder.Requests
+	out.Error, out.ErrorCategory = classifyCallError(constructionErr, callErr, verified, out.Requests)
 	return out, nil
 }
 

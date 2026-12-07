@@ -36,7 +36,7 @@ func TestRecorderClonesAndCaptures(t *testing.T) {
 	if original.Header.Get("X-Trace-Id") != "" || original.Header.Get("traceparent") != "" {
 		t.Fatal("original request mutated")
 	}
-	if len(recorder.Requests) != 1 || !recorder.Requests[0].HasQuery || recorder.Requests[0].Status != 200 || recorder.Requests[0].Path != "/private" {
+	if len(recorder.Requests) != 1 || !recorder.Requests[0].HasQuery || len(recorder.Requests[0].QueryKeys) != 1 || recorder.Requests[0].QueryKeys[0] != "secret" || recorder.Requests[0].Status != 200 || recorder.Requests[0].Path != "/private" {
 		t.Fatal(recorder.Requests)
 	}
 }
@@ -47,5 +47,29 @@ func TestRecorderTransportFailure(t *testing.T) {
 	_, err := recorder.RoundTrip(req)
 	if err == nil || len(recorder.Requests) != 1 || !recorder.Requests[0].TransportError || recorder.Requests[0].Status != 0 {
 		t.Fatal("lost failure evidence")
+	}
+}
+
+func TestClassifyCallError(t *testing.T) {
+	if _, cat := classifyCallError(errors.New("bad"), nil, false, nil); cat != "constructor_error" {
+		t.Fatalf("expected constructor_error, got %s", cat)
+	}
+	if _, cat := classifyCallError(nil, errors.New("pre-req"), false, nil); cat != "sdk_error_before_request" {
+		t.Fatalf("expected sdk_error_before_request, got %s", cat)
+	}
+	if _, cat := classifyCallError(nil, errors.New("net"), false, []Request{{TransportError: true}}); cat != "transport_error" {
+		t.Fatalf("expected transport_error, got %s", cat)
+	}
+	if _, cat := classifyCallError(nil, errors.New("400"), false, []Request{{Status: 400}}); cat != "http_api_error" {
+		t.Fatalf("expected http_api_error, got %s", cat)
+	}
+	if _, cat := classifyCallError(nil, errors.New("decode"), false, []Request{{Status: 200}}); cat != "sdk_decode_or_client_error" {
+		t.Fatalf("expected sdk_decode_or_client_error, got %s", cat)
+	}
+	if _, cat := classifyCallError(nil, nil, false, []Request{{Status: 200}}); cat != "response_check_failed" {
+		t.Fatalf("expected response_check_failed, got %s", cat)
+	}
+	if _, cat := classifyCallError(nil, nil, true, []Request{{Status: 200}}); cat != "none" {
+		t.Fatalf("expected none, got %s", cat)
 	}
 }

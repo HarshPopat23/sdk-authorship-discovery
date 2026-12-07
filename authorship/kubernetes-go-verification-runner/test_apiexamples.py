@@ -160,6 +160,18 @@ class ApiExamplesTests(unittest.TestCase):
         self.assertEqual(sum(ir['byFailureCategory'].values()), len(invs))
         self.assertEqual(sum(ir['byMatchClassification'].values()), len(invs))
 
+    def test_non_core_gvk_apiversion_and_empty_request_block(self) -> None:
+        raw_yaml, _ = generate_api_examples(self.raw_openapi)
+        doc = yaml.safe_load(raw_yaml.decode('utf-8'))
+        scale_op = doc['operations']['GET /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale']['generated-fixture']
+        scale_body = json.loads(scale_op['response']['body'])
+        self.assertEqual(scale_body['apiVersion'], 'autoscaling/v1')
+        token_op = doc['operations']['POST /api/v1/namespaces/{namespace}/serviceaccounts/{name}/token']['generated-fixture']
+        token_body = json.loads(token_op['response']['body'])
+        self.assertEqual(token_body['apiVersion'], 'authentication.k8s.io/v1')
+        ns_list_op = doc['operations']['GET /api/v1/namespaces']['generated-fixture']
+        self.assertIn('request', ns_list_op)
+
 
 if __name__ == '__main__':
     unittest.main()

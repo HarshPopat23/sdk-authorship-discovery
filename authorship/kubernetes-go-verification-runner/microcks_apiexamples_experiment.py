@@ -117,6 +117,7 @@ def classify_invocation(
     response_verified: bool,
     trace_summary: dict[str, Any] | None,
     exec_error: str | None = None,
+    error_category: str | None = None,
 ) -> dict[str, Any]:
     req_count = len(requests_list)
     if req_count == 0:
@@ -136,7 +137,8 @@ def classify_invocation(
             'sequenceCompleteness': 'no_request_sent_coverage_unknown',
             'invocationMatchClassification': 'no_request_observed',
             'failureCategory': 'no_request_observed_local_construction_error',
-            'stderr': exec_error,
+            'errorCategory': error_category or 'sdk_error_before_request',
+            'error': exec_error,
         }
 
     ts = trace_summary or {'requestSpanCount': 0, 'dispatchEvents': [], 'correlatedOperations': []}
@@ -191,6 +193,8 @@ def classify_invocation(
         'sequenceCompleteness': seq_comp,
         'invocationMatchClassification': match_cls,
         'failureCategory': failure_cat,
+        'errorCategory': error_category or ('none' if sdk_success and response_verified else 'unknown'),
+        'error': exec_error,
     }
 
 
@@ -291,6 +295,8 @@ def run_generated_and_control_calls(
             sdk_success=bool(inv.get('sdkSuccess')),
             response_verified=bool(inv.get('responseVerified')),
             trace_summary=trace_summary,
+            exec_error=inv.get('error'),
+            error_category=inv.get('errorCategory'),
         )
         rec['origin'] = 'generated_sdk'
         rec['traceId'] = inv['traceId']
