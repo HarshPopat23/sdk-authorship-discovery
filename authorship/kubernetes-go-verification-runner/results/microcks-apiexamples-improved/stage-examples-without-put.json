@@ -1,0 +1,327 @@
+{
+  "calls": [
+    {
+      "compiled": true,
+      "dispatchOutcomes": [
+        "delay_configured",
+        "dispatch_criteria_computed",
+        "dispatcher_selected",
+        "invocation_received",
+        "response_lookup_completed",
+        "response_selected"
+      ],
+      "error": null,
+      "errorCategory": "none",
+      "executed": true,
+      "failureCategory": "none_succeeded",
+      "httpStatuses": [
+        200
+      ],
+      "invocationMatchClassification": "all_observed_requests_matched",
+      "matchedOperations": [
+        "/api/v1/namespaces/{namespace}/pods"
+      ],
+      "matchedRequestCount": 1,
+      "requestCount": 1,
+      "requests": [
+        {
+          "hasQuery": false,
+          "method": "GET",
+          "path": "/rest/Kubernetes/unversioned/api/v1/namespaces/demo/pods",
+          "status": 200,
+          "transportError": false
+        }
+      ],
+      "responseVerified": true,
+      "ruleId": "pods-list",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List",
+      "sdkSuccess": true,
+      "sequenceCompleteness": "complete",
+      "traceId": "65ca67887daa1efd42756df9a4aec127",
+      "traceSummary": {
+        "correlatedOperations": [
+          {
+            "matchedMicrocksOperation": "GET /api/v1/namespaces/{namespace}/pods",
+            "openapiTemplate": "/api/v1/namespaces/{namespace}/pods",
+            "operationId": "listCoreV1NamespacedPod",
+            "parentSpanId": "5ec295ea5b2705d3",
+            "spanId": "f652f3a0d1dda8b1"
+          }
+        ],
+        "dispatchEvents": [
+          "delay_configured",
+          "dispatch_criteria_computed",
+          "dispatcher_selected",
+          "invocation_received",
+          "response_lookup_completed",
+          "response_selected"
+        ],
+        "requestSpanCount": 1,
+        "totalSpans": 3
+      },
+      "tracedRequestCount": 1
+    },
+    {
+      "compiled": true,
+      "dispatchOutcomes": [
+        "delay_configured",
+        "dispatch_criteria_computed",
+        "dispatcher_selected",
+        "invocation_received",
+        "response_lookup_completed",
+        "response_selected"
+      ],
+      "error": null,
+      "errorCategory": "none",
+      "executed": true,
+      "failureCategory": "none_succeeded",
+      "httpStatuses": [
+        200
+      ],
+      "invocationMatchClassification": "all_observed_requests_matched",
+      "matchedOperations": [
+        "/api/v1/namespaces/{namespace}/configmaps"
+      ],
+      "matchedRequestCount": 1,
+      "requestCount": 1,
+      "requests": [
+        {
+          "hasQuery": false,
+          "method": "GET",
+          "path": "/rest/Kubernetes/unversioned/api/v1/namespaces/demo/configmaps",
+          "status": 200,
+          "transportError": false
+        }
+      ],
+      "responseVerified": true,
+      "ruleId": "configmaps-list",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.List",
+      "sdkSuccess": true,
+      "sequenceCompleteness": "complete",
+      "traceId": "9aba4171fe4adca804db179b1d146ac0",
+      "traceSummary": {
+        "correlatedOperations": [
+          {
+            "matchedMicrocksOperation": "GET /api/v1/namespaces/{namespace}/configmaps",
+            "openapiTemplate": "/api/v1/namespaces/{namespace}/configmaps",
+            "operationId": "listCoreV1NamespacedConfigMap",
+            "parentSpanId": "a61b2b999948497e",
+            "spanId": "abc96aa4eba66907"
+          }
+        ],
+        "dispatchEvents": [
+          "delay_configured",
+          "dispatch_criteria_computed",
+          "dispatcher_selected",
+          "invocation_received",
+          "response_lookup_completed",
+          "response_selected"
+        ],
+        "requestSpanCount": 1,
+        "totalSpans": 3
+      },
+      "tracedRequestCount": 1
+    },
+    {
+      "compiled": true,
+      "dispatchOutcomes": [
+        "delay_configured",
+        "dispatch_criteria_computed",
+        "dispatcher_selected",
+        "invocation_received",
+        "response_lookup_completed",
+        "response_selected"
+      ],
+      "error": null,
+      "errorCategory": "none",
+      "executed": true,
+      "failureCategory": "none_succeeded",
+      "httpStatuses": [
+        200
+      ],
+      "invocationMatchClassification": "all_observed_requests_matched",
+      "matchedOperations": [
+        "/api/v1/namespaces/{namespace}/configmaps/{name}"
+      ],
+      "matchedRequestCount": 1,
+      "requestCount": 1,
+      "requests": [
+        {
+          "hasQuery": false,
+          "method": "GET",
+          "path": "/rest/Kubernetes/unversioned/api/v1/namespaces/demo/configmaps/fixture-item",
+          "status": 200,
+          "transportError": false
+        }
+      ],
+      "responseVerified": true,
+      "ruleId": "configmaps-get",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Get",
+      "sdkSuccess": true,
+      "sequenceCompleteness": "complete",
+      "traceId": "b0b9cd6b5718b552225f04efff7109bb",
+      "traceSummary": {
+        "correlatedOperations": [
+          {
+            "matchedMicrocksOperation": "GET /api/v1/namespaces/{namespace}/configmaps/{name}",
+            "openapiTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+            "operationId": "readCoreV1NamespacedConfigMap",
+            "parentSpanId": "3ae1b12b41f29b30",
+            "spanId": "edd29edb9d7c38d8"
+          }
+        ],
+        "dispatchEvents": [
+          "delay_configured",
+          "dispatch_criteria_computed",
+          "dispatcher_selected",
+          "invocation_received",
+          "response_lookup_completed",
+          "response_selected"
+        ],
+        "requestSpanCount": 1,
+        "totalSpans": 3
+      },
+      "tracedRequestCount": 1
+    },
+    {
+      "compiled": true,
+      "dispatchOutcomes": [
+        "delay_configured",
+        "dispatch_criteria_computed",
+        "dispatcher_selected",
+        "invocation_received",
+        "response_lookup_completed",
+        "response_selected"
+      ],
+      "error": null,
+      "errorCategory": "none",
+      "executed": true,
+      "failureCategory": "none_succeeded",
+      "httpStatuses": [
+        200
+      ],
+      "invocationMatchClassification": "all_observed_requests_matched",
+      "matchedOperations": [
+        "/api/v1/namespaces/{namespace}/pods"
+      ],
+      "matchedRequestCount": 1,
+      "requestCount": 1,
+      "requests": [
+        {
+          "hasQuery": false,
+          "method": "POST",
+          "path": "/rest/Kubernetes/unversioned/api/v1/namespaces/demo/pods",
+          "status": 200,
+          "transportError": false
+        }
+      ],
+      "responseVerified": true,
+      "ruleId": "pods-create",
+      "sdkMethod": "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Create",
+      "sdkSuccess": true,
+      "sequenceCompleteness": "complete",
+      "traceId": "e667d01424c1571104027ae91386f782",
+      "traceSummary": {
+        "correlatedOperations": [
+          {
+            "matchedMicrocksOperation": "POST /api/v1/namespaces/{namespace}/pods",
+            "openapiTemplate": "/api/v1/namespaces/{namespace}/pods",
+            "operationId": "createCoreV1NamespacedPod",
+            "parentSpanId": "668cb554e3217b65",
+            "spanId": "2ca394aa06e247f8"
+          }
+        ],
+        "dispatchEvents": [
+          "delay_configured",
+          "dispatch_criteria_computed",
+          "dispatcher_selected",
+          "invocation_received",
+          "response_lookup_completed",
+          "response_selected"
+        ],
+        "requestSpanCount": 1,
+        "totalSpans": 3
+      },
+      "tracedRequestCount": 1
+    },
+    {
+      "compiled": true,
+      "dispatchOutcomes": [
+        "delay_configured",
+        "dispatch_criteria_computed",
+        "dispatcher_selected",
+        "invocation_received",
+        "operation_not_found",
+        "response_lookup_completed",
+        "response_selected"
+      ],
+      "error": null,
+      "errorCategory": "unknown",
+      "executed": true,
+      "failureCategory": "unmatched_route_or_missing_example",
+      "httpStatuses": [
+        200,
+        404
+      ],
+      "invocationMatchClassification": "partially_matched",
+      "matchedOperations": [
+        "/api/v1/namespaces/{namespace}/configmaps/{name}"
+      ],
+      "matchedRequestCount": 1,
+      "requestCount": 2,
+      "requests": [
+        {
+          "hasQuery": false,
+          "method": "GET",
+          "path": "/rest/Kubernetes/unversioned/api/v1/namespaces/demo/configmaps/fixture-item",
+          "status": 200,
+          "transportError": false
+        },
+        {
+          "hasQuery": false,
+          "method": "PUT",
+          "path": "/rest/Kubernetes/unversioned/api/v1/namespaces/demo/configmaps/fixture-item",
+          "status": 404,
+          "transportError": false
+        }
+      ],
+      "responseVerified": false,
+      "ruleId": "handwritten-configmap-get-update",
+      "sdkMethod": "handwritten.ConfigMap.GetThenUpdate",
+      "sdkSuccess": false,
+      "sequenceCompleteness": "incomplete_or_coverage_may_be_incomplete",
+      "traceId": "37c59606dcf4455eedd1e8104852e6d9",
+      "traceSummary": {
+        "correlatedOperations": [
+          {
+            "matchedMicrocksOperation": "GET /api/v1/namespaces/{namespace}/configmaps/{name}",
+            "openapiTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+            "operationId": "readCoreV1NamespacedConfigMap",
+            "parentSpanId": "9cc653a5dff7e270",
+            "spanId": "e50599be43bf80dd"
+          },
+          {
+            "matchedMicrocksOperation": null,
+            "parentSpanId": "ef231e2a12a3a08b",
+            "spanId": "1770e8a66898b4e1"
+          }
+        ],
+        "dispatchEvents": [
+          "delay_configured",
+          "dispatch_criteria_computed",
+          "dispatcher_selected",
+          "invocation_received",
+          "operation_not_found",
+          "response_lookup_completed",
+          "response_selected"
+        ],
+        "requestSpanCount": 2,
+        "totalSpans": 4
+      },
+      "tracedRequestCount": 2
+    }
+  ],
+  "importedOperationsCount": 248,
+  "importedServicesCount": 1,
+  "stage": "examples-without-put"
+}

@@ -148,8 +148,14 @@ def generate_api_examples(raw_openapi: bytes) -> tuple[bytes, dict[str, Any]]:
                 kind = ref_name or str(gvk.get('kind') or 'Resource')
                 try:
                     example_payload = build_example_from_schema(doc, schema, scope, action, kind)
-                    if isinstance(example_payload, dict) and isinstance(example_payload.get('metadata'), dict):
-                        example_payload['metadata'].setdefault('resourceVersion', '1')
+                    if isinstance(example_payload, dict):
+                        if 'apiVersion' in example_payload:
+                            if gvk.get('group') and gvk.get('version'):
+                                example_payload['apiVersion'] = f"{gvk['group']}/{gvk['version']}"
+                            elif gvk.get('version'):
+                                example_payload['apiVersion'] = str(gvk['version'])
+                        if isinstance(example_payload.get('metadata'), dict):
+                            example_payload['metadata'].setdefault('resourceVersion', '1')
                     validate_against_openapi_schema(doc, schema, example_payload)
                 except Exception as exc:
                     reason = 'unresolved_reference' if 'missing $ref' in str(exc) or 'KeyError' in type(exc).__name__ else f'schema_construction_or_validation_failed: {exc}'
@@ -171,9 +177,10 @@ def generate_api_examples(raw_openapi: bytes) -> tuple[bytes, dict[str, Any]]:
                 }
                 val_outcome = 'validated_openapi_schema'
 
-            ex_entry: dict[str, Any] = {'response': resp_obj}
-            if req_params:
-                ex_entry['request'] = {'parameters': req_params}
+            ex_entry: dict[str, Any] = {
+                'request': {'parameters': req_params} if req_params else {},
+                'response': resp_obj,
+            }
             operations_map[op_key] = {'generated-fixture': ex_entry}
             records.append({
                 'method': method.upper(),

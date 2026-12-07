@@ -12,7 +12,8 @@
       "interface": "ComponentStatusInterface",
       "scope": "cluster",
       "methodName": "Apply",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "componentstatuses-create",
@@ -98,7 +99,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "configmaps-create",
@@ -191,7 +193,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "endpoints-create",
@@ -284,7 +287,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "events-create",
@@ -449,7 +453,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "limitranges-create",
@@ -541,7 +546,8 @@
       "interface": "NamespaceInterface",
       "scope": "cluster",
       "methodName": "Apply",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "namespaces-applystatus",
@@ -551,7 +557,8 @@
       "interface": "NamespaceInterface",
       "scope": "cluster",
       "methodName": "ApplyStatus",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "namespaces-create",
@@ -648,7 +655,8 @@
       "interface": "NodeInterface",
       "scope": "cluster",
       "methodName": "Apply",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "nodes-applystatus",
@@ -658,7 +666,8 @@
       "interface": "NodeInterface",
       "scope": "cluster",
       "methodName": "ApplyStatus",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "nodes-create",
@@ -766,7 +775,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "persistentvolumeclaims-applystatus",
@@ -777,7 +787,8 @@
       "scope": "namespaced",
       "methodName": "ApplyStatus",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "persistentvolumeclaims-create",
@@ -881,7 +892,8 @@
       "interface": "PersistentVolumeInterface",
       "scope": "cluster",
       "methodName": "Apply",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "persistentvolumes-applystatus",
@@ -891,7 +903,8 @@
       "interface": "PersistentVolumeInterface",
       "scope": "cluster",
       "methodName": "ApplyStatus",
-      "argumentCount": 3
+      "argumentCount": 3,
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "persistentvolumes-create",
@@ -988,7 +1001,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "pods-applystatus",
@@ -999,7 +1013,8 @@
       "scope": "namespaced",
       "methodName": "ApplyStatus",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "pods-bind",
@@ -1176,7 +1191,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "podtemplates-create",
@@ -1269,7 +1285,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "replicationcontrollers-applystatus",
@@ -1280,7 +1297,8 @@
       "scope": "namespaced",
       "methodName": "ApplyStatus",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "replicationcontrollers-create",
@@ -1409,7 +1427,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "resourcequotas-applystatus",
@@ -1420,7 +1439,8 @@
       "scope": "namespaced",
       "methodName": "ApplyStatus",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "resourcequotas-create",
@@ -1525,7 +1545,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "secrets-create",
@@ -1618,7 +1639,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "serviceaccounts-create",
@@ -1723,7 +1745,8 @@
       "scope": "namespaced",
       "methodName": "Apply",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "services-applystatus",
@@ -1734,7 +1757,8 @@
       "scope": "namespaced",
       "methodName": "ApplyStatus",
       "argumentCount": 3,
-      "namespace": "demo"
+      "namespace": "demo",
+      "fixtureName": "fixture-item"
     },
     {
       "ruleId": "services-create",

@@ -1,0 +1,2490 @@
+{
+  "generatedCount": 200,
+  "openapiSha256": "a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8",
+  "operations": [
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "getCoreV1APIResources",
+      "pathTemplate": "/api/v1/",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1ComponentStatus",
+      "pathTemplate": "/api/v1/componentstatuses",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1ComponentStatus",
+      "pathTemplate": "/api/v1/componentstatuses/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1ConfigMapForAllNamespaces",
+      "pathTemplate": "/api/v1/configmaps",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1EndpointsForAllNamespaces",
+      "pathTemplate": "/api/v1/endpoints",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1EventForAllNamespaces",
+      "pathTemplate": "/api/v1/events",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1LimitRangeForAllNamespaces",
+      "pathTemplate": "/api/v1/limitranges",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1Namespace",
+      "pathTemplate": "/api/v1/namespaces",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1Namespace",
+      "pathTemplate": "/api/v1/namespaces",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedBinding",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/bindings",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/configmaps/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/endpoints/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/events/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/limitranges/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPersistentVolumeClaimStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPersistentVolumeClaimStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPersistentVolumeClaimStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedPodAttach",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/attach",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedPodAttach",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/attach",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedPodBinding",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/binding",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPodEphemeralcontainers",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPodEphemeralcontainers",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPodEphemeralcontainers",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedPodEviction",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/eviction",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedPodExec",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/exec",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedPodExec",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/exec",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPodLog",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/log",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedPodPortforward",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/portforward",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedPodPortforward",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/portforward",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "connectCoreV1DeleteNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "HEAD",
+      "operationId": "connectCoreV1HeadNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "OPTIONS",
+      "operationId": "connectCoreV1OptionsNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "connectCoreV1PatchNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "connectCoreV1PutNamespacedPodProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "connectCoreV1DeleteNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "HEAD",
+      "operationId": "connectCoreV1HeadNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "OPTIONS",
+      "operationId": "connectCoreV1OptionsNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "connectCoreV1PatchNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "connectCoreV1PutNamespacedPodProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPodResize",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/resize",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPodResize",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/resize",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPodResize",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/resize",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPodStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPodStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPodStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/pods/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/podtemplates/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedReplicationControllerScale",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedReplicationControllerScale",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedReplicationControllerScale",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedReplicationControllerStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedReplicationControllerStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedReplicationControllerStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedResourceQuotaStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedResourceQuotaStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedResourceQuotaStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/secrets/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedServiceAccountToken",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/serviceaccounts/{name}/token",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "connectCoreV1DeleteNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "HEAD",
+      "operationId": "connectCoreV1HeadNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "OPTIONS",
+      "operationId": "connectCoreV1OptionsNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "connectCoreV1PatchNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "connectCoreV1PutNamespacedServiceProxy",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "connectCoreV1DeleteNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "HEAD",
+      "operationId": "connectCoreV1HeadNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "OPTIONS",
+      "operationId": "connectCoreV1OptionsNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "connectCoreV1PatchNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "connectCoreV1PutNamespacedServiceProxyWithPath",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespacedServiceStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespacedServiceStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespacedServiceStatus",
+      "pathTemplate": "/api/v1/namespaces/{namespace}/services/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1Namespace",
+      "pathTemplate": "/api/v1/namespaces/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1Namespace",
+      "pathTemplate": "/api/v1/namespaces/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1Namespace",
+      "pathTemplate": "/api/v1/namespaces/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1Namespace",
+      "pathTemplate": "/api/v1/namespaces/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespaceFinalize",
+      "pathTemplate": "/api/v1/namespaces/{name}/finalize",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NamespaceStatus",
+      "pathTemplate": "/api/v1/namespaces/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NamespaceStatus",
+      "pathTemplate": "/api/v1/namespaces/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NamespaceStatus",
+      "pathTemplate": "/api/v1/namespaces/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionNode",
+      "pathTemplate": "/api/v1/nodes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1Node",
+      "pathTemplate": "/api/v1/nodes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1Node",
+      "pathTemplate": "/api/v1/nodes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1Node",
+      "pathTemplate": "/api/v1/nodes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1Node",
+      "pathTemplate": "/api/v1/nodes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1Node",
+      "pathTemplate": "/api/v1/nodes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1Node",
+      "pathTemplate": "/api/v1/nodes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "connectCoreV1DeleteNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "HEAD",
+      "operationId": "connectCoreV1HeadNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "OPTIONS",
+      "operationId": "connectCoreV1OptionsNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "connectCoreV1PatchNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "connectCoreV1PutNodeProxy",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "connectCoreV1DeleteNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "connectCoreV1GetNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "HEAD",
+      "operationId": "connectCoreV1HeadNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "OPTIONS",
+      "operationId": "connectCoreV1OptionsNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "connectCoreV1PatchNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "connectCoreV1PostNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": null,
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "connectCoreV1PutNodeProxyWithPath",
+      "pathTemplate": "/api/v1/nodes/{name}/proxy/{path}",
+      "status": "unsupported",
+      "unsupportedReason": "missing_json_schema_or_media_type",
+      "validationOutcome": "not_applicable"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1NodeStatus",
+      "pathTemplate": "/api/v1/nodes/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1NodeStatus",
+      "pathTemplate": "/api/v1/nodes/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1NodeStatus",
+      "pathTemplate": "/api/v1/nodes/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1PersistentVolumeClaimForAllNamespaces",
+      "pathTemplate": "/api/v1/persistentvolumeclaims",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1CollectionPersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "POST",
+      "operationId": "createCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "DELETE",
+      "operationId": "deleteCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "readCoreV1PersistentVolumeStatus",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PATCH",
+      "operationId": "patchCoreV1PersistentVolumeStatus",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "PUT",
+      "operationId": "replaceCoreV1PersistentVolumeStatus",
+      "pathTemplate": "/api/v1/persistentvolumes/{name}/status",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1PodForAllNamespaces",
+      "pathTemplate": "/api/v1/pods",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1PodTemplateForAllNamespaces",
+      "pathTemplate": "/api/v1/podtemplates",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1ReplicationControllerForAllNamespaces",
+      "pathTemplate": "/api/v1/replicationcontrollers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1ResourceQuotaForAllNamespaces",
+      "pathTemplate": "/api/v1/resourcequotas",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1SecretForAllNamespaces",
+      "pathTemplate": "/api/v1/secrets",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1ServiceAccountForAllNamespaces",
+      "pathTemplate": "/api/v1/serviceaccounts",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "listCoreV1ServiceForAllNamespaces",
+      "pathTemplate": "/api/v1/services",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1ConfigMapListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/configmaps",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1EndpointsListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/endpoints",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1EventListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/events",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1LimitRangeListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/limitranges",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespaceList",
+      "pathTemplate": "/api/v1/watch/namespaces",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedConfigMapList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/configmaps",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedConfigMap",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/configmaps/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedEndpointsList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/endpoints",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedEndpoints",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/endpoints/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedEventList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/events",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedEvent",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/events/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedLimitRangeList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/limitranges",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedLimitRange",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/limitranges/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedPersistentVolumeClaimList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/persistentvolumeclaims",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedPersistentVolumeClaim",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedPodList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/pods",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedPod",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/pods/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedPodTemplateList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/podtemplates",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedPodTemplate",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/podtemplates/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedReplicationControllerList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/replicationcontrollers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedReplicationController",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/replicationcontrollers/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedResourceQuotaList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/resourcequotas",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedResourceQuota",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/resourcequotas/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedSecretList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/secrets",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedSecret",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/secrets/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedServiceAccountList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/serviceaccounts",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedServiceAccount",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/serviceaccounts/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedServiceList",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/services",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NamespacedService",
+      "pathTemplate": "/api/v1/watch/namespaces/{namespace}/services/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1Namespace",
+      "pathTemplate": "/api/v1/watch/namespaces/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1NodeList",
+      "pathTemplate": "/api/v1/watch/nodes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1Node",
+      "pathTemplate": "/api/v1/watch/nodes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1PersistentVolumeClaimListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/persistentvolumeclaims",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1PersistentVolumeList",
+      "pathTemplate": "/api/v1/watch/persistentvolumes",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1PersistentVolume",
+      "pathTemplate": "/api/v1/watch/persistentvolumes/{name}",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1PodListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/pods",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1PodTemplateListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/podtemplates",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1ReplicationControllerListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/replicationcontrollers",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1ResourceQuotaListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/resourcequotas",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1SecretListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/secrets",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1ServiceAccountListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/serviceaccounts",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    },
+    {
+      "chosenMediaType": "application/json",
+      "chosenResponseStatus": "200",
+      "method": "GET",
+      "operationId": "watchCoreV1ServiceListForAllNamespaces",
+      "pathTemplate": "/api/v1/watch/services",
+      "status": "generated",
+      "unsupportedReason": null,
+      "validationOutcome": "validated_openapi_schema"
+    }
+  ],
+  "serviceName": "Kubernetes",
+  "serviceVersion": "unversioned",
+  "totalSourceOperations": 248,
+  "unsupportedCount": 48
+}
