@@ -16,7 +16,7 @@ import (
 	"k8s.io/client-go/rest"
 )
 
-func rcStrPtr(s string) *string { return &s }
+func rcPtr[T any](v T) *T { return &v }
 
 type generatedCase func(ctx context.Context, config *rest.Config) (sdkMethod string, constructionErr error, responseVerified bool, err error)
 
@@ -28,7 +28,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ComponentStatuses()
-		res, err := c2.Apply(ctx, &v1.ComponentStatusApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.ComponentStatusApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"componentstatuses-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -108,7 +108,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ConfigMaps("demo")
-		res, err := c2.Apply(ctx, &v1.ConfigMapApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.ConfigMapApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"configmaps-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -188,7 +188,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Endpoints("demo")
-		res, err := c2.Apply(ctx, &v1.EndpointsApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.EndpointsApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"endpoints-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -268,7 +268,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Events("demo")
-		res, err := c2.Apply(ctx, &v1.EventApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.EventApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"events-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -408,7 +408,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.LimitRanges("demo")
-		res, err := c2.Apply(ctx, &v1.LimitRangeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.LimitRangeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"limitranges-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -488,7 +488,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Namespaces()
-		res, err := c2.Apply(ctx, &v1.NamespaceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.NamespaceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"namespaces-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -498,7 +498,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Namespaces()
-		res, err := c2.ApplyStatus(ctx, &v1.NamespaceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.NamespaceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"namespaces-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -588,7 +588,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Nodes()
-		res, err := c2.Apply(ctx, &v1.NodeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.NodeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"nodes-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -598,7 +598,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Nodes()
-		res, err := c2.ApplyStatus(ctx, &v1.NodeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.NodeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"nodes-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -698,7 +698,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.PersistentVolumeClaims("demo")
-		res, err := c2.Apply(ctx, &v1.PersistentVolumeClaimApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.PersistentVolumeClaimApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"persistentvolumeclaims-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -708,7 +708,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.PersistentVolumeClaims("demo")
-		res, err := c2.ApplyStatus(ctx, &v1.PersistentVolumeClaimApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.PersistentVolumeClaimApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"persistentvolumeclaims-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -798,7 +798,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.PersistentVolumes()
-		res, err := c2.Apply(ctx, &v1.PersistentVolumeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.PersistentVolumeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"persistentvolumes-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -808,7 +808,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.PersistentVolumes()
-		res, err := c2.ApplyStatus(ctx, &v1.PersistentVolumeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.PersistentVolumeApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item", err
 	},
 	"persistentvolumes-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -898,7 +898,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Pods("demo")
-		res, err := c2.Apply(ctx, &v1.PodApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.PodApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"pods-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -908,7 +908,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Pods("demo")
-		res, err := c2.ApplyStatus(ctx, &v1.PodApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.PodApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"pods-bind": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1058,7 +1058,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.PodTemplates("demo")
-		res, err := c2.Apply(ctx, &v1.PodTemplateApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.PodTemplateApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"podtemplates-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1138,7 +1138,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ReplicationControllers("demo")
-		res, err := c2.Apply(ctx, &v1.ReplicationControllerApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.ReplicationControllerApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"replicationcontrollers-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1148,7 +1148,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ReplicationControllers("demo")
-		res, err := c2.ApplyStatus(ctx, &v1.ReplicationControllerApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.ReplicationControllerApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"replicationcontrollers-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1258,7 +1258,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ResourceQuotas("demo")
-		res, err := c2.Apply(ctx, &v1.ResourceQuotaApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.ResourceQuotaApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"resourcequotas-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1268,7 +1268,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ResourceQuotas("demo")
-		res, err := c2.ApplyStatus(ctx, &v1.ResourceQuotaApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.ResourceQuotaApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"resourcequotas-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1358,7 +1358,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Secrets("demo")
-		res, err := c2.Apply(ctx, &v1.SecretApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.SecretApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"secrets-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1438,7 +1438,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.ServiceAccounts("demo")
-		res, err := c2.Apply(ctx, &v1.ServiceAccountApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.ServiceAccountApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"serviceaccounts-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1528,7 +1528,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Services("demo")
-		res, err := c2.Apply(ctx, &v1.ServiceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.Apply(ctx, &v1.ServiceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Apply", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"services-applystatus": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
@@ -1538,7 +1538,7 @@ var generatedCases = map[string]generatedCase{
 		}
 		c1 := c0.CoreV1()
 		c2 := c1.Services("demo")
-		res, err := c2.ApplyStatus(ctx, &v1.ServiceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcStrPtr("fixture-item"), Namespace: rcStrPtr("demo")}}, v13.ApplyOptions{})
+		res, err := c2.ApplyStatus(ctx, &v1.ServiceApplyConfiguration{ObjectMetaApplyConfiguration: &v12.ObjectMetaApplyConfiguration{Name: rcPtr("fixture-item"), Namespace: rcPtr("demo")}}, v13.ApplyOptions{})
 		return "k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.ApplyStatus", nil, err == nil && res != nil && res.Name == "fixture-item" && res.Namespace == "demo", err
 	},
 	"services-create": func(ctx context.Context, config *rest.Config) (string, error, bool, error) {
