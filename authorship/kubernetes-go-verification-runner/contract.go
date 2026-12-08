@@ -224,6 +224,16 @@ type ChainDiagnostics struct {
 	Cases               map[string]*chaindiscover.ChainPlan `json:"cases"`
 }
 
+// SDKBindingPolicy supplies domain-specific fixture defaults, terminal-argument
+// bindings, and response assertions to the shared SDK discovery engine.
+type SDKBindingPolicy interface {
+	DefaultStringArgValue() string
+	TargetScope(spec CaseSpec) string
+	EnrichDiscoveredCase(spec *CaseSpec, hasStringArg bool, termArgs []TerminalArg)
+	ResolveTerminalArgs(sig *types.Signature, spec CaseSpec) ([]TerminalArg, error)
+	ResolveResponseAssertions(retStruct *types.Struct, spec CaseSpec) []ResponseAssertion
+}
+
 type ResolvedPlan struct {
 	Manifest    *CaseManifest
 	SeedType    NamedTypeRef
@@ -231,15 +241,10 @@ type ResolvedPlan struct {
 	Diagnostics *ChainDiagnostics
 }
 
-func ReadAndCrossValidate(mappingBytes, provBytes, openAPIBytes []byte, sdkDir string) (*CaseManifest, error) {
-	plan, err := ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes, sdkDir, "")
-	if err != nil {
-		return nil, err
+func ReadAndCrossValidatePlanWithPolicy(mappingBytes, provBytes, openAPIBytes []byte, sdkDir, explicitConstructor string, policy SDKBindingPolicy) (*ResolvedPlan, error) {
+	if policy == nil {
+		return nil, fmt.Errorf("missing SDKBindingPolicy")
 	}
-	return plan.Manifest, nil
-}
-
-func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkDir, explicitConstructor string) (*ResolvedPlan, error) {
 	if openAPIBytes != nil {
 		actual := fmt.Sprintf("%x", sha256.Sum256(openAPIBytes))
 		if actual != ExpectedOpenAPISHA256 {
@@ -349,12 +354,7 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 			OpenAPIPath:  c.OpenAPI.Path,
 			Condition:    &condOp,
 		}
-		if c.SDK.Scope == "namespaced" {
-			spec.Namespace = FixtureNamespace
-		}
-		if c.SDK.MethodName == "Get" {
-			spec.FixtureName = FixtureObjectName
-		}
+		policy.EnrichDiscoveredCase(&spec, c.SDK.Scope == "namespaced", nil)
 		cases = append(cases, spec)
 	}
 
@@ -364,7 +364,7 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 	if sdkDir != "" {
 		var err error
 		loadPkgs := collectMappingPackages(m)
-		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, prov.SDKVersion, loadPkgs, cases, explicitConstructor)
+		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, prov.SDKVersion, loadPkgs, cases, explicitConstructor, policy)
 		if err != nil {
 			return nil, err
 		}
@@ -404,7 +404,10 @@ func collectMappingPackages(m Mapping) []string {
 	return out
 }
 
-func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string, loadPkgs []string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
+func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string, loadPkgs []string, cases []CaseSpec, explicitConstructor string, policy SDKBindingPolicy) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
+	if policy == nil {
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("missing SDKBindingPolicy")
+	}
 	if len(loadPkgs) == 0 {
 		return nil, nil, NamedTypeRef{}, fmt.Errorf("no SDK packages declared in mapping")
 	}
@@ -483,14 +486,7 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 		if !ok {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s has no signature", c.Interface, c.MethodName)
 		}
-		k8sPol := DefaultKubernetesFixturePolicy()
-		if c.Namespace != "" {
-			k8sPol.Namespace = c.Namespace
-		}
-		if c.FixtureName != "" {
-			k8sPol.ObjectName = c.FixtureName
-		}
-		termArgs, err := ResolveKubernetesTerminalArgs(sig, c.Scope, k8sPol)
+		termArgs, err := policy.ResolveTerminalArgs(sig, c)
 		if err != nil {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s: %w", c.Interface, c.MethodName, err)
 		}
@@ -501,8 +497,8 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 
 		pol := chaindiscover.DefaultPolicy()
 		pol.ExplicitConstructor = explicitConstructor
-		pol.StringArgValue = k8sPol.Namespace
-		plan, err := chaindiscover.DiscoverChain(searchPkgs, seeds, resObj.Type(), c.Scope, c.Getter, pol)
+		pol.StringArgValue = policy.DefaultStringArgValue()
+		plan, err := chaindiscover.DiscoverChain(searchPkgs, seeds, resObj.Type(), policy.TargetScope(c), c.Getter, pol)
 		if err != nil {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("discover chain for %s: %w", c.RuleID, err)
 		}
@@ -518,7 +514,7 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 			Chain:          plan,
 			TerminalArgs:   termArgs,
 			ReturnsErrOnly: returnsErrOnly,
-			ResponseChecks: ResolveKubernetesResponseAssertions(retStruct, c.Scope, k8sPol),
+			ResponseChecks: policy.ResolveResponseAssertions(retStruct, c),
 		})
 	}
 	return resolved, diag, seedRef, nil
@@ -853,9 +849,12 @@ func ResolveResponseAssertions(root *types.Struct, specs []ResponseAssertionSpec
 	return out, nil
 }
 
-// DiscoverPlanFromSDK discovers invocation cases directly from a Go SDK module
-// without requiring a pre-authored mapping or provenance file.
-func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, explicitConstructor, extensionID string) (*ResolvedPlan, error) {
+// DiscoverPlanFromSDKWithPolicy discovers invocation cases directly from a Go SDK
+// module using the supplied SDKBindingPolicy without hardcoding domain fixtures.
+func DiscoverPlanFromSDKWithPolicy(openAPIBytes []byte, sdkDir string, sdkPkgs []string, explicitConstructor, extensionID string, policy SDKBindingPolicy) (*ResolvedPlan, error) {
+	if policy == nil {
+		return nil, fmt.Errorf("missing SDKBindingPolicy")
+	}
 	var openAPISHA string
 	if openAPIBytes != nil {
 		openAPISHA = fmt.Sprintf("%x", sha256.Sum256(openAPIBytes))
@@ -917,10 +916,9 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 		}
 	}
 
-	k8sPol := DefaultKubernetesFixturePolicy()
 	pol := chaindiscover.DefaultPolicy()
 	pol.ExplicitConstructor = explicitConstructor
-	pol.StringArgValue = k8sPol.Namespace
+	pol.StringArgValue = policy.DefaultStringArgValue()
 	targetPlans, ctors, err := chaindiscover.DiscoverSDKTargets(searchPkgs, scopePkgs, seeds, pol)
 	if err != nil {
 		return nil, err
@@ -948,12 +946,7 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 		}
 		iface.Complete()
 
-		scope := "cluster"
-		var ns string
-		if len(lastStep.Args) == 1 && lastStep.Args[0].Kind == "stringLiteral" {
-			scope = "namespaced"
-			ns = k8sPol.Namespace
-		}
+		hasStringArg := len(lastStep.Args) == 1 && lastStep.Args[0].Kind == "stringLiteral"
 
 		mset := types.NewMethodSet(named)
 		for i := 0; i < mset.Len(); i++ {
@@ -971,10 +964,6 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 			if !ok {
 				continue
 			}
-			termArgs, err := ResolveKubernetesTerminalArgs(sig, scope, k8sPol)
-			if err != nil {
-				continue
-			}
 
 			ruleID := strings.ToLower(lastStep.FuncName) + "-" + strings.ToLower(mName)
 			if seenRuleIDs[ruleID] {
@@ -985,29 +974,27 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 			ifacePkg := named.Obj().Pkg().Path()
 			ifaceName := named.Obj().Name()
 			spec := CaseSpec{
-				RuleID:        ruleID,
-				SDKMethod:     fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
-				Getter:        lastStep.FuncName,
-				InterfacePkg:  ifacePkg,
-				Interface:     ifaceName,
-				Scope:         scope,
-				MethodName:    mName,
-				ArgumentCount: len(termArgs),
-				Namespace:     ns,
+				RuleID:       ruleID,
+				SDKMethod:    fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
+				Getter:       lastStep.FuncName,
+				InterfacePkg: ifacePkg,
+				Interface:    ifaceName,
+				MethodName:   mName,
 			}
-			for _, ta := range termArgs {
-				if ta.Kind == "literalString" || (ta.Kind == "structPtr" && len(ta.FieldBindings) > 0) {
-					spec.FixtureName = k8sPol.ObjectName
-					break
-				}
+			policy.EnrichDiscoveredCase(&spec, hasStringArg, nil)
+			termArgs, err := policy.ResolveTerminalArgs(sig, spec)
+			if err != nil {
+				continue
 			}
+			spec.ArgumentCount = len(termArgs)
+			policy.EnrichDiscoveredCase(&spec, hasStringArg, termArgs)
 			diag.Cases[ruleID] = plan
 			resolved = append(resolved, ResolvedCase{
 				Spec:           spec,
 				Chain:          plan,
 				TerminalArgs:   termArgs,
 				ReturnsErrOnly: returnsErrOnly,
-				ResponseChecks: ResolveKubernetesResponseAssertions(retStruct, scope, k8sPol),
+				ResponseChecks: policy.ResolveResponseAssertions(retStruct, spec),
 			})
 		}
 	}

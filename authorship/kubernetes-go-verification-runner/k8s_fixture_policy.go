@@ -28,6 +28,82 @@ func DefaultKubernetesFixturePolicy() KubernetesFixturePolicy {
 	}
 }
 
+func (p KubernetesFixturePolicy) DefaultStringArgValue() string {
+	return p.Namespace
+}
+
+func (p KubernetesFixturePolicy) TargetScope(spec CaseSpec) string {
+	if spec.Scope == "namespaced" {
+		return "string_getter"
+	}
+	return spec.Scope
+}
+
+func (p KubernetesFixturePolicy) EnrichDiscoveredCase(spec *CaseSpec, hasStringArg bool, termArgs []TerminalArg) {
+	if spec == nil {
+		return
+	}
+	if spec.Scope == "" {
+		if hasStringArg {
+			spec.Scope = "namespaced"
+		} else {
+			spec.Scope = "cluster"
+		}
+	}
+	if spec.Scope == "namespaced" && spec.Namespace == "" {
+		spec.Namespace = p.Namespace
+	}
+	if spec.FixtureName == "" {
+		if len(termArgs) > 0 {
+			for _, ta := range termArgs {
+				if ta.Kind == "literalString" || (ta.Kind == "structPtr" && len(ta.FieldBindings) > 0) {
+					spec.FixtureName = p.ObjectName
+					break
+				}
+			}
+		} else if spec.MethodName == "Get" {
+			spec.FixtureName = p.ObjectName
+		}
+	}
+}
+
+func (p KubernetesFixturePolicy) effectiveForCase(spec CaseSpec) KubernetesFixturePolicy {
+	eff := p
+	if spec.Namespace != "" {
+		eff.Namespace = spec.Namespace
+	}
+	if spec.FixtureName != "" {
+		eff.ObjectName = spec.FixtureName
+	}
+	return eff
+}
+
+func (p KubernetesFixturePolicy) ResolveTerminalArgs(sig *types.Signature, spec CaseSpec) ([]TerminalArg, error) {
+	return ResolveKubernetesTerminalArgs(sig, spec.Scope, p.effectiveForCase(spec))
+}
+
+func (p KubernetesFixturePolicy) ResolveResponseAssertions(retStruct *types.Struct, spec CaseSpec) []ResponseAssertion {
+	return ResolveKubernetesResponseAssertions(retStruct, spec.Scope, p.effectiveForCase(spec))
+}
+
+func ReadAndCrossValidate(mappingBytes, provBytes, openAPIBytes []byte, sdkDir string) (*CaseManifest, error) {
+	plan, err := ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes, sdkDir, "")
+	if err != nil {
+		return nil, err
+	}
+	return plan.Manifest, nil
+}
+
+func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkDir, explicitConstructor string) (*ResolvedPlan, error) {
+	return ReadAndCrossValidatePlanWithPolicy(mappingBytes, provBytes, openAPIBytes, sdkDir, explicitConstructor, DefaultKubernetesFixturePolicy())
+}
+
+// DiscoverPlanFromSDK discovers Kubernetes client-go invocation cases using the
+// default Kubernetes fixture policy.
+func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, explicitConstructor, extensionID string) (*ResolvedPlan, error) {
+	return DiscoverPlanFromSDKWithPolicy(openAPIBytes, sdkDir, sdkPkgs, explicitConstructor, extensionID, DefaultKubernetesFixturePolicy())
+}
+
 type k8sIdentityCarrier struct {
 	Direct       bool
 	HasNamespace bool

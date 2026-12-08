@@ -11,7 +11,8 @@ This follow-up separates **domain/fixture semantics** from the **shared SDK disc
 - **`chaindiscover/discover.go`**
   - `Policy.StringArgValue` replaces `Policy.FixtureNamespace`; `ArgBinding.Kind = "stringLiteral"` / `Role = "string_arg"` replaces `"fixtureNamespace"` / `"namespace"`.
   - `bindProducerParams` accepts `"string_getter"` (as well as `"namespaced"` for compatibility with existing manifest specs).
-- **`contract.go` (generic resolution primitives)**
+- **`contract.go` (generic resolution & policy interface)**
+  - `SDKBindingPolicy`: interface (`DefaultStringArgValue`, `TargetScope`, `EnrichDiscoveredCase`, `ResolveTerminalArgs`, `ResolveResponseAssertions`) so `ReadAndCrossValidatePlanWithPolicy`, `validateCasesAndDiscoverChains`, and `DiscoverPlanFromSDKWithPolicy` have zero hardcoded Kubernetes fixture defaults or heuristics.
   - `TerminalArg`: `Kind` (`"structLiteral"`, `"literalString"`, `"patchType"`, `"byteSlice"`, `"zero"`), `TypeRef`, `LiteralValue`, `FieldBindings`.
   - `FieldBindingSpec` / `FieldBinding` / `FieldSegment`: typed multi-segment field paths (`struct` and `*struct`, including promoted fields through embedded structs) with `classifyStringType` supporting `string`, named string types (e.g. `TenantID`), type aliases (e.g. `ProjectAlias = string`), and `*string` / `*NamedString`.
   - `ResolveStructFieldBindings` and `ResolveResponseAssertions`: validate field exportability, cycle/depth bounds, ambiguity across embedded structs, conflicting assignments, and supported leaf types.
@@ -22,8 +23,7 @@ This follow-up separates **domain/fixture semantics** from the **shared SDK disc
 ### Kubernetes Fixture Policy Layer
 
 - **`k8s_fixture_policy.go`**
-  - Houses `FixtureNamespace` (`"demo"`), `FixtureObjectName` (`"fixture-item"`), `FixturePatchMediaType` (`"application/strategic-merge-patch+json"`), `KubernetesFixturePolicy`, and `DefaultKubernetesFixturePolicy()`.
-  - Implements `findKubernetesIdentityCarrier`, `ResolveKubernetesTerminalArgs`, and `ResolveKubernetesResponseAssertions` on top of the generic `ResolveStructFieldBindings` and `ResolveResponseAssertions` primitives.
+  - Houses `FixtureNamespace` (`"demo"`), `FixtureObjectName` (`"fixture-item"`), `FixturePatchMediaType` (`"application/merge-patch+json"`), `KubernetesFixturePolicy` (implementing `SDKBindingPolicy`), `DefaultKubernetesFixturePolicy()`, `findKubernetesIdentityCarrier`, `ResolveKubernetesTerminalArgs`, `ResolveKubernetesResponseAssertions`, and the Kubernetes entrypoint wrappers (`ReadAndCrossValidate`, `ReadAndCrossValidatePlan`, `DiscoverPlanFromSDK`).
 
 ## Supplying Another Vocabulary
 
