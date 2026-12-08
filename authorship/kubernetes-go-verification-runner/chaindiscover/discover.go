@@ -22,7 +22,7 @@ type Policy struct {
 	MaxNodes             int
 	MaxEdges             int
 	MaxPaths             int
-	FixtureNamespace     string
+	StringArgValue       string
 }
 
 func DefaultPolicy() Policy {
@@ -32,12 +32,11 @@ func DefaultPolicy() Policy {
 		MaxNodes:             2048,
 		MaxEdges:             4096,
 		MaxPaths:             32,
-		FixtureNamespace:     "demo",
 	}
 }
 
 type ArgBinding struct {
-	Kind string `json:"kind"` // "seed" | "fixtureNamespace"
+	Kind string `json:"kind"` // "seed" | "stringLiteral"
 	Expr string `json:"expr,omitempty"`
 	Role string `json:"role,omitempty"`
 	Type string `json:"type"`
@@ -82,9 +81,6 @@ func normalizePolicy(policy Policy) Policy {
 	}
 	if policy.MaxPaths <= 0 {
 		policy.MaxPaths = def.MaxPaths
-	}
-	if policy.FixtureNamespace == "" {
-		policy.FixtureNamespace = def.FixtureNamespace
 	}
 	return policy
 }
@@ -283,7 +279,7 @@ func DiscoverChain(
 			if !isExportedType(resType) {
 				continue
 			}
-			args, reason := bindProducerParams(sig, seeds, targetScope, resType, targetReceiver, policy.FixtureNamespace)
+			args, reason := bindProducerParams(sig, seeds, targetScope, resType, targetReceiver, policy.StringArgValue)
 			if reason != "" {
 				continue
 			}
@@ -447,9 +443,9 @@ func DiscoverSDKTargets(
 			var args []ArgBinding
 			if sig.Params().Len() == 1 && types.Identical(types.Unalias(sig.Params().At(0).Type()), types.Typ[types.String]) {
 				args = []ArgBinding{{
-					Kind: "fixtureNamespace",
-					Expr: policy.FixtureNamespace,
-					Role: "namespace",
+					Kind: "stringLiteral",
+					Expr: policy.StringArgValue,
+					Role: "string_arg",
 					Type: "string",
 				}}
 			} else {
@@ -547,21 +543,21 @@ func bindProducerParams(
 	seeds []Seed,
 	targetScope string,
 	resType, targetReceiver types.Type,
-	fixtureNS string,
+	stringArgValue string,
 ) ([]ArgBinding, string) {
 	if sig.Params().Len() == 0 {
 		return nil, ""
 	}
 	if sig.Params().Len() == 1 && types.Identical(types.Unalias(sig.Params().At(0).Type()), types.Typ[types.String]) {
-		if targetScope == "namespaced" && types.AssignableTo(resType, targetReceiver) {
+		if (targetScope == "namespaced" || targetScope == "string_getter") && types.AssignableTo(resType, targetReceiver) {
 			return []ArgBinding{{
-				Kind: "fixtureNamespace",
-				Expr: fixtureNS,
-				Role: "namespace",
+				Kind: "stringLiteral",
+				Expr: stringArgValue,
+				Role: "string_arg",
 				Type: "string",
 			}}, ""
 		}
-		return nil, "string-parameter producer only allowed on final namespaced resource getter"
+		return nil, "string-parameter producer only allowed on final string-getter receiver"
 	}
 	return bindConstructorParams(sig, seeds)
 }

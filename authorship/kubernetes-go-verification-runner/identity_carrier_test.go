@@ -6,9 +6,8 @@ import (
 	"go/parser"
 	"go/token"
 	"go/types"
+	"strings"
 	"testing"
-
-	"example.test/rc-client-go-verification-runner/chaindiscover"
 )
 
 func parseSyntheticStruct(t *testing.T, src, structName string) *types.Struct {
@@ -34,7 +33,7 @@ func parseSyntheticStruct(t *testing.T, src, structName string) *types.Struct {
 	return st
 }
 
-func TestFindIdentityCarrierSynthetic(t *testing.T) {
+func TestFindKubernetesIdentityCarrier(t *testing.T) {
 	t.Run("pointer_string_and_nested_pointer_meta", func(t *testing.T) {
 		src := `package synthetic
 type MetaPtr struct {
@@ -46,8 +45,8 @@ type WidgetPatch struct {
 }
 `
 		st := parseSyntheticStruct(t, src, "WidgetPatch")
-		c := findIdentityCarrier(st)
-		if c.NameDirect || c.FieldName != "MetaPtr" || !c.FieldPtr || !c.NamePtr || !c.HasNamespace || !c.NamespacePtr {
+		c := findKubernetesIdentityCarrier(st)
+		if c.Direct || c.FieldName != "MetaPtr" || !c.HasNamespace || !c.Embedded {
 			t.Fatalf("unexpected carrier: %+v", c)
 		}
 	})
@@ -60,8 +59,8 @@ type Hidden struct {
 }
 `
 		st := parseSyntheticStruct(t, src, "Hidden")
-		c := findIdentityCarrier(st)
-		if c.NameDirect || c.FieldName != "" || c.HasNamespace {
+		c := findKubernetesIdentityCarrier(st)
+		if c.Direct || c.FieldName != "" || c.HasNamespace {
 			t.Fatalf("expected empty carrier for unexported fields, got %+v", c)
 		}
 	})
@@ -76,22 +75,9 @@ type Ambiguous struct {
 }
 `
 		st := parseSyntheticStruct(t, src, "Ambiguous")
-		c := findIdentityCarrier(st)
-		if c.FieldName != "" || c.NameDirect {
+		c := findKubernetesIdentityCarrier(st)
+		if c.FieldName != "" || c.Direct {
 			t.Fatalf("expected empty carrier on ambiguous nested Name carriers, got %+v", c)
-		}
-	})
-
-	t.Run("recursive_embedded_cycle_guarded", func(t *testing.T) {
-		src := `package synthetic
-type Node struct {
-	*Node
-	Label string
-}
-`
-		st := parseSyntheticStruct(t, src, "Node")
-		if hasStringField(st, "Name") {
-			t.Fatal("expected false for missing Name on recursive Node")
 		}
 	})
 
@@ -105,57 +91,93 @@ type DualEmbedded struct {
 }
 `
 		st := parseSyntheticStruct(t, src, "DualEmbedded")
-		c := findIdentityCarrier(st)
-		if c.FieldName != "" || c.NameDirect {
+		c := findKubernetesIdentityCarrier(st)
+		if c.FieldName != "" || c.Direct {
 			t.Fatalf("expected empty carrier when multiple embedded carriers qualify, got %+v", c)
 		}
 	})
+}
 
-	t.Run("compiled_synthetic_codegen_unrelated_package", func(t *testing.T) {
-		plan := &ResolvedPlan{
-			SeedType: NamedTypeRef{PkgPath: "example.com/acme/widgets", PkgName: "widgets", TypeName: "ClientConfig"},
-			Cases: []ResolvedCase{{
-				Spec: CaseSpec{
-					RuleID:      "widgets-apply",
-					SDKMethod:   "example.com/acme/widgets.WidgetClient.Apply",
-					MethodName:  "Apply",
-					Scope:       "namespaced",
-					Namespace:   "demo",
-					FixtureName: "fixture-item",
-				},
-				Chain: &chaindiscover.ChainPlan{
-					Steps: []chaindiscover.Step{{
-						Kind:     "constructor",
-						PkgPath:  "example.com/acme/widgets",
-						PkgName:  "widgets",
-						FuncName: "NewClient",
-						Args:     []chaindiscover.ArgBinding{{Kind: "seed", Expr: "config"}},
-					}},
-				},
-				TerminalArgs: []TerminalArg{
-					{Kind: "context"},
-					{
-						Kind:         "objectPtr",
-						TypeRef:      NamedTypeRef{PkgPath: "example.com/acme/widgets", PkgName: "widgets", TypeName: "WidgetPatch"},
-						NamePtr:      true,
-						HasNamespace: true,
-						NamespacePtr: true,
-						NameField:    "Meta",
-						NameFieldPtr: true,
-						NameFieldRef: NamedTypeRef{PkgPath: "example.com/acme/widgets", PkgName: "widgets", TypeName: "WidgetMeta"},
-					},
-				},
-				ResponseHasName:      true,
-				ResponseHasNamespace: true,
-			}},
+func TestGenericFieldBindingNegativeCases(t *testing.T) {
+	src := `package synthetic
+type EmbeddedA struct { Tenant string }
+type EmbeddedB struct { Tenant string }
+type DualPromoted struct {
+	EmbeddedA
+	EmbeddedB
+}
+type UnexportedHolder struct {
+	secret string
+}
+type CycleNode struct {
+	Next *CycleNode
+	Name string
+}
+type BadTypes struct {
+	Count int
+	Any   any
+}
+`
+	t.Run("missing_field", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "BadTypes")
+		_, err := ResolveStructFieldBindings(st, []FieldBindingSpec{{Path: []string{"Missing"}, Value: "x"}})
+		if err == nil || !strings.Contains(err.Error(), "missing field") {
+			t.Fatalf("expected missing field error, got %v", err)
 		}
-		src, err := GenerateGoCasesFromPlan(plan)
-		if err != nil {
-			t.Fatalf("GenerateGoCasesFromPlan failed: %v", err)
+	})
+
+	t.Run("unexported_field", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "UnexportedHolder")
+		_, err := ResolveStructFieldBindings(st, []FieldBindingSpec{{Path: []string{"secret"}, Value: "x"}})
+		if err == nil || !strings.Contains(err.Error(), "unexported") {
+			t.Fatalf("expected unexported error, got %v", err)
 		}
-		fset := token.NewFileSet()
-		if _, err := parser.ParseFile(fset, "generated_cases.go", src, 0); err != nil {
-			t.Fatalf("generated code failed Go parse: %v\n%s", err, string(src))
+	})
+
+	t.Run("ambiguous_promoted_selector", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "DualPromoted")
+		_, err := ResolveStructFieldBindings(st, []FieldBindingSpec{{Path: []string{"Tenant"}, Value: "acme"}})
+		if err == nil || !strings.Contains(err.Error(), "ambiguous promoted selector") {
+			t.Fatalf("expected ambiguous promoted selector error, got %v", err)
+		}
+	})
+
+	t.Run("conflicting_assignments", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "CycleNode")
+		_, err := ResolveStructFieldBindings(st, []FieldBindingSpec{
+			{Path: []string{"Name"}, Value: "a"},
+			{Path: []string{"Name"}, Value: "b"},
+		})
+		if err == nil || !strings.Contains(err.Error(), "conflicting assignments") {
+			t.Fatalf("expected conflicting assignments error, got %v", err)
+		}
+	})
+
+	t.Run("unsupported_target_type", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "BadTypes")
+		if _, err := ResolveStructFieldBindings(st, []FieldBindingSpec{{Path: []string{"Count"}, Value: "1"}}); err == nil {
+			t.Fatal("expected unsupported target type for int")
+		}
+		if _, err := ResolveStructFieldBindings(st, []FieldBindingSpec{{Path: []string{"Any"}, Value: "1"}}); err == nil {
+			t.Fatal("expected unsupported target type for interface/any")
+		}
+	})
+
+	t.Run("max_depth_exhaustion", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "CycleNode")
+		_, err := ResolveStructFieldBindings(st, []FieldBindingSpec{{
+			Path:  []string{"Next", "Next", "Next", "Next", "Next", "Next", "Name"},
+			Value: "deep",
+		}})
+		if err == nil || !strings.Contains(err.Error(), "max depth") {
+			t.Fatalf("expected max depth error, got %v", err)
+		}
+	})
+
+	t.Run("invalid_response_assertion_type", func(t *testing.T) {
+		st := parseSyntheticStruct(t, src, "BadTypes")
+		if _, err := ResolveResponseAssertions(st, []ResponseAssertionSpec{{Kind: "fieldEquals", FieldPath: []string{"Count"}, Expected: "1"}}); err == nil {
+			t.Fatal("expected error for non-string response assertion")
 		}
 	})
 }

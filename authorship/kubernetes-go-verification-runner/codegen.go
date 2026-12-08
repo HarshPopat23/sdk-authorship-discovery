@@ -11,6 +11,85 @@ import (
 	"example.test/rc-client-go-verification-runner/chaindiscover"
 )
 
+type structLiteralNode struct {
+	typeRef  NamedTypeRef
+	isPtr    bool
+	order    []string
+	children map[string]*structLiteralNode
+	leafExpr string
+}
+
+func newStructLiteralNode(ref NamedTypeRef, isPtr bool) *structLiteralNode {
+	return &structLiteralNode{
+		typeRef:  ref,
+		isPtr:    isPtr,
+		children: map[string]*structLiteralNode{},
+	}
+}
+
+func insertFieldBinding(root *structLiteralNode, im *chaindiscover.ImportManager, fb FieldBinding, usesPtr *bool) {
+	cur := root
+	for idx, seg := range fb.Path {
+		if idx == len(fb.Path)-1 {
+			valExpr := strconv.Quote(fb.LiteralValue)
+			if fb.TargetRef.TypeName != "" {
+				qual := im.Qualifier(fb.TargetRef.PkgPath, fb.TargetRef.PkgName)
+				valExpr = fmt.Sprintf("%s.%s(%s)", qual, fb.TargetRef.TypeName, valExpr)
+			}
+			if fb.TargetIsPtr {
+				*usesPtr = true
+				valExpr = fmt.Sprintf("rcPtr(%s)", valExpr)
+			}
+			if _, exists := cur.children[seg.FieldName]; !exists {
+				cur.order = append(cur.order, seg.FieldName)
+			}
+			cur.children[seg.FieldName] = &structLiteralNode{leafExpr: valExpr}
+			return
+		}
+		child, exists := cur.children[seg.FieldName]
+		if !exists {
+			cur.order = append(cur.order, seg.FieldName)
+			child = newStructLiteralNode(seg.TypeRef, seg.IsPtr)
+			cur.children[seg.FieldName] = child
+		}
+		cur = child
+	}
+}
+
+func renderStructLiteral(node *structLiteralNode, im *chaindiscover.ImportManager) string {
+	if node.leafExpr != "" {
+		return node.leafExpr
+	}
+	qual := im.Qualifier(node.typeRef.PkgPath, node.typeRef.PkgName)
+	prefix := ""
+	if node.isPtr {
+		prefix = "&"
+	}
+	if len(node.order) == 0 {
+		return fmt.Sprintf("%s%s.%s{}", prefix, qual, node.typeRef.TypeName)
+	}
+	parts := make([]string, 0, len(node.order))
+	for _, fname := range node.order {
+		parts = append(parts, fmt.Sprintf("%s: %s", fname, renderStructLiteral(node.children[fname], im)))
+	}
+	return fmt.Sprintf("%s%s.%s{%s}", prefix, qual, node.typeRef.TypeName, strings.Join(parts, ", "))
+}
+
+func renderResponseCheckExpr(ra ResponseAssertion) string {
+	pathExpr := "res." + strings.Join(ra.FieldPath, ".")
+	switch ra.Kind {
+	case "sliceLenEqZero":
+		return fmt.Sprintf("%s != nil && len(%s) == 0", pathExpr, pathExpr)
+	case "fieldEquals":
+		if ra.TargetIsPtr {
+			return fmt.Sprintf("%s != nil && *%s == %s", pathExpr, pathExpr, strconv.Quote(ra.Expected))
+		}
+		return fmt.Sprintf("%s == %s", pathExpr, strconv.Quote(ra.Expected))
+	default:
+		return "true"
+	}
+}
+
 func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	if plan.SeedType.PkgPath == "" || plan.SeedType.TypeName == "" {
 		return nil, fmt.Errorf("missing resolved seed type in plan")
@@ -20,7 +99,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	seedQual := im.Qualifier(plan.SeedType.PkgPath, plan.SeedType.PkgName)
 	seedParamType := fmt.Sprintf("*%s.%s", seedQual, plan.SeedType.TypeName)
 
-	usesStrPtr := false
+	usesPtr := false
 	var casesBuf bytes.Buffer
 	for _, rc := range plan.Cases {
 		c := rc.Spec
@@ -33,7 +112,7 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 		for idx, step := range rc.Chain.Steps {
 			var args []string
 			for _, a := range step.Args {
-				if a.Kind == "fixtureNamespace" {
+				if a.Kind == "stringLiteral" {
 					args = append(args, strconv.Quote(a.Expr))
 				} else {
 					args = append(args, a.Expr)
@@ -67,44 +146,22 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 			switch ta.Kind {
 			case "context":
 				termCallArgs = append(termCallArgs, "ctx")
-			case "fixtureName":
-				termCallArgs = append(termCallArgs, strconv.Quote(c.FixtureName))
+			case "literalString":
+				termCallArgs = append(termCallArgs, strconv.Quote(ta.LiteralValue))
 			case "emptyComposite":
 				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
 				termCallArgs = append(termCallArgs, fmt.Sprintf("%s.%s{}", qual, ta.TypeRef.TypeName))
-			case "objectPtr":
-				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
-				nameVal := strconv.Quote(c.FixtureName)
-				if ta.NamePtr {
-					usesStrPtr = true
-					nameVal = fmt.Sprintf("rcStrPtr(%s)", nameVal)
+			case "structPtr":
+				root := newStructLiteralNode(ta.TypeRef, true)
+				for _, fb := range ta.FieldBindings {
+					insertFieldBinding(root, im, fb, &usesPtr)
 				}
-				nsPart := ""
-				if c.Scope == "namespaced" && ta.HasNamespace && c.Namespace != "" {
-					nsVal := strconv.Quote(c.Namespace)
-					if ta.NamespacePtr {
-						usesStrPtr = true
-						nsVal = fmt.Sprintf("rcStrPtr(%s)", nsVal)
-					}
-					nsPart = fmt.Sprintf(", Namespace: %s", nsVal)
-				}
-				if ta.NameDirect {
-					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{Name: %s%s}", qual, ta.TypeRef.TypeName, nameVal, nsPart))
-				} else if ta.NameField != "" {
-					metaQual := im.Qualifier(ta.NameFieldRef.PkgPath, ta.NameFieldRef.PkgName)
-					amp := ""
-					if ta.NameFieldPtr {
-						amp = "&"
-					}
-					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{%s: %s%s.%s{Name: %s%s}}", qual, ta.TypeRef.TypeName, ta.NameField, amp, metaQual, ta.NameFieldRef.TypeName, nameVal, nsPart))
-				} else {
-					termCallArgs = append(termCallArgs, fmt.Sprintf("&%s.%s{}", qual, ta.TypeRef.TypeName))
-				}
+				termCallArgs = append(termCallArgs, renderStructLiteral(root, im))
 			case "patchType":
 				qual := im.Qualifier(ta.TypeRef.PkgPath, ta.TypeRef.PkgName)
-				termCallArgs = append(termCallArgs, fmt.Sprintf(`%s.%s("application/merge-patch+json")`, qual, ta.TypeRef.TypeName))
+				termCallArgs = append(termCallArgs, fmt.Sprintf("%s.%s(%s)", qual, ta.TypeRef.TypeName, strconv.Quote(ta.LiteralValue)))
 			case "byteSlice":
-				termCallArgs = append(termCallArgs, `[]byte("{}")`)
+				termCallArgs = append(termCallArgs, fmt.Sprintf("[]byte(%s)", strconv.Quote(ta.LiteralValue)))
 			default:
 				return nil, fmt.Errorf("unsupported terminal arg kind %q on %s", ta.Kind, c.RuleID)
 			}
@@ -119,15 +176,11 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 			casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil, err\n", strconv.Quote(c.SDKMethod)))
 		} else {
 			casesBuf.WriteString(fmt.Sprintf("\t\tres, err := %s.%s(%s)\n", curVar, c.MethodName, strings.Join(termCallArgs, ", ")))
-			if rc.ResponseHasItems {
-				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Items != nil && len(res.Items) == 0, err\n", strconv.Quote(c.SDKMethod)))
-			} else if rc.ResponseHasName && rc.ResponseHasNamespace && c.Scope == "namespaced" {
-				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Name == %s && res.Namespace == %s, err\n", strconv.Quote(c.SDKMethod), strconv.Quote(c.FixtureName), strconv.Quote(c.Namespace)))
-			} else if rc.ResponseHasName {
-				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil && res.Name == %s, err\n", strconv.Quote(c.SDKMethod), strconv.Quote(c.FixtureName)))
-			} else {
-				casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, err == nil && res != nil, err\n", strconv.Quote(c.SDKMethod)))
+			checks := []string{"err == nil", "res != nil"}
+			for _, ra := range rc.ResponseChecks {
+				checks = append(checks, renderResponseCheckExpr(ra))
 			}
+			casesBuf.WriteString(fmt.Sprintf("\t\treturn %s, nil, %s, err\n", strconv.Quote(c.SDKMethod), strings.Join(checks, " && ")))
 		}
 		casesBuf.WriteString("\t},\n")
 	}
@@ -137,8 +190,8 @@ func GenerateGoCasesFromPlan(plan *ResolvedPlan) ([]byte, error) {
 	buf.WriteString("package main\n\n")
 	buf.WriteString(chaindiscover.FormatImports(im.Imports()))
 	buf.WriteString("\n\n")
-	if usesStrPtr {
-		buf.WriteString("func rcStrPtr(s string) *string { return &s }\n\n")
+	if usesPtr {
+		buf.WriteString("func rcPtr[T any](v T) *T { return &v }\n\n")
 	}
 	buf.WriteString(fmt.Sprintf("type generatedCase func(ctx context.Context, config %s) (sdkMethod string, constructionErr error, responseVerified bool, err error)\n\n", seedParamType))
 	buf.WriteString("var generatedCases = map[string]generatedCase{\n")

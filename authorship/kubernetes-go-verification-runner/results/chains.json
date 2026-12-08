@@ -421,9 +421,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -470,9 +470,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -519,9 +519,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -568,9 +568,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -617,9 +617,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -666,9 +666,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -715,9 +715,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -764,9 +764,9 @@
           "funcName": "ConfigMaps",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -813,9 +813,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -862,9 +862,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -911,9 +911,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -960,9 +960,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1009,9 +1009,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1058,9 +1058,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1107,9 +1107,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1156,9 +1156,9 @@
           "funcName": "Endpoints",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1205,9 +1205,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1254,9 +1254,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1303,9 +1303,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1352,9 +1352,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1401,9 +1401,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1450,9 +1450,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1499,9 +1499,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1548,9 +1548,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1597,9 +1597,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1646,9 +1646,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1695,9 +1695,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1744,9 +1744,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1793,9 +1793,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1842,9 +1842,9 @@
           "funcName": "Events",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1891,9 +1891,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1940,9 +1940,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -1989,9 +1989,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -2038,9 +2038,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -2087,9 +2087,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -2136,9 +2136,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -2185,9 +2185,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -2234,9 +2234,9 @@
           "funcName": "LimitRanges",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3144,9 +3144,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3193,9 +3193,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3242,9 +3242,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3291,9 +3291,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3340,9 +3340,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3389,9 +3389,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3438,9 +3438,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3487,9 +3487,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3536,9 +3536,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -3585,9 +3585,9 @@
           "funcName": "PersistentVolumeClaims",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4044,9 +4044,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4093,9 +4093,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4142,9 +4142,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4191,9 +4191,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4240,9 +4240,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4289,9 +4289,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4338,9 +4338,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4387,9 +4387,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4436,9 +4436,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4485,9 +4485,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4534,9 +4534,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4583,9 +4583,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4632,9 +4632,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4681,9 +4681,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4730,9 +4730,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4779,9 +4779,9 @@
           "funcName": "Pods",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4828,9 +4828,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4877,9 +4877,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4926,9 +4926,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -4975,9 +4975,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5024,9 +5024,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5073,9 +5073,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5122,9 +5122,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5171,9 +5171,9 @@
           "funcName": "PodTemplates",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5220,9 +5220,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5269,9 +5269,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5318,9 +5318,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5367,9 +5367,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5416,9 +5416,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5465,9 +5465,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5514,9 +5514,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5563,9 +5563,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5612,9 +5612,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5661,9 +5661,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5710,9 +5710,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5759,9 +5759,9 @@
           "funcName": "ReplicationControllers",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5808,9 +5808,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5857,9 +5857,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5906,9 +5906,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -5955,9 +5955,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6004,9 +6004,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6053,9 +6053,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6102,9 +6102,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6151,9 +6151,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6200,9 +6200,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6249,9 +6249,9 @@
           "funcName": "ResourceQuotas",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6298,9 +6298,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6347,9 +6347,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6396,9 +6396,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6445,9 +6445,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6494,9 +6494,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6543,9 +6543,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6592,9 +6592,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6641,9 +6641,9 @@
           "funcName": "Secrets",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6690,9 +6690,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6739,9 +6739,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6788,9 +6788,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6837,9 +6837,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6886,9 +6886,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6935,9 +6935,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -6984,9 +6984,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7033,9 +7033,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7082,9 +7082,9 @@
           "funcName": "ServiceAccounts",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7131,9 +7131,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7180,9 +7180,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7229,9 +7229,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7278,9 +7278,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7327,9 +7327,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7376,9 +7376,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7425,9 +7425,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7474,9 +7474,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],
@@ -7523,9 +7523,9 @@
           "funcName": "Services",
           "args": [
             {
-              "kind": "fixtureNamespace",
+              "kind": "stringLiteral",
               "expr": "demo",
-              "role": "namespace",
+              "role": "string_arg",
               "type": "string"
             }
           ],

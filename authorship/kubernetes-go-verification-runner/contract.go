@@ -21,8 +21,7 @@ import (
 
 const (
 	ExpectedOpenAPISHA256 = "a3cbb14c08e7832e80776e717a5658a178dccb3562cc5c1238193634b6985ff8"
-	FixtureNamespace      = "demo"
-	FixtureObjectName     = "fixture-item"
+	maxBindingDepth       = 6
 )
 
 type TypeRef struct {
@@ -172,26 +171,50 @@ type NamedTypeRef struct {
 	TypeName string
 }
 
+type FieldSegment struct {
+	FieldName string
+	TypeRef   NamedTypeRef
+	IsPtr     bool
+}
+
+type FieldBinding struct {
+	Path         []FieldSegment
+	TargetRef    NamedTypeRef
+	TargetIsPtr  bool
+	LiteralValue string
+}
+
+type FieldBindingSpec struct {
+	Path  []string
+	Value string
+}
+
 type TerminalArg struct {
-	Kind         string // "context" | "fixtureName" | "emptyComposite" | "objectPtr" | "patchType" | "byteSlice"
-	TypeRef      NamedTypeRef
-	NameDirect   bool
-	NamePtr      bool
-	HasNamespace bool
-	NamespacePtr bool
-	NameField    string
-	NameFieldPtr bool
-	NameFieldRef NamedTypeRef
+	Kind          string // "context" | "literalString" | "emptyComposite" | "structPtr" | "patchType" | "byteSlice"
+	TypeRef       NamedTypeRef
+	LiteralValue  string
+	FieldBindings []FieldBinding
+}
+
+type ResponseAssertionSpec struct {
+	Kind      string // "sliceLenEqZero" | "fieldEquals"
+	FieldPath []string
+	Expected  string
+}
+
+type ResponseAssertion struct {
+	Kind        string // "sliceLenEqZero" | "fieldEquals"
+	FieldPath   []string
+	Expected    string
+	TargetIsPtr bool
 }
 
 type ResolvedCase struct {
-	Spec                 CaseSpec
-	Chain                *chaindiscover.ChainPlan
-	TerminalArgs         []TerminalArg
-	ReturnsErrOnly       bool
-	ResponseHasItems     bool
-	ResponseHasName      bool
-	ResponseHasNamespace bool
+	Spec           CaseSpec
+	Chain          *chaindiscover.ChainPlan
+	TerminalArgs   []TerminalArg
+	ReturnsErrOnly bool
+	ResponseChecks []ResponseAssertion
 }
 
 type ChainDiagnostics struct {
@@ -201,6 +224,16 @@ type ChainDiagnostics struct {
 	Cases               map[string]*chaindiscover.ChainPlan `json:"cases"`
 }
 
+// SDKBindingPolicy supplies domain-specific fixture defaults, terminal-argument
+// bindings, and response assertions to the shared SDK discovery engine.
+type SDKBindingPolicy interface {
+	DefaultStringArgValue() string
+	TargetScope(spec CaseSpec) string
+	EnrichDiscoveredCase(spec *CaseSpec, hasStringArg bool, termArgs []TerminalArg)
+	ResolveTerminalArgs(sig *types.Signature, spec CaseSpec) ([]TerminalArg, error)
+	ResolveResponseAssertions(retStruct *types.Struct, spec CaseSpec) []ResponseAssertion
+}
+
 type ResolvedPlan struct {
 	Manifest    *CaseManifest
 	SeedType    NamedTypeRef
@@ -208,15 +241,10 @@ type ResolvedPlan struct {
 	Diagnostics *ChainDiagnostics
 }
 
-func ReadAndCrossValidate(mappingBytes, provBytes, openAPIBytes []byte, sdkDir string) (*CaseManifest, error) {
-	plan, err := ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes, sdkDir, "")
-	if err != nil {
-		return nil, err
+func ReadAndCrossValidatePlanWithPolicy(mappingBytes, provBytes, openAPIBytes []byte, sdkDir, explicitConstructor string, policy SDKBindingPolicy) (*ResolvedPlan, error) {
+	if policy == nil {
+		return nil, fmt.Errorf("missing SDKBindingPolicy")
 	}
-	return plan.Manifest, nil
-}
-
-func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkDir, explicitConstructor string) (*ResolvedPlan, error) {
 	if openAPIBytes != nil {
 		actual := fmt.Sprintf("%x", sha256.Sum256(openAPIBytes))
 		if actual != ExpectedOpenAPISHA256 {
@@ -326,12 +354,7 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 			OpenAPIPath:  c.OpenAPI.Path,
 			Condition:    &condOp,
 		}
-		if c.SDK.Scope == "namespaced" {
-			spec.Namespace = FixtureNamespace
-		}
-		if c.SDK.MethodName == "Get" {
-			spec.FixtureName = FixtureObjectName
-		}
+		policy.EnrichDiscoveredCase(&spec, c.SDK.Scope == "namespaced", nil)
 		cases = append(cases, spec)
 	}
 
@@ -341,7 +364,7 @@ func ReadAndCrossValidatePlan(mappingBytes, provBytes, openAPIBytes []byte, sdkD
 	if sdkDir != "" {
 		var err error
 		loadPkgs := collectMappingPackages(m)
-		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, prov.SDKVersion, loadPkgs, cases, explicitConstructor)
+		resolved, diag, seedRef, err = validateCasesAndDiscoverChains(sdkDir, m.SDK.Package, prov.SDKVersion, loadPkgs, cases, explicitConstructor, policy)
 		if err != nil {
 			return nil, err
 		}
@@ -381,7 +404,10 @@ func collectMappingPackages(m Mapping) []string {
 	return out
 }
 
-func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string, loadPkgs []string, cases []CaseSpec, explicitConstructor string) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
+func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string, loadPkgs []string, cases []CaseSpec, explicitConstructor string, policy SDKBindingPolicy) ([]ResolvedCase, *ChainDiagnostics, NamedTypeRef, error) {
+	if policy == nil {
+		return nil, nil, NamedTypeRef{}, fmt.Errorf("missing SDKBindingPolicy")
+	}
 	if len(loadPkgs) == 0 {
 		return nil, nil, NamedTypeRef{}, fmt.Errorf("no SDK packages declared in mapping")
 	}
@@ -460,19 +486,19 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 		if !ok {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s has no signature", c.Interface, c.MethodName)
 		}
-		termArgs, err := resolveTerminalArgs(sig)
+		termArgs, err := policy.ResolveTerminalArgs(sig, c)
 		if err != nil {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s: %w", c.Interface, c.MethodName, err)
 		}
-		returnsErrOnly, hasItems, hasName, hasNS, ok := classifyTerminalReturn(sig)
+		returnsErrOnly, retStruct, ok := classifyTerminalReturnShape(sig)
 		if !ok {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("method %s.%s has unsupported return signature", c.Interface, c.MethodName)
 		}
 
 		pol := chaindiscover.DefaultPolicy()
 		pol.ExplicitConstructor = explicitConstructor
-		pol.FixtureNamespace = c.Namespace
-		plan, err := chaindiscover.DiscoverChain(searchPkgs, seeds, resObj.Type(), c.Scope, c.Getter, pol)
+		pol.StringArgValue = policy.DefaultStringArgValue()
+		plan, err := chaindiscover.DiscoverChain(searchPkgs, seeds, resObj.Type(), policy.TargetScope(c), c.Getter, pol)
 		if err != nil {
 			return nil, nil, NamedTypeRef{}, fmt.Errorf("discover chain for %s: %w", c.RuleID, err)
 		}
@@ -484,13 +510,11 @@ func validateCasesAndDiscoverChains(sdkDir, sdkModule, expectedSDKVersion string
 		}
 		diag.Cases[c.RuleID] = plan
 		resolved = append(resolved, ResolvedCase{
-			Spec:                 c,
-			Chain:                plan,
-			TerminalArgs:         termArgs,
-			ReturnsErrOnly:       returnsErrOnly,
-			ResponseHasItems:     hasItems,
-			ResponseHasName:      hasName,
-			ResponseHasNamespace: hasNS,
+			Spec:           c,
+			Chain:          plan,
+			TerminalArgs:   termArgs,
+			ReturnsErrOnly: returnsErrOnly,
+			ResponseChecks: policy.ResolveResponseAssertions(retStruct, c),
 		})
 	}
 	return resolved, diag, seedRef, nil
@@ -580,85 +604,30 @@ func isHTTPRoundTripper(t types.Type) bool {
 	return named.Obj().Pkg().Path() == "net/http" && named.Obj().Name() == "RoundTripper"
 }
 
-func resolveTerminalArgs(sig *types.Signature) ([]TerminalArg, error) {
-	nParams := sig.Params().Len()
-	if sig.Variadic() {
-		nParams--
+func classifyStringType(t types.Type) (ref NamedTypeRef, isPtr bool, ok bool) {
+	ft := types.Unalias(t)
+	if ptr, pOK := ft.(*types.Pointer); pOK {
+		isPtr = true
+		ft = types.Unalias(ptr.Elem())
 	}
-	args := make([]TerminalArg, 0, nParams)
-	for i := 0; i < nParams; i++ {
-		pt := types.Unalias(sig.Params().At(i).Type())
-		if types.Identical(pt, types.Typ[types.String]) {
-			args = append(args, TerminalArg{Kind: "fixtureName"})
-			continue
-		}
-		if sl, ok := pt.(*types.Slice); ok && types.Identical(types.Unalias(sl.Elem()), types.Typ[types.Byte]) {
-			args = append(args, TerminalArg{Kind: "byteSlice"})
-			continue
-		}
-		if ptr, ok := pt.(*types.Pointer); ok {
-			elemNamed, ok := types.Unalias(ptr.Elem()).(*types.Named)
-			if ok && elemNamed.Obj().Pkg() != nil && elemNamed.Obj().Exported() {
-				if st, isStruct := elemNamed.Underlying().(*types.Struct); isStruct {
-					carrier := findIdentityCarrier(st)
-					args = append(args, TerminalArg{
-						Kind: "objectPtr",
-						TypeRef: NamedTypeRef{
-							PkgPath:  elemNamed.Obj().Pkg().Path(),
-							PkgName:  elemNamed.Obj().Pkg().Name(),
-							TypeName: elemNamed.Obj().Name(),
-						},
-						NameDirect:   carrier.NameDirect,
-						NamePtr:      carrier.NamePtr,
-						HasNamespace: carrier.HasNamespace,
-						NamespacePtr: carrier.NamespacePtr,
-						NameField:    carrier.FieldName,
-						NameFieldPtr: carrier.FieldPtr,
-						NameFieldRef: carrier.FieldRef,
-					})
-					continue
-				}
-			}
-			return nil, fmt.Errorf("unsupported pointer terminal param %d (%s)", i, pt)
-		}
-		named, ok := pt.(*types.Named)
-		if !ok || named.Obj().Pkg() == nil {
-			return nil, fmt.Errorf("unsupported terminal param %d (%s)", i, pt)
-		}
-		if named.Obj().Pkg().Path() == "context" && named.Obj().Name() == "Context" {
-			args = append(args, TerminalArg{Kind: "context"})
-			continue
-		}
-		if basic, isBasic := named.Underlying().(*types.Basic); isBasic && basic.Kind() == types.String && named.Obj().Exported() {
-			args = append(args, TerminalArg{
-				Kind: "patchType",
-				TypeRef: NamedTypeRef{
-					PkgPath:  named.Obj().Pkg().Path(),
-					PkgName:  named.Obj().Pkg().Name(),
-					TypeName: named.Obj().Name(),
-				},
-			})
-			continue
-		}
-		if _, isStruct := named.Underlying().(*types.Struct); isStruct && named.Obj().Exported() {
-			args = append(args, TerminalArg{
-				Kind: "emptyComposite",
-				TypeRef: NamedTypeRef{
-					PkgPath:  named.Obj().Pkg().Path(),
-					PkgName:  named.Obj().Pkg().Name(),
-					TypeName: named.Obj().Name(),
-				},
-			})
-			continue
-		}
-		return nil, fmt.Errorf("unsupported terminal param %d (%s)", i, pt)
+	if types.Identical(ft, types.Typ[types.String]) {
+		return NamedTypeRef{}, isPtr, true
 	}
-	return args, nil
+	if named, nOK := ft.(*types.Named); nOK && named.Obj().Pkg() != nil && named.Obj().Exported() {
+		if basic, bOK := named.Underlying().(*types.Basic); bOK && basic.Kind() == types.String {
+			return NamedTypeRef{
+				PkgPath:  named.Obj().Pkg().Path(),
+				PkgName:  named.Obj().Pkg().Name(),
+				TypeName: named.Obj().Name(),
+			}, isPtr, true
+		}
+	}
+	return NamedTypeRef{}, false, false
 }
 
-func stringFieldKind(st *types.Struct, name string, depth int, seen map[*types.Struct]bool) (found bool, isPtr bool) {
-	if depth > 3 || seen[st] {
-		return false, false
+func lookupDirectOrEmbeddedStringField(st *types.Struct, name string, depth int, seen map[*types.Struct]bool) (NamedTypeRef, bool, bool) {
+	if depth > maxBindingDepth || seen[st] {
+		return NamedTypeRef{}, false, false
 	}
 	seen[st] = true
 	defer delete(seen, st)
@@ -667,139 +636,225 @@ func stringFieldKind(st *types.Struct, name string, depth int, seen map[*types.S
 		if !f.Exported() {
 			continue
 		}
-		ft := types.Unalias(f.Type())
 		if f.Name() == name {
-			if types.Identical(ft, types.Typ[types.String]) {
-				return true, false
-			}
-			if ptr, ok := ft.(*types.Pointer); ok && types.Identical(types.Unalias(ptr.Elem()), types.Typ[types.String]) {
-				return true, true
-			}
+			ref, isPtr, ok := classifyStringType(f.Type())
+			return ref, isPtr, ok
 		}
 		if f.Embedded() {
-			var subType types.Type = ft
+			ft := types.Unalias(f.Type())
 			if ptr, ok := ft.(*types.Pointer); ok {
-				subType = types.Unalias(ptr.Elem())
+				ft = types.Unalias(ptr.Elem())
 			}
-			if named, ok := subType.(*types.Named); ok {
+			if named, ok := ft.(*types.Named); ok {
 				if sub, ok := named.Underlying().(*types.Struct); ok {
-					if okSub, ptrSub := stringFieldKind(sub, name, depth+1, seen); okSub {
-						return true, ptrSub
+					if ref, isPtr, found := lookupDirectOrEmbeddedStringField(sub, name, depth+1, seen); found {
+						return ref, isPtr, true
 					}
 				}
 			}
 		}
 	}
-	return false, false
+	return NamedTypeRef{}, false, false
 }
 
-func hasStringField(st *types.Struct, name string) bool {
-	found, _ := stringFieldKind(st, name, 0, map[*types.Struct]bool{})
-	return found
-}
-
-func hasItemsSliceField(st *types.Struct) bool {
-	for i := 0; i < st.NumFields(); i++ {
-		if st.Field(i).Name() == "Items" {
-			if _, isSlice := types.Unalias(st.Field(i).Type()).Underlying().(*types.Slice); isSlice {
-				return true
-			}
-		}
+func unwrapNamedStruct(t types.Type, label string) (*types.Named, *types.Struct, bool, error) {
+	ft := types.Unalias(t)
+	isPtr := false
+	if ptr, ok := ft.(*types.Pointer); ok {
+		isPtr = true
+		ft = types.Unalias(ptr.Elem())
 	}
-	return false
+	named, ok := ft.(*types.Named)
+	if !ok || named.Obj().Pkg() == nil || !named.Obj().Exported() {
+		return nil, nil, false, fmt.Errorf("intermediate field %s (%s) is not an exported named struct", label, t)
+	}
+	sub, isStruct := named.Underlying().(*types.Struct)
+	if !isStruct {
+		return nil, nil, false, fmt.Errorf("intermediate field %s (%s) is not a struct", label, t)
+	}
+	return named, sub, isPtr, nil
 }
 
-type identityCarrier struct {
-	NameDirect   bool
-	NamePtr      bool
-	HasNamespace bool
-	NamespacePtr bool
-	Embedded     bool
-	FieldName    string
-	FieldPtr     bool
-	FieldRef     NamedTypeRef
-}
+func resolveStructFieldStep(st *types.Struct, name string, depth int, seen map[*types.Struct]bool) ([]*types.Var, error) {
+	if depth > maxBindingDepth {
+		return nil, fmt.Errorf("field path exceeds max depth %d at %q", maxBindingDepth, name)
+	}
+	if seen[st] {
+		return nil, fmt.Errorf("recursive struct cycle encountered while resolving %q", name)
+	}
+	seen[st] = true
+	defer delete(seen, st)
 
-func findIdentityCarrier(st *types.Struct) identityCarrier {
-	// Check direct Name / Namespace fields on the struct first.
 	for i := 0; i < st.NumFields(); i++ {
 		f := st.Field(i)
-		if !f.Exported() || f.Name() != "Name" {
-			continue
-		}
-		ft := types.Unalias(f.Type())
-		isStr := types.Identical(ft, types.Typ[types.String])
-		ptr, isPtr := ft.(*types.Pointer)
-		isStrPtr := isPtr && types.Identical(types.Unalias(ptr.Elem()), types.Typ[types.String])
-		if isStr || isStrPtr {
-			hasNS, nsPtr := stringFieldKind(st, "Namespace", 0, map[*types.Struct]bool{})
-			return identityCarrier{
-				NameDirect:   true,
-				NamePtr:      isStrPtr,
-				HasNamespace: hasNS,
-				NamespacePtr: nsPtr,
+		if f.Name() == name {
+			if !f.Exported() {
+				return nil, fmt.Errorf("field %q is unexported/inaccessible", name)
 			}
+			return []*types.Var{f}, nil
 		}
 	}
 
-	// Otherwise inspect exported struct or *struct fields (including embedded *ObjectMetaApplyConfiguration).
-	var matches []identityCarrier
+	var promoted [][]*types.Var
 	for i := 0; i < st.NumFields(); i++ {
 		f := st.Field(i)
-		if !f.Exported() {
+		if !f.Embedded() || !f.Exported() {
 			continue
 		}
 		ft := types.Unalias(f.Type())
-		fieldPtr := false
 		if ptr, ok := ft.(*types.Pointer); ok {
-			fieldPtr = true
 			ft = types.Unalias(ptr.Elem())
 		}
 		named, ok := ft.(*types.Named)
-		if !ok || named.Obj().Pkg() == nil || !named.Obj().Exported() {
+		if !ok || !named.Obj().Exported() {
 			continue
 		}
 		sub, isStruct := named.Underlying().(*types.Struct)
 		if !isStruct {
 			continue
 		}
-		hasName, namePtr := stringFieldKind(sub, "Name", 0, map[*types.Struct]bool{})
-		if !hasName {
+		cand, err := resolveStructFieldStep(sub, name, depth+1, seen)
+		if err != nil {
+			if strings.Contains(err.Error(), "ambiguous") || strings.Contains(err.Error(), "unexported") || strings.Contains(err.Error(), "cycle") || strings.Contains(err.Error(), "max depth") {
+				return nil, err
+			}
 			continue
 		}
-		hasNS, nsPtr := stringFieldKind(sub, "Namespace", 0, map[*types.Struct]bool{})
-		matches = append(matches, identityCarrier{
-			NamePtr:      namePtr,
-			HasNamespace: hasNS,
-			NamespacePtr: nsPtr,
-			Embedded:     f.Embedded(),
-			FieldName:    f.Name(),
-			FieldPtr:     fieldPtr,
-			FieldRef: NamedTypeRef{
-				PkgPath:  named.Obj().Pkg().Path(),
-				PkgName:  named.Obj().Pkg().Name(),
-				TypeName: named.Obj().Name(),
-			},
-		})
-	}
-	if len(matches) == 1 {
-		return matches[0]
-	}
-	var embeddedMatches []identityCarrier
-	for _, m := range matches {
-		if m.Embedded {
-			embeddedMatches = append(embeddedMatches, m)
+		if len(cand) > 0 {
+			promoted = append(promoted, append([]*types.Var{f}, cand...))
 		}
 	}
-	if len(embeddedMatches) == 1 {
-		return embeddedMatches[0]
+	if len(promoted) > 1 {
+		return nil, fmt.Errorf("ambiguous promoted selector %q across embedded structs", name)
 	}
-	return identityCarrier{}
+	if len(promoted) == 1 {
+		return promoted[0], nil
+	}
+	return nil, fmt.Errorf("missing field %q", name)
 }
 
-// DiscoverPlanFromSDK discovers invocation cases directly from a Go SDK module
-// without requiring a pre-authored mapping or provenance file.
-func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, explicitConstructor, extensionID string) (*ResolvedPlan, error) {
+func ResolveStructFieldBindings(root *types.Struct, specs []FieldBindingSpec) ([]FieldBinding, error) {
+	if root == nil {
+		return nil, fmt.Errorf("nil root struct")
+	}
+	seenAssignments := map[string]string{}
+	bindings := make([]FieldBinding, 0, len(specs))
+	for _, spec := range specs {
+		if len(spec.Path) == 0 {
+			return nil, fmt.Errorf("empty field binding path")
+		}
+		if len(spec.Path) > maxBindingDepth {
+			return nil, fmt.Errorf("field binding path %v exceeds max depth %d", spec.Path, maxBindingDepth)
+		}
+		pathKey := strings.Join(spec.Path, ".")
+		if prev, exists := seenAssignments[pathKey]; exists {
+			if prev != spec.Value {
+				return nil, fmt.Errorf("conflicting assignments for %s (%q vs %q)", pathKey, prev, spec.Value)
+			}
+			continue
+		}
+		seenAssignments[pathKey] = spec.Value
+
+		cur := root
+		var segments []FieldSegment
+		for idx, segName := range spec.Path {
+			chain, err := resolveStructFieldStep(cur, segName, idx, map[*types.Struct]bool{})
+			if err != nil {
+				return nil, fmt.Errorf("resolve %s: %w", pathKey, err)
+			}
+			for ci, f := range chain {
+				isFinalSegment := idx == len(spec.Path)-1 && ci == len(chain)-1
+				if isFinalSegment {
+					targetRef, targetIsPtr, ok := classifyStringType(f.Type())
+					if !ok {
+						return nil, fmt.Errorf("unsupported target field type for %s (%s)", pathKey, f.Type())
+					}
+					segments = append(segments, FieldSegment{FieldName: f.Name()})
+					bindings = append(bindings, FieldBinding{
+						Path:         segments,
+						TargetRef:    targetRef,
+						TargetIsPtr:  targetIsPtr,
+						LiteralValue: spec.Value,
+					})
+					break
+				}
+				named, sub, isPtr, err := unwrapNamedStruct(f.Type(), f.Name())
+				if err != nil {
+					return nil, err
+				}
+				segments = append(segments, FieldSegment{
+					FieldName: f.Name(),
+					TypeRef: NamedTypeRef{
+						PkgPath:  named.Obj().Pkg().Path(),
+						PkgName:  named.Obj().Pkg().Name(),
+						TypeName: named.Obj().Name(),
+					},
+					IsPtr: isPtr,
+				})
+				cur = sub
+			}
+		}
+	}
+	return bindings, nil
+}
+
+func ResolveResponseAssertions(root *types.Struct, specs []ResponseAssertionSpec) ([]ResponseAssertion, error) {
+	if root == nil {
+		return nil, fmt.Errorf("nil response struct")
+	}
+	var out []ResponseAssertion
+	for _, spec := range specs {
+		if len(spec.FieldPath) == 0 {
+			return nil, fmt.Errorf("empty response assertion path")
+		}
+		cur := root
+		var targetField *types.Var
+		for idx, segName := range spec.FieldPath {
+			chain, err := resolveStructFieldStep(cur, segName, idx, map[*types.Struct]bool{})
+			if err != nil {
+				return nil, err
+			}
+			f := chain[len(chain)-1]
+			if idx == len(spec.FieldPath)-1 {
+				targetField = f
+				break
+			}
+			_, sub, _, err := unwrapNamedStruct(f.Type(), segName)
+			if err != nil {
+				return nil, err
+			}
+			cur = sub
+		}
+		switch spec.Kind {
+		case "sliceLenEqZero":
+			if _, isSlice := types.Unalias(targetField.Type()).Underlying().(*types.Slice); !isSlice {
+				return nil, fmt.Errorf("response field %v is not a slice", spec.FieldPath)
+			}
+			out = append(out, ResponseAssertion{Kind: "sliceLenEqZero", FieldPath: append([]string(nil), spec.FieldPath...)})
+		case "fieldEquals":
+			_, isPtr, ok := classifyStringType(targetField.Type())
+			if !ok {
+				return nil, fmt.Errorf("response field %v is not string-compatible", spec.FieldPath)
+			}
+			out = append(out, ResponseAssertion{
+				Kind:        "fieldEquals",
+				FieldPath:   append([]string(nil), spec.FieldPath...),
+				Expected:    spec.Expected,
+				TargetIsPtr: isPtr,
+			})
+		default:
+			return nil, fmt.Errorf("unsupported response assertion kind %q", spec.Kind)
+		}
+	}
+	return out, nil
+}
+
+// DiscoverPlanFromSDKWithPolicy discovers invocation cases directly from a Go SDK
+// module using the supplied SDKBindingPolicy without hardcoding domain fixtures.
+func DiscoverPlanFromSDKWithPolicy(openAPIBytes []byte, sdkDir string, sdkPkgs []string, explicitConstructor, extensionID string, policy SDKBindingPolicy) (*ResolvedPlan, error) {
+	if policy == nil {
+		return nil, fmt.Errorf("missing SDKBindingPolicy")
+	}
 	var openAPISHA string
 	if openAPIBytes != nil {
 		openAPISHA = fmt.Sprintf("%x", sha256.Sum256(openAPIBytes))
@@ -863,7 +918,7 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 
 	pol := chaindiscover.DefaultPolicy()
 	pol.ExplicitConstructor = explicitConstructor
-	pol.FixtureNamespace = FixtureNamespace
+	pol.StringArgValue = policy.DefaultStringArgValue()
 	targetPlans, ctors, err := chaindiscover.DiscoverSDKTargets(searchPkgs, scopePkgs, seeds, pol)
 	if err != nil {
 		return nil, err
@@ -891,12 +946,7 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 		}
 		iface.Complete()
 
-		scope := "cluster"
-		var ns string
-		if len(lastStep.Args) == 1 && lastStep.Args[0].Kind == "fixtureNamespace" {
-			scope = "namespaced"
-			ns = FixtureNamespace
-		}
+		hasStringArg := len(lastStep.Args) == 1 && lastStep.Args[0].Kind == "stringLiteral"
 
 		mset := types.NewMethodSet(named)
 		for i := 0; i < mset.Len(); i++ {
@@ -910,12 +960,8 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 			if !ok {
 				continue
 			}
-			returnsErrOnly, hasItems, hasName, hasNS, ok := classifyTerminalReturn(sig)
+			returnsErrOnly, retStruct, ok := classifyTerminalReturnShape(sig)
 			if !ok {
-				continue
-			}
-			termArgs, err := resolveTerminalArgs(sig)
-			if err != nil {
 				continue
 			}
 
@@ -928,31 +974,27 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 			ifacePkg := named.Obj().Pkg().Path()
 			ifaceName := named.Obj().Name()
 			spec := CaseSpec{
-				RuleID:        ruleID,
-				SDKMethod:     fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
-				Getter:        lastStep.FuncName,
-				InterfacePkg:  ifacePkg,
-				Interface:     ifaceName,
-				Scope:         scope,
-				MethodName:    mName,
-				ArgumentCount: len(termArgs),
-				Namespace:     ns,
+				RuleID:       ruleID,
+				SDKMethod:    fmt.Sprintf("%s.%s.%s", ifacePkg, ifaceName, mName),
+				Getter:       lastStep.FuncName,
+				InterfacePkg: ifacePkg,
+				Interface:    ifaceName,
+				MethodName:   mName,
 			}
-			for _, ta := range termArgs {
-				if ta.Kind == "fixtureName" || (ta.Kind == "objectPtr" && (ta.NameDirect || ta.NameField != "")) {
-					spec.FixtureName = FixtureObjectName
-					break
-				}
+			policy.EnrichDiscoveredCase(&spec, hasStringArg, nil)
+			termArgs, err := policy.ResolveTerminalArgs(sig, spec)
+			if err != nil {
+				continue
 			}
+			spec.ArgumentCount = len(termArgs)
+			policy.EnrichDiscoveredCase(&spec, hasStringArg, termArgs)
 			diag.Cases[ruleID] = plan
 			resolved = append(resolved, ResolvedCase{
-				Spec:                 spec,
-				Chain:                plan,
-				TerminalArgs:         termArgs,
-				ReturnsErrOnly:       returnsErrOnly,
-				ResponseHasItems:     hasItems,
-				ResponseHasName:      hasName,
-				ResponseHasNamespace: hasNS,
+				Spec:           spec,
+				Chain:          plan,
+				TerminalArgs:   termArgs,
+				ReturnsErrOnly: returnsErrOnly,
+				ResponseChecks: policy.ResolveResponseAssertions(retStruct, spec),
 			})
 		}
 	}
@@ -982,29 +1024,29 @@ func DiscoverPlanFromSDK(openAPIBytes []byte, sdkDir string, sdkPkgs []string, e
 	}, nil
 }
 
-func classifyTerminalReturn(sig *types.Signature) (returnsErrOnly, hasItems, hasName, hasNamespace, ok bool) {
+func classifyTerminalReturnShape(sig *types.Signature) (returnsErrOnly bool, retStruct *types.Struct, ok bool) {
 	if sig.TypeParams().Len() > 0 {
-		return false, false, false, false, false
+		return false, nil, false
 	}
 	errType := types.Universe.Lookup("error").Type()
 	switch sig.Results().Len() {
 	case 1:
-		return true, false, false, false, types.Identical(types.Unalias(sig.Results().At(0).Type()), errType)
+		return true, nil, types.Identical(types.Unalias(sig.Results().At(0).Type()), errType)
 	case 2:
 		if !types.Identical(types.Unalias(sig.Results().At(1).Type()), errType) {
-			return false, false, false, false, false
+			return false, nil, false
 		}
 		ptr, isPtr := types.Unalias(sig.Results().At(0).Type()).(*types.Pointer)
 		if !isPtr {
-			return false, false, false, false, false
+			return false, nil, false
 		}
 		st, isStruct := types.Unalias(ptr.Elem()).Underlying().(*types.Struct)
 		if !isStruct {
-			return false, false, false, false, false
+			return false, nil, false
 		}
-		return false, hasItemsSliceField(st), hasStringField(st, "Name"), hasStringField(st, "Namespace"), true
+		return false, st, true
 	default:
-		return false, false, false, false, false
+		return false, nil, false
 	}
 }
 
