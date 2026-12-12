@@ -94,7 +94,7 @@ class ApiExamplesTests(unittest.TestCase):
             trace_summary={
                 'requestSpanCount': 1,
                 'dispatchEvents': ['response_selected'],
-                'correlatedOperations': [{'openapiTemplate': '/api/v1/namespaces/{namespace}/pods/{name}'}],
+                'correlatedOperations': [{'spanId': 's1', 'requestMethod': 'GET', 'requestPath': '/rest/Kubernetes/unversioned/api/v1/namespaces/demo/pods/fixture-item', 'openapiTemplate': '/api/v1/namespaces/{namespace}/pods/{name}'}],
             },
         )
         self.assertEqual(c_decode['invocationMatchClassification'], 'all_observed_requests_matched')
@@ -114,8 +114,8 @@ class ApiExamplesTests(unittest.TestCase):
                 'requestSpanCount': 2,
                 'dispatchEvents': ['response_selected', 'operation_not_found'],
                 'correlatedOperations': [
-                    {'openapiTemplate': '/api/v1/namespaces/{namespace}/configmaps/{name}'},
-                    {'matchedMicrocksOperation': None},
+                    {'spanId': 's1', 'requestMethod': 'GET', 'requestPath': '/rest/Kubernetes/unversioned/api/v1/namespaces/demo/configmaps/fixture-item', 'openapiTemplate': '/api/v1/namespaces/{namespace}/configmaps/{name}'},
+                    {'spanId': 's2', 'requestMethod': 'PUT', 'requestPath': '/rest/Kubernetes/unversioned/api/v1/namespaces/demo/configmaps/fixture-item', 'matchedMicrocksOperation': None},
                 ],
             },
         )

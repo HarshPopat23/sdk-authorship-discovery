@@ -1,0 +1,886 @@
+{
+  "accepted": true,
+  "after": {
+    "allObservedRequestsMatched": 153,
+    "requestEmitting": 159,
+    "responseSelected": 153,
+    "responseVerified": 153,
+    "sdkAndResponseSuccess": 153,
+    "sdkSuccess": 153,
+    "totalCandidates": 159
+  },
+  "baselineFile": "results/microcks-apiexamples-improved/experiment-results.json",
+  "baselineSha256": "e7ccffc5dee583b2e1b41ced36da616fb0567205a32f8925b7c89372abaa02d8",
+  "before": {
+    "allObservedRequestsMatched": 153,
+    "requestEmitting": 159,
+    "responseSelected": 130,
+    "responseVerified": 130,
+    "sdkAndResponseSuccess": 130,
+    "sdkSuccess": 130,
+    "totalCandidates": 159
+  },
+  "errors": [],
+  "newlySuccessful": [
+    "configmaps-apply",
+    "endpoints-apply",
+    "events-apply",
+    "limitranges-apply",
+    "namespaces-apply",
+    "namespaces-applystatus",
+    "nodes-apply",
+    "nodes-applystatus",
+    "persistentvolumeclaims-apply",
+    "persistentvolumeclaims-applystatus",
+    "persistentvolumes-apply",
+    "persistentvolumes-applystatus",
+    "pods-apply",
+    "pods-applystatus",
+    "podtemplates-apply",
+    "replicationcontrollers-apply",
+    "replicationcontrollers-applystatus",
+    "resourcequotas-apply",
+    "resourcequotas-applystatus",
+    "secrets-apply",
+    "serviceaccounts-apply",
+    "services-apply",
+    "services-applystatus"
+  ],
+  "optionalQueryCases": [
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedConfigMap",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/configmaps/{name}",
+      "ruleId": "configmaps-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "c59f9396ff733a15de0bca567ac6f292"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedEndpoints",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/endpoints/{name}",
+      "ruleId": "endpoints-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "babe157d03e7020e40186218c6c3507b"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedEvent",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/events/{name}",
+      "ruleId": "events-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "69ff61d6d9e51b1367c6b59da1949367"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedLimitRange",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/limitranges/{name}",
+      "ruleId": "limitranges-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "c5a5e3c8016d22133ee93163ab918878"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1Namespace",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{name}",
+      "ruleId": "namespaces-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "c900c2dd99bb7fae17156acb7283e52a"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespaceStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{name}/status",
+      "ruleId": "namespaces-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "78f1b5d5743086a3944e28498f82390d"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1Node",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/nodes/{name}",
+      "ruleId": "nodes-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "daea0a43d58d93e53ab958c339a14c50"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NodeStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/nodes/{name}/status",
+      "ruleId": "nodes-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "d4c7d0b940d0c0a091a453a92e024aa0"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedPersistentVolumeClaim",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}",
+      "ruleId": "persistentvolumeclaims-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "1ac731dabbe3c5f7b94220cd1538b242"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedPersistentVolumeClaimStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status",
+      "ruleId": "persistentvolumeclaims-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "2c2b0e796dd14de17ad318932347ba27"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1PersistentVolume",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/persistentvolumes/{name}",
+      "ruleId": "persistentvolumes-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "d7572a6ccc63c593d0f6e8b88dde17fd"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1PersistentVolumeStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/persistentvolumes/{name}/status",
+      "ruleId": "persistentvolumes-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "524bdc5e93274ca113292b6b6d48b8f0"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedPod",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/pods/{name}",
+      "ruleId": "pods-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "01a082c269ae46cc89e9099c6ed559f1"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedPodStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/pods/{name}/status",
+      "ruleId": "pods-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "1a373a641faf39a6636da6687fd25152"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedPodTemplate",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/podtemplates/{name}",
+      "ruleId": "podtemplates-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "0a01f0d60847c455226e5707f8dbbc1f"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedReplicationController",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/replicationcontrollers/{name}",
+      "ruleId": "replicationcontrollers-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "84827e22caaa4a710be080beeddfcce4"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedReplicationControllerStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status",
+      "ruleId": "replicationcontrollers-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "840d81bd0e31ece5d5f06dbaef44d64d"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedResourceQuota",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/resourcequotas/{name}",
+      "ruleId": "resourcequotas-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "1e78d13f8901b68a971056246ed5883d"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedResourceQuotaStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/resourcequotas/{name}/status",
+      "ruleId": "resourcequotas-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "add3b053a154e2afcc9d381c4cb76d75"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedSecret",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/secrets/{name}",
+      "ruleId": "secrets-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "f695f84e70a568cae7e2ef0be15bfb18"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedServiceAccount",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/serviceaccounts/{name}",
+      "ruleId": "serviceaccounts-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "45601615fcbae13bbd029e5fcde942c7"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedService",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/services/{name}",
+      "ruleId": "services-apply",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "5b031ae92a2f49bdef5a6a8a5670d859"
+    },
+    {
+      "forceSchema": {
+        "type": "boolean",
+        "uniqueItems": true
+      },
+      "httpStatuses": [
+        200
+      ],
+      "operationId": "patchCoreV1NamespacedServiceStatus",
+      "queryValues": {
+        "force": [
+          "false"
+        ]
+      },
+      "responseVerified": true,
+      "route": "PATCH /api/v1/namespaces/{namespace}/services/{name}/status",
+      "ruleId": "services-applystatus",
+      "sdkSuccess": true,
+      "selectedFixtures": [
+        "generated-optional-query-fixture"
+      ],
+      "traceId": "827c7a6e8f2e02c3d2d7fbd2d22a838b"
+    }
+  ],
+  "previouslySuccessfulAndStillSuccessful": [
+    "componentstatuses-get",
+    "componentstatuses-list",
+    "configmaps-create",
+    "configmaps-delete",
+    "configmaps-deletecollection",
+    "configmaps-get",
+    "configmaps-list",
+    "configmaps-patch",
+    "configmaps-update",
+    "endpoints-create",
+    "endpoints-delete",
+    "endpoints-deletecollection",
+    "endpoints-get",
+    "endpoints-list",
+    "endpoints-patch",
+    "endpoints-update",
+    "events-create",
+    "events-createwitheventnamespace",
+    "events-createwitheventnamespacewithcontext",
+    "events-delete",
+    "events-deletecollection",
+    "events-get",
+    "events-list",
+    "events-patch",
+    "events-patchwitheventnamespace",
+    "events-patchwitheventnamespacewithcontext",
+    "events-update",
+    "events-updatewitheventnamespace",
+    "events-updatewitheventnamespacewithcontext",
+    "limitranges-create",
+    "limitranges-delete",
+    "limitranges-deletecollection",
+    "limitranges-get",
+    "limitranges-list",
+    "limitranges-patch",
+    "limitranges-update",
+    "namespaces-create",
+    "namespaces-delete",
+    "namespaces-finalize",
+    "namespaces-get",
+    "namespaces-list",
+    "namespaces-patch",
+    "namespaces-update",
+    "namespaces-updatestatus",
+    "nodes-create",
+    "nodes-delete",
+    "nodes-deletecollection",
+    "nodes-get",
+    "nodes-list",
+    "nodes-patch",
+    "nodes-patchstatus",
+    "nodes-update",
+    "nodes-updatestatus",
+    "persistentvolumeclaims-create",
+    "persistentvolumeclaims-delete",
+    "persistentvolumeclaims-deletecollection",
+    "persistentvolumeclaims-get",
+    "persistentvolumeclaims-list",
+    "persistentvolumeclaims-patch",
+    "persistentvolumeclaims-update",
+    "persistentvolumeclaims-updatestatus",
+    "persistentvolumes-create",
+    "persistentvolumes-delete",
+    "persistentvolumes-deletecollection",
+    "persistentvolumes-get",
+    "persistentvolumes-list",
+    "persistentvolumes-patch",
+    "persistentvolumes-update",
+    "persistentvolumes-updatestatus",
+    "pods-bind",
+    "pods-create",
+    "pods-delete",
+    "pods-deletecollection",
+    "pods-evict",
+    "pods-evictv1",
+    "pods-evictv1beta1",
+    "pods-get",
+    "pods-list",
+    "pods-patch",
+    "pods-update",
+    "pods-updateephemeralcontainers",
+    "pods-updateresize",
+    "pods-updatestatus",
+    "podtemplates-create",
+    "podtemplates-delete",
+    "podtemplates-deletecollection",
+    "podtemplates-get",
+    "podtemplates-list",
+    "podtemplates-patch",
+    "podtemplates-update",
+    "replicationcontrollers-create",
+    "replicationcontrollers-delete",
+    "replicationcontrollers-deletecollection",
+    "replicationcontrollers-get",
+    "replicationcontrollers-getscale",
+    "replicationcontrollers-list",
+    "replicationcontrollers-patch",
+    "replicationcontrollers-update",
+    "replicationcontrollers-updatescale",
+    "replicationcontrollers-updatestatus",
+    "resourcequotas-create",
+    "resourcequotas-delete",
+    "resourcequotas-deletecollection",
+    "resourcequotas-get",
+    "resourcequotas-list",
+    "resourcequotas-patch",
+    "resourcequotas-update",
+    "resourcequotas-updatestatus",
+    "secrets-create",
+    "secrets-delete",
+    "secrets-deletecollection",
+    "secrets-get",
+    "secrets-list",
+    "secrets-patch",
+    "secrets-update",
+    "serviceaccounts-create",
+    "serviceaccounts-createtoken",
+    "serviceaccounts-delete",
+    "serviceaccounts-deletecollection",
+    "serviceaccounts-get",
+    "serviceaccounts-list",
+    "serviceaccounts-patch",
+    "serviceaccounts-update",
+    "services-create",
+    "services-delete",
+    "services-get",
+    "services-list",
+    "services-patch",
+    "services-update",
+    "services-updatestatus"
+  ],
+  "queryAbsentPatchCases": [
+    "configmaps-patch",
+    "endpoints-patch",
+    "events-patch",
+    "events-patchwitheventnamespace",
+    "events-patchwitheventnamespacewithcontext",
+    "limitranges-patch",
+    "namespaces-patch",
+    "nodes-patch",
+    "nodes-patchstatus",
+    "persistentvolumeclaims-patch",
+    "persistentvolumes-patch",
+    "pods-patch",
+    "podtemplates-patch",
+    "replicationcontrollers-patch",
+    "resourcequotas-patch",
+    "secrets-patch",
+    "serviceaccounts-patch",
+    "services-patch"
+  ],
+  "regressions": [],
+  "stageOutcomes": {
+    "examples-with-put": [
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "pods-list",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "configmaps-list",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "configmaps-get",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "pods-create",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "matchedRequestCount": 2,
+        "responseVerified": true,
+        "ruleId": "handwritten-configmap-get-update",
+        "sdkSuccess": true
+      }
+    ],
+    "examples-without-put": [
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "pods-list",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "configmaps-list",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "configmaps-get",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": true,
+        "ruleId": "pods-create",
+        "sdkSuccess": true
+      },
+      {
+        "httpStatuses": [
+          200,
+          404
+        ],
+        "matchedRequestCount": 1,
+        "responseVerified": false,
+        "ruleId": "handwritten-configmap-get-update",
+        "sdkSuccess": false
+      }
+    ],
+    "no-examples": [
+      {
+        "httpStatuses": [
+          404
+        ],
+        "matchedRequestCount": 0,
+        "responseVerified": false,
+        "ruleId": "pods-list",
+        "sdkSuccess": false
+      },
+      {
+        "httpStatuses": [
+          404
+        ],
+        "matchedRequestCount": 0,
+        "responseVerified": false,
+        "ruleId": "configmaps-list",
+        "sdkSuccess": false
+      },
+      {
+        "httpStatuses": [
+          404
+        ],
+        "matchedRequestCount": 0,
+        "responseVerified": false,
+        "ruleId": "configmaps-get",
+        "sdkSuccess": false
+      },
+      {
+        "httpStatuses": [
+          404
+        ],
+        "matchedRequestCount": 0,
+        "responseVerified": false,
+        "ruleId": "pods-create",
+        "sdkSuccess": false
+      },
+      {
+        "httpStatuses": [
+          404
+        ],
+        "matchedRequestCount": 0,
+        "responseVerified": false,
+        "ruleId": "handwritten-configmap-get-update",
+        "sdkSuccess": false
+      }
+    ]
+  },
+  "stillUnsuccessful": [
+    "componentstatuses-apply",
+    "componentstatuses-create",
+    "componentstatuses-delete",
+    "componentstatuses-deletecollection",
+    "componentstatuses-patch",
+    "componentstatuses-update"
+  ]
+}

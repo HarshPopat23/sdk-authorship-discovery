@@ -80,7 +80,8 @@ jobs:
           go vet ./...
           go mod verify
           python prepare.py --check
-          python -m unittest -v test_runner.py
+          python -m unittest -v test_runner.py test_apiexamples.py test_optional_query.py
+          python check_optional_query_results.py
           python verify.py --host http://127.0.0.1:8585
 
       - name: Collect Microcks container logs on failure
@@ -90,3 +91,62 @@ jobs:
       - name: Clean up Microcks container
         if: always()
         run: docker rm -f microcks-runner-verify || true
+
+  verify-optional-query-stages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: authorship/kubernetes-go-verification-runner
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Set up Go
+        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
+        with:
+          go-version: "1.26.x"
+          cache-dependency-path: authorship/kubernetes-go-verification-runner/go.sum
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12.14"
+      - name: Prepare inputs
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          go mod download all
+          python prepare.py
+      - name: Verify fresh Microcks stages
+        run: |
+          set -euo pipefail
+          for stage in no-examples examples-without-put examples-with-put full; do
+            name="rc-optional-${stage}"
+            docker run -d --name "$name" -p 127.0.0.1:18586:8080 \
+              -e MAX_UPLOAD_FILE_SIZE=20MB \
+              -e SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE=20MB \
+              quay.io/microcks/microcks-uber:1.16.0
+            ready=false
+            for _ in $(seq 1 120); do
+              if curl -fsS http://127.0.0.1:18586/api/services >/dev/null; then
+                ready=true
+                break
+              fi
+              sleep 1
+            done
+            if [ "$ready" != true ]; then
+              docker logs "$name"
+              exit 1
+            fi
+            if ! python microcks_apiexamples_experiment.py --host http://127.0.0.1:18586 \
+              --stage "$stage" --out-dir ".cache/ci-optional/$stage"; then
+              docker logs "$name"
+              exit 1
+            fi
+            docker rm -f "$name"
+          done
+          python check_optional_query_results.py --results .cache/ci-optional
+      - name: Clean up experiment containers
+        if: always()
+        run: |
+          for stage in no-examples examples-without-put examples-with-put full; do
+            docker rm -f "rc-optional-${stage}" || true
+          done

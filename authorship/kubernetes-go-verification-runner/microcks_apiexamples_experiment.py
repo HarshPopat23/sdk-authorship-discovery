@@ -44,25 +44,89 @@ def upload_artifact(base: str, name: str, content: bytes, *, main_artifact: bool
     )
 
 
+def is_request_span(span: dict[str, Any]) -> bool:
+    return ('operation.name' in (span.get('attributes') or {}) or
+            any(ev.get('name') == 'operation_not_found' for ev in span.get('events') or []))
+
+
+def correlate_requests(requests: list[dict], summary: dict) -> dict:
+    """Pair observed requests with independent server evidence, never with fixture expectations."""
+    remaining = list(summary.get('correlatedOperations') or [])
+    pairs = []
+    errors = list(summary.get('validationErrors') or [])
+    span_ids = [op.get('spanId') for op in remaining]
+    if not all(span_ids) or len(set(span_ids)) != len(span_ids):
+        errors.append('missing or duplicate request span IDs')
+    if summary.get('requestSpanCount') != len(requests) or len(remaining) != len(requests):
+        errors.append('request/span count mismatch')
+    if any(op.get('queryValuesRedacted') for op in remaining):
+        errors.append('unsupported/redacted query values cannot prove exact request correlation')
+    for index, req in enumerate(requests):
+        if req.get('transportError'):
+            errors.append('client transport failure')
+        matches = [op for op in remaining
+                   if (op.get('requestMethod'), op.get('requestPath'), op.get('queryKeys', []), op.get('queryValues', {}))
+                   == (req.get('method'), req.get('path'), req.get('queryKeys', []), req.get('queryValues', {}))]
+        # Identical retries are interchangeable evidence occurrences, not inferred server chronology.
+        signatures = {(op.get('openapiTemplate'), op.get('operationId'), op.get('method')) for op in matches}
+        if not matches or len(signatures) != 1:
+            errors.append(f'missing or ambiguous evidence for client request {index + 1}')
+            continue
+        op = sorted(matches, key=lambda item: item.get('spanId') or '')[0]
+        remaining.remove(op)
+        pairs.append(dict(op))
+    if remaining:
+        errors.append('unconsumed server request evidence')
+    return {'complete': not errors, 'errors': errors, 'requests': pairs}
+
+
+def verify_sequence(invocation: dict, summary: dict, expected_methods: list[str]) -> dict:
+    requests = invocation.get('requests') or []
+    methods = [r['method'] for r in requests]
+    correlation = correlate_requests(requests, summary)
+    complete = (bool(requests) and methods == expected_methods and invocation.get('sdkSuccess', False)
+                and invocation.get('responseVerified', False) and correlation['complete']
+                and all(op.get('openapiTemplate') for op in correlation['requests']))
+    return {'requestMethods': methods, 'expectedMethods': expected_methods,
+            'orderSource': 'client_transport', 'complete': complete,
+            'traceOrder': 'not_inferred_from_server_span_array', 'correlation': correlation}
+
+
 def poll_trace_spans(base: str, trace_id: str, min_expected_requests: int = 1, timeout: float = 5.0) -> list[dict[str, Any]]:
-    """Bounded polling for Microcks trace spans until at least min_expected_requests arrive or timeout."""
+    """Poll for exactly the expected number of distinct request spans in this trace, within timeout."""
     deadline = time.monotonic() + timeout
     last_spans: list[dict[str, Any]] = []
     while time.monotonic() < deadline:
-        status, raw = verify.request(base, f'/api/traces/{trace_id}/spans')
+        try:
+            status, raw = verify.request(base, f'/api/traces/{trace_id}/spans',
+                                         timeout=min(1.0, max(0.001, deadline - time.monotonic())))
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError):
+            time.sleep(min(0.2, max(0, deadline - time.monotonic())))
+            continue
         if status == 200:
             spans = json.loads(raw)
-            if isinstance(spans, list) and len(spans) >= min_expected_requests:
+            if (isinstance(spans, list) and spans
+                    and all(sp.get('traceId') == trace_id and sp.get('spanId') for sp in spans)
+                    and len({sp['spanId'] for sp in spans}) == len(spans)
+                    and sum(1 for sp in spans if is_request_span(sp)) == min_expected_requests):
                 return spans
             last_spans = spans if isinstance(spans, list) else []
-        time.sleep(0.2)
+        time.sleep(min(0.2, max(0, deadline - time.monotonic())))
     return last_spans
 
 
-def summarize_trace(spans: list[dict[str, Any]], k8s_doc: dict[str, Any], service_prefix: str) -> dict[str, Any]:
+def summarize_trace(spans: list[dict[str, Any]], k8s_doc: dict[str, Any], service_prefix: str,
+                    trace_id: str | None = None) -> dict[str, Any]:
     """Separate request-bearing spans from dispatcher child spans and correlate to OpenAPI."""
     request_spans: list[dict[str, Any]] = []
     dispatch_events: list[str] = []
+    errors: list[str] = []
+    ids = [sp.get('spanId') for sp in spans]
+    if not all(ids) or len(set(ids)) != len(ids):
+        errors.append('missing or duplicate span IDs')
+    traces = {sp.get('traceId') for sp in spans}
+    if spans and (None in traces or len(traces) != 1 or (trace_id and traces != {trace_id})):
+        errors.append('missing or cross-trace evidence')
     for sp in spans:
         attrs = sp.get('attributes') or {}
         if 'operation.name' in attrs or any(ev.get('name') == 'operation_not_found' for ev in (sp.get('events') or [])):
@@ -73,6 +137,7 @@ def summarize_trace(spans: list[dict[str, Any]], k8s_doc: dict[str, Any], servic
                 dispatch_events.append(name)
 
     correlated_ops: list[dict[str, Any]] = []
+    accounted_span_ids: set[str] = set()
     for sp in request_spans:
         attrs = sp.get('attributes') or {}
         op_name = attrs.get('operation.name')
@@ -81,6 +146,28 @@ def summarize_trace(spans: list[dict[str, Any]], k8s_doc: dict[str, Any], servic
             'parentSpanId': sp.get('parentSpanId'),
             'matchedMicrocksOperation': op_name,
         }
+        service, version = service_prefix.rsplit('/', 2)[-2:]
+        if attrs.get('service.name') != service or attrs.get('service.version') != version:
+            errors.append('wrong server service/version')
+        received = [ev for ev in sp.get('events') or [] if ev.get('name') == 'invocation_received']
+        try:
+            if len(received) != 1:
+                raise Rejected('expected one invocation_received event per request span')
+            observed = event_attributes(received[0].get('attributes'))
+            uri = urllib.parse.urlsplit(observed.get('uri.full', ''))
+            if not uri.path.startswith(service_prefix + '/'):
+                raise Rejected('unexpected server request service prefix')
+            query = observed.get('query.string', 'empty')
+            values = urllib.parse.parse_qs('' if query == 'empty' else query, keep_blank_values=True)
+            entry.update(requestMethod=observed.get('http.method'), requestPath=uri.path,
+                         queryKeys=sorted(values), queryValues={
+                             key: [v for v in vals if v in ('true', 'false')]
+                             for key, vals in values.items()
+                             if key in ('force', 'watch') and len(vals) <= 8
+                             and any(v in ('true', 'false') for v in vals)})
+            entry['queryValuesRedacted'] = values != entry['queryValues']
+        except (Rejected, ValueError, TypeError):
+            errors.append('invalid server invocation evidence')
         if isinstance(op_name, str) and ' ' in op_name:
             method, path_part = op_name.split(' ', 1)
             rel_path = path_part[len(service_prefix):] if path_part.startswith(service_prefix) else path_part
@@ -88,15 +175,48 @@ def summarize_trace(spans: list[dict[str, Any]], k8s_doc: dict[str, Any], servic
                 tmpl, op = match_openapi(k8s_doc, method, rel_path)
                 entry['openapiTemplate'] = tmpl
                 entry['operationId'] = op.get('operationId')
+                entry['method'] = method
+                expected_template, _ = match_openapi(k8s_doc, entry.get('requestMethod', ''),
+                                                    entry.get('requestPath', '')[len(service_prefix):])
+                if expected_template != tmpl or method != entry.get('requestMethod'):
+                    raise Rejected('server operation disagrees with observed request/OpenAPI')
             except Rejected as exc:
+                entry.pop('openapiTemplate', None)
                 entry['openapiMatchError'] = str(exc)
+                errors.append('server operation disagrees with observed request/OpenAPI')
+        # Keep only dispatch names and known generated response names; never copy raw event bodies/queries.
+        descendants = {sp.get('spanId')}
+        while True:
+            expanded = descendants | {child.get('spanId') for child in spans
+                                      if child.get('parentSpanId') in descendants and not is_request_span(child)}
+            if expanded == descendants:
+                break
+            descendants = expanded
+        accounted_span_ids.update(descendants)
+        events = [ev for child in spans if child.get('spanId') in descendants for ev in child.get('events') or []]
+        entry['dispatchEvents'] = sorted({ev['name'] for ev in events if isinstance(ev.get('name'), str)})
+        selected = []
+        for ev in events:
+            if ev.get('name') == 'response_selected':
+                try:
+                    data = event_attributes(ev.get('attributes'))
+                    selected.extend(value for key, value in data.items()
+                                    if key == 'response.name' and value in ('generated-fixture', 'generated-optional-query-fixture'))
+                except Rejected:
+                    pass
+        entry['selectedFixtureNames'] = sorted(set(selected))
         correlated_ops.append(entry)
+
+    if set(ids) - accounted_span_ids:
+        errors.append('unrelated spans outside request/dispatcher trees')
 
     return {
         'totalSpans': len(spans),
         'requestSpanCount': len(request_spans),
+        'ordering': 'server_return_order_not_assumed_chronological',
         'dispatchEvents': sorted(set(dispatch_events)),
         'correlatedOperations': correlated_ops,
+        'validationErrors': errors,
     }
 
 
@@ -106,6 +226,24 @@ def filter_apiexamples_excluding_put(api_examples_bytes: bytes) -> bytes:
     ops.pop(PUT_CONFIGMAP_OP, None)
     doc['operations'] = ops
     return dump_yaml(doc).encode('utf-8')
+
+
+def operation_coverage(invocations: list[dict]) -> dict:
+    operations = set()
+    selected = set()
+    paths = set()
+    for invocation in invocations:
+        for op in invocation.get('requestCorrelation', {}).get('requests', []):
+            if not op.get('openapiTemplate') or not op.get('method'):
+                continue
+            key = (op['method'], op['openapiTemplate'])
+            operations.add(key)
+            paths.add(op['openapiTemplate'])
+            if 'response_selected' in op.get('dispatchEvents', []):
+                selected.add(key)
+    return {'distinctOperationsExercised': len(operations),
+            'distinctPathTemplatesExercised': len(paths),
+            'distinctOperationsWithResponseSelected': len(selected)}
 
 
 def classify_invocation(
@@ -136,20 +274,22 @@ def classify_invocation(
             'responseVerified': False,
             'sequenceCompleteness': 'no_request_sent_coverage_unknown',
             'invocationMatchClassification': 'no_request_observed',
-            'failureCategory': 'no_request_observed_local_construction_error',
+            'failureCategory': ('constructor_error' if error_category == 'constructor_error' else
+                                'sdk_error_before_request' if error_category == 'sdk_error_before_request' else
+                                'runner_error' if error_category == 'runner_error' else 'no_request_observed_unknown'),
             'errorCategory': error_category or 'sdk_error_before_request',
             'error': exec_error,
         }
 
     ts = trace_summary or {'requestSpanCount': 0, 'dispatchEvents': [], 'correlatedOperations': []}
     traced_count = int(ts.get('requestSpanCount', 0))
-    corr_ops = ts.get('correlatedOperations') or []
-    matched_ops = [c['openapiTemplate'] for c in corr_ops if 'openapiTemplate' in c]
+    correlation = correlate_requests(requests_list, ts)
+    matched_ops = [c['openapiTemplate'] for c in correlation['requests'] if 'openapiTemplate' in c]
     matched_count = len(matched_ops)
     events = list(ts.get('dispatchEvents') or [])
     statuses = [r.get('status') for r in requests_list]
 
-    if traced_count < req_count:
+    if not correlation['complete']:
         match_cls = 'insufficient_trace_evidence'
     elif matched_count == req_count and req_count > 0:
         match_cls = 'all_observed_requests_matched'
@@ -158,7 +298,10 @@ def classify_invocation(
     else:
         match_cls = 'no_requests_matched'
 
-    if sdk_success and response_verified:
+    if not correlation['complete']:
+        failure_cat = 'insufficient_trace_evidence'
+        seq_comp = 'incomplete_or_coverage_may_be_incomplete'
+    elif sdk_success and response_verified:
         failure_cat = 'none_succeeded'
         seq_comp = 'complete'
     elif 'operation_not_found' in events or any(s == 404 for s in statuses):
@@ -195,6 +338,7 @@ def classify_invocation(
         'failureCategory': failure_cat,
         'errorCategory': error_category or ('none' if sdk_success and response_verified else 'unknown'),
         'error': exec_error,
+        'requestCorrelation': correlation,
     }
 
 
@@ -231,7 +375,7 @@ def run_stage_calls(
             continue
         inv = json.loads(proc.stdout)
         spans = poll_trace_spans(host, inv['traceId'], min_expected_requests=max(1, len(inv.get('requests') or [])))
-        ts = summarize_trace(spans, k8s_doc, prefix)
+        ts = summarize_trace(spans, k8s_doc, prefix, inv['traceId'])
         rec = classify_invocation(
             rule_id=cid,
             sdk_method=inv['sdkMethod'],
@@ -287,7 +431,7 @@ def run_generated_and_control_calls(
         assert inv['traceId'] not in seen_traces, f"duplicate traceId {inv['traceId']}"
         seen_traces.add(inv['traceId'])
         spans = poll_trace_spans(host, inv['traceId'], min_expected_requests=max(1, len(inv.get('requests') or [])))
-        trace_summary = summarize_trace(spans, k8s_doc, prefix)
+        trace_summary = summarize_trace(spans, k8s_doc, prefix, inv['traceId'])
         rec = classify_invocation(
             rule_id=rule_id,
             sdk_method=inv['sdkMethod'],
@@ -317,7 +461,17 @@ def run_generated_and_control_calls(
     assert hw_inv['traceId'] not in seen_traces
     seen_traces.add(hw_inv['traceId'])
     hw_spans = poll_trace_spans(host, hw_inv['traceId'], min_expected_requests=len(hw_inv['requests']))
-    hw_summary = summarize_trace(hw_spans, k8s_doc, prefix)
+    hw_summary = summarize_trace(hw_spans, k8s_doc, prefix, hw_inv['traceId'])
+
+    retry_proc = subprocess.run(
+        [str(binary), '--host', host, '--service', service_name, '--version', service_version,
+         '--case', 'handwritten-configmap-get-update-retry'],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=20, check=True)
+    retry_inv = json.loads(retry_proc.stdout)
+    assert retry_inv['traceId'] not in seen_traces
+    seen_traces.add(retry_inv['traceId'])
+    retry_spans = poll_trace_spans(host, retry_inv['traceId'], max(1, len(retry_inv['requests'])))
+    retry_summary = summarize_trace(retry_spans, k8s_doc, prefix, retry_inv['traceId'])
 
     # Argument-mismatch control: GET .../configmaps/other (route matches, no_response_found -> 400).
     mismatch_trace = verify.secrets.token_hex(16)
@@ -332,10 +486,17 @@ def run_generated_and_control_calls(
     except urllib.error.HTTPError as exc:
         mm_status = exc.code
     mm_spans = poll_trace_spans(host, mismatch_trace, min_expected_requests=1)
-    mm_summary = summarize_trace(mm_spans, k8s_doc, prefix)
+    mm_summary = summarize_trace(mm_spans, k8s_doc, prefix, mismatch_trace)
 
     return {
         'generatedInvocations': invocations,
+        'handwrittenRetryGetUpdate': {
+            'origin': 'handwritten_orchestration_control',
+            'invocation': retry_inv, 'traceSummary': retry_summary,
+            'sequenceVerification': verify_sequence(retry_inv, retry_summary, ['GET', 'PUT'] * (1 + sum(r['status'] == 409 for r in retry_inv['requests']))),
+            'conflictInjected': False,
+            'conflictObserved': any(r['status'] == 409 for r in retry_inv['requests']),
+        },
         'handwrittenGetUpdate': {
             'origin': 'handwritten_orchestration_control',
             'traceId': hw_inv['traceId'],
@@ -343,6 +504,7 @@ def run_generated_and_control_calls(
             'sdkSuccess': hw_inv['sdkSuccess'],
             'responseVerified': hw_inv['responseVerified'],
             'traceSummary': hw_summary,
+            'sequenceVerification': verify_sequence(hw_inv, hw_summary, ['GET', 'PUT']),
         },
         'argumentMismatchControl': {
             'origin': 'raw_http_control',
@@ -368,6 +530,49 @@ def wait_for_microcks_bounded(base: str, timeout: float = 90.0) -> None:
             last_error = str(exc)
         time.sleep(0.5)
     raise RuntimeError(f'Microcks not reachable at {base} within {timeout}s ({last_error})')
+
+
+def validate_stage_calls(stage: str, calls: list[dict]) -> list[str]:
+    errors = []
+    if [c['ruleId'] for c in calls] != list(STAGE_CASE_IDS):
+        errors.append('stage candidate IDs differ')
+    if len({c.get('traceId') for c in calls}) != len(calls):
+        errors.append('stage trace IDs reused')
+    for call in calls:
+        handwritten = call['ruleId'] == 'handwritten-configmap-get-update'
+        expected = [404] if stage == 'no-examples' else ([200, 404] if handwritten and stage == 'examples-without-put'
+                                                       else [200, 200] if handwritten else [200])
+        success = all(status == 200 for status in expected)
+        correlation = call.get('requestCorrelation') or {}
+        if (call['httpStatuses'] != expected or call['sdkSuccess'] != success
+                or call['responseVerified'] != success or not correlation.get('complete')):
+            errors.append(f"unexpected stage outcome: {call['ruleId']}")
+        expected_matched = 0 if stage == 'no-examples' else (1 if handwritten and not success else len(expected))
+        if call['matchedRequestCount'] != expected_matched:
+            errors.append(f"unexpected route matching: {call['ruleId']}")
+        methods = ['GET', 'PUT'] if handwritten and stage != 'no-examples' else ['POST'] if call['ruleId'] == 'pods-create' else ['GET']
+        if [r['method'] for r in call['requests']] != methods:
+            errors.append(f"unexpected request sequence: {call['ruleId']}")
+        expected_event = 'operation_not_found' if stage == 'no-examples' or not success else 'response_selected'
+        if expected_event not in call['dispatchOutcomes']:
+            errors.append(f"missing expected dispatch outcome: {call['ruleId']}")
+    return errors
+
+
+def validate_full_controls(results: dict) -> list[str]:
+    errors = []
+    for key in ('handwrittenGetUpdate', 'handwrittenRetryGetUpdate'):
+        if not results[key]['sequenceVerification']['complete']:
+            errors.append(f'{key}: sequenceVerification.complete is false')
+    control = results['argumentMismatchControl']
+    summary = control['traceSummary']
+    if (control['httpStatus'] != 400 or summary['requestSpanCount'] != 1
+            or summary.get('validationErrors') or len(summary['correlatedOperations']) != 1
+            or not summary['correlatedOperations'][0].get('openapiTemplate')
+            or 'no_response_found' not in summary['dispatchEvents']
+            or 'response_selected' in summary['dispatchEvents']):
+        errors.append('argument mismatch control did not match route and reject response selection')
+    return errors
 
 
 def main() -> int:
@@ -416,7 +621,7 @@ def main() -> int:
         manifest = json.loads(gen_manifest.read_bytes())
         binary_name = 'invoke.exe' if os.name == 'nt' else 'invoke'
         binary = tmp_path / binary_name
-        subprocess.run([go_bin, 'build', '-mod=readonly', '-o', str(binary), './invoke'], cwd=ROOT, check=True)
+        verify.build_verified_invoker(go_bin, gen_go, binary)
 
         if args.stage != 'full':
             stage_calls = run_stage_calls(
@@ -431,8 +636,11 @@ def main() -> int:
                 'importedServicesCount': len(services),
                 'importedOperationsCount': imported_ops,
                 'calls': stage_calls,
+                'validationErrors': validate_stage_calls(args.stage, stage_calls),
             }
             atomic_write_text(args.out_dir / f'stage-{args.stage}.json', json.dumps(stage_out, indent=2, sort_keys=True) + '\n')
+            if stage_out['validationErrors']:
+                raise Rejected('; '.join(stage_out['validationErrors']))
             print(f"STAGE {args.stage} COMPLETE: importedOps={imported_ops} | calls={len(stage_calls)}")
             return 0
 
@@ -456,22 +664,11 @@ def main() -> int:
     if [i['ruleId'] for i in invs] != [c['ruleId'] for c in manifest['cases']]:
         raise RuntimeError('SDK invocation list does not reconcile 1:1 with manifest cases')
 
-    distinct_path_templates = sorted({op for i in invs for op in i.get('matchedOperations', [])})
-    distinct_ops_exercised = sorted({
-        f"{i['requests'][0]['method']} {op}"
-        for i in invs
-        if i.get('requests')
-        for op in i.get('matchedOperations', [])
-    })
-    distinct_ops_response_selected = sorted({
-        f"{c['requests'][0]['method']} {op}"
-        for c in invs
-        if 'response_selected' in c.get('dispatchOutcomes', []) and c.get('requests')
-        for op in c.get('matchedOperations', [])
-    })
+    operation_counts = operation_coverage(invs)
     invocations_with_response_selected = sum(
-        1 for c in invs if 'response_selected' in c.get('dispatchOutcomes', [])
-    )
+        any('response_selected' in op.get('dispatchEvents', [])
+            for op in inv.get('requestCorrelation', {}).get('requests', []))
+        for inv in invs)
     summary = {
         'openapiSha256': before_sha,
         'importedServicesCount': len(services),
@@ -481,9 +678,9 @@ def main() -> int:
             'importedOperations': imported_ops,
             'operationsWithGeneratedExamples': example_report['generatedCount'],
             'successfullyImportedExampleRecords': 'not_independently_measurable_from_microcks_api',
-            'distinctOperationsExercised': len(distinct_ops_exercised),
-            'distinctPathTemplatesExercised': len(distinct_path_templates),
-            'distinctOperationsWithResponseSelected': len(distinct_ops_response_selected),
+            'distinctOperationsExercised': operation_counts['distinctOperationsExercised'],
+            'distinctPathTemplatesExercised': operation_counts['distinctPathTemplatesExercised'],
+            'distinctOperationsWithResponseSelected': operation_counts['distinctOperationsWithResponseSelected'],
             'sdkInvocationsWithResponseSelected': invocations_with_response_selected,
             'unsupportedOperations': example_report['unsupportedCount'],
         },
@@ -497,10 +694,13 @@ def main() -> int:
             'byFailureCategory': dict(Counter(i['failureCategory'] for i in invs)),
         },
         'runResults': run_results,
+        'controlValidationErrors': validate_full_controls(run_results),
     }
     atomic_write_text(args.out_dir / 'generated-apiexamples.yaml', api_examples_bytes.decode('utf-8'))
     atomic_write_text(args.out_dir / 'example-coverage.json', json.dumps(example_report, indent=2, sort_keys=True) + '\n')
     atomic_write_text(args.out_dir / 'experiment-results.json', json.dumps(summary, indent=2, sort_keys=True) + '\n')
+    if summary['controlValidationErrors']:
+        raise Rejected('; '.join(summary['controlValidationErrors']))
     print(
         f"MICROCKS APIEXAMPLES COMPLETE: sourceOps={example_report['totalSourceOperations']} | "
         f"generated={example_report['generatedCount']} | importedOps={imported_ops} | "

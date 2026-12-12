@@ -1,0 +1,21 @@
+{
+  "stage": "examples-without-put",
+  "context": "desktop-linux",
+  "host": "http://127.0.0.1:18586",
+  "containerId": "78fb38010765137616a5ba0e9eb31be491c6c19f741456afff23729bacab0c46",
+  "imageTag": "quay.io/microcks/microcks-uber:1.16.0",
+  "imageId": "sha256:0e487a792d542595fe718ec278d22ad9f5f954bb2d84446388d570ca4452b618",
+  "repoDigests": [
+    "quay.io/microcks/microcks-uber@sha256:0e487a792d542595fe718ec278d22ad9f5f954bb2d84446388d570ca4452b618"
+  ],
+  "platform": "linux/amd64",
+  "portBindings": {
+    "8080/tcp": [
+      {
+        "HostIp": "",
+        "HostPort": "18586"
+      }
+    ]
+  },
+  "readiness": "HTTP 200 /api/services; zero imported services before runner"
+}

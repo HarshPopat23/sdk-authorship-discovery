@@ -6,9 +6,10 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import yaml
 from typing import Any
 
-from evidence import HTTP_METHODS, Rejected, dump_yaml
+from evidence import HTTP_METHODS, Rejected
 from mockspec import FIXTURE_NAMESPACE, FIXTURE_OBJECT_NAME, build_example_from_schema, validate_against_openapi_schema
 
 SUPPORTED_SUCCESS_STATUSES = ('200', '201', '202', '204')
@@ -79,8 +80,11 @@ def validate_apiexamples_structure(doc: dict[str, Any]) -> None:
         raise Rejected('APIExamples operations must be a non-empty mapping')
 
 
-def generate_api_examples(raw_openapi: bytes) -> tuple[bytes, dict[str, Any]]:
+def generate_api_examples(raw_openapi: bytes, optional_query_values: dict[str, Any] | None = None) -> tuple[bytes, dict[str, Any]]:
     """Generate a separate Microcks APIExamples YAML artifact without modifying raw_openapi."""
+    # Explicit fixture policy, not a claim that OpenAPI defaults select workload values.
+    if optional_query_values is None:
+        optional_query_values = {"force": False}
     before_sha = sha256_bytes(raw_openapi)
     doc = json.loads(raw_openapi)
     info = doc.get('info') or {}
@@ -110,6 +114,17 @@ def generate_api_examples(raw_openapi: bytes) -> tuple[bytes, dict[str, Any]]:
             for (pin, pname), p in merged_params.items():
                 if pin == 'path' or (pin == 'query' and p.get('required')):
                     req_params[pname] = _resolve_param_value(p)
+
+            base_req_params = dict(req_params)
+            for (pin, pname), param in merged_params.items():
+                if pin == 'query' and not param.get('required') and pname in optional_query_values:
+                    value = optional_query_values[pname]
+                    if not isinstance(value, (str, bool, int, float)):
+                        raise Rejected(f'optional query fixture {pname!r} must be a scalar')
+                    schema = param.get('schema') or {}
+                    validate_against_openapi_schema(doc, schema, value)
+                    # Microcks QUERY_ARGS compares wire strings, including lowercase booleans.
+                    req_params[pname] = str(value).lower() if isinstance(value, bool) else str(value)
 
             status, media_type, schema = _select_success_response(op.get('responses') or {})
             if status is None:
@@ -179,9 +194,15 @@ def generate_api_examples(raw_openapi: bytes) -> tuple[bytes, dict[str, Any]]:
 
             ex_entry: dict[str, Any] = {
                 'request': {'parameters': req_params} if req_params else {},
-                'response': resp_obj,
+                # Microcks' secondary-artifact importer does not expand YAML response aliases.
+                'response': dict(resp_obj),
             }
-            operations_map[op_key] = {'generated-fixture': ex_entry}
+            operations_map[op_key] = {'generated-fixture': {
+                'request': {'parameters': base_req_params} if base_req_params else {},
+                'response': resp_obj,
+            }}
+            if req_params != base_req_params:
+                operations_map[op_key]['generated-optional-query-fixture'] = ex_entry
             records.append({
                 'method': method.upper(),
                 'pathTemplate': path_template,
@@ -216,4 +237,4 @@ def generate_api_examples(raw_openapi: bytes) -> tuple[bytes, dict[str, Any]]:
         'unsupportedCount': sum(1 for r in records if r['status'] == 'unsupported'),
         'operations': records,
     }
-    return dump_yaml(api_examples_doc).encode('utf-8'), report
+    return yaml.safe_dump(api_examples_doc, sort_keys=False).encode('utf-8'), report

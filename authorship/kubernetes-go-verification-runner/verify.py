@@ -67,10 +67,17 @@ def ensure_clean_services(services) -> None:
         )
 
 
-def request(base: str, path: str, data=None, headers=None):
+def build_verified_invoker(go: str, generated: Path, binary: Path) -> None:
+    checked_in = ROOT / 'invoke' / 'generated_cases.go'
+    if generated.read_bytes().replace(b'\r\n', b'\n') != checked_in.read_bytes().replace(b'\r\n', b'\n'):
+        raise RuntimeError('generated_cases.go drifted; regenerate before verification')
+    subprocess.run([go, 'build', '-mod=readonly', '-o', str(binary), './invoke'], cwd=ROOT, check=True)
+
+
+def request(base: str, path: str, data=None, headers=None, *, timeout=20):
     req = urllib.request.Request(base + path, data=data, headers=headers or {})
     try:
-        with urllib.request.urlopen(req, timeout=20) as response:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
             return response.status, response.read()
     except urllib.error.HTTPError as error:
         return error.code, error.read()
@@ -216,13 +223,12 @@ def _run_inner(host: str, out_path: Path, coverage_out: Path, mapping_out: Path,
             cwd=ROOT,
             check=True,
         )
-        assert gen_go.read_bytes().replace(b'\r\n', b'\n') == (ROOT / 'invoke' / 'generated_cases.go').read_bytes().replace(b'\r\n', b'\n'), 'generated_cases.go drifted'
         manifest = json.loads(gen_manifest.read_bytes())
         chains_data = json.loads(gen_chains.read_bytes())
 
         binary_name = 'invoke.exe' if os.name == 'nt' else 'invoke'
         binary = tmp_path / binary_name
-        subprocess.run([go, 'build', '-mod=readonly', '-o', str(binary), './invoke'], cwd=ROOT, check=True)
+        build_verified_invoker(go, gen_go, binary)
 
         wait_for_microcks(base, timeout=timeout)
         microcks_version = detect_microcks_version(base)

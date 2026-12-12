@@ -14,23 +14,24 @@ import (
 	"os"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 )
 
 type Request struct {
-	Method         string   `json:"method"`
-	Path           string   `json:"path"`
-	HasQuery       bool     `json:"hasQuery"`
-	QueryKeys      []string `json:"queryKeys,omitempty"`
-	Status         int      `json:"status"`
-	TransportError bool     `json:"transportError"`
+	Method         string              `json:"method"`
+	Path           string              `json:"path"`
+	HasQuery       bool                `json:"hasQuery"`
+	QueryValues    map[string][]string `json:"queryValues,omitempty"`
+	QueryKeys      []string            `json:"queryKeys,omitempty"`
+	Status         int                 `json:"status"`
+	TransportError bool                `json:"transportError"`
 }
 
 type Recorder struct {
+	mu           sync.Mutex
 	Next         http.RoundTripper
 	TraceID      string
 	ParentSpanID string
@@ -38,6 +39,8 @@ type Recorder struct {
 }
 
 func (r *Recorder) RoundTrip(req *http.Request) (*http.Response, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	clone := req.Clone(req.Context())
 	clone.Header = req.Header.Clone()
 	clone.Header.Set("X-Trace-Id", r.TraceID)
@@ -52,7 +55,7 @@ func (r *Recorder) RoundTrip(req *http.Request) (*http.Response, error) {
 		}
 		sort.Strings(qKeys)
 	}
-	record := Request{Method: req.Method, Path: req.URL.EscapedPath(), HasQuery: req.URL.RawQuery != "", QueryKeys: qKeys, Status: 0, TransportError: err != nil}
+	record := Request{QueryValues: safeQueryValues(req.URL.Query()), Method: req.Method, Path: req.URL.EscapedPath(), HasQuery: req.URL.RawQuery != "", QueryKeys: qKeys, Status: 0, TransportError: err != nil}
 	if response != nil {
 		record.Status = response.StatusCode
 	}
@@ -106,31 +109,36 @@ func classifyCallError(constructionErr, callErr error, verified bool, reqs []Req
 	return msg, "sdk_decode_or_client_error"
 }
 
-func invoke(ctx context.Context, host, service, version, name string) (Invocation, error) {
-	var fn func(context.Context, *rest.Config) (string, error, bool, error)
-	if name == "handwritten-configmap-get-update" {
-		fn = func(ctx context.Context, cfg *rest.Config) (string, error, bool, error) {
-			cs, err := kubernetes.NewForConfig(cfg)
-			if err != nil {
-				return "handwritten.ConfigMap.GetThenUpdate", err, false, nil
-			}
-			cm, err := cs.CoreV1().ConfigMaps("demo").Get(ctx, "fixture-item", metav1.GetOptions{})
-			if err != nil {
-				return "handwritten.ConfigMap.GetThenUpdate", nil, false, err
-			}
-			updated, err := cs.CoreV1().ConfigMaps("demo").Update(ctx, cm, metav1.UpdateOptions{})
-			if err != nil {
-				return "handwritten.ConfigMap.GetThenUpdate", nil, false, err
-			}
-			return "handwritten.ConfigMap.GetThenUpdate", nil, updated != nil, nil
+// Only bounded, non-secret fixture query values are retained. Unknown values stay redacted.
+func safeQueryValues(query url.Values) map[string][]string {
+	result := map[string][]string{}
+	for key, values := range query {
+		if key != "force" && key != "watch" {
+			continue
 		}
-	} else {
-		var ok bool
-		fn, ok = generatedCases[name]
-		if !ok {
-			return Invocation{}, fmt.Errorf("unsupported generated case %q", name)
+		if len(values) > 8 {
+			continue
+		}
+		for _, value := range values {
+			if value == "true" || value == "false" {
+				result[key] = append(result[key], value)
+			}
 		}
 	}
+	return result
+}
+
+func invoke(ctx context.Context, host, service, version, name string) (Invocation, error) {
+	var fn func(context.Context, *rest.Config) (string, error, bool, error)
+	var ok bool
+	fn, ok = generatedCases[name]
+	if !ok {
+		fn, ok = handwrittenControl(name)
+	}
+	if !ok {
+		return Invocation{}, fmt.Errorf("unsupported generated case or control %q", name)
+	}
+
 	trace := make([]byte, 16)
 	if _, err := rand.Read(trace); err != nil {
 		return Invocation{}, err

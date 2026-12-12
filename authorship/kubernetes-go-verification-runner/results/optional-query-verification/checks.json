@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "branch": "fix/optional-query-sequence-traces",
+  "head": "ceac52776857d71bfba3fbe5076b1150a782f3a5",
+  "passed": {
+    "pythonTests": 25,
+    "goPackages": 3,
+    "repositoryWorkflowTests": 3,
+    "commands": [
+      "python prepare.py",
+      "python prepare.py --check",
+      "go test -count=1 ./...",
+      "go vet ./...",
+      "go mod verify",
+      "gofmt -l . (empty)",
+      "git diff --check",
+      "four fresh live-stage outcome checks",
+      "check_optional_query_results.py"
+    ],
+    "liveDistinctTracesReverified": 162,
+    "liveRequestBearingSpansReverified": 164,
+    "automatedAcceptanceGates": 5,
+    "manualScopeReview": "passed"
+  },
+  "failedThenFixed": [
+    "RetryOnConflict cancellation falsely reported success before completed-update guard",
+    "First full run selected 23 optional fixtures but alias-backed responses had no media/body; explicit response copies fixed SDK decoding"
+  ],
+  "infrastructureWorkaround": "Windows loopback Docker publication failed; Microcks -p 18586:8080 fallback worked; no permissions or global settings changed",
+  "blocked": [],
+  "unrun": [
+    "actionlint (unavailable)",
+    "ARM execution",
+    "live conflict injection (no conflict observed; actual 409 retry tested with controlled local server)"
+  ],
+  "preserved": [
+    "pre-existing .agents/",
+    "pre-existing results/optional-query-local/",
+    "historical baseline evidence",
+    "D:/go-build-cache"
+  ],
+  "sharedGoSettingsUnchanged": true,
+  "experimentContainersStopped": true,
+  "gitStatus": [
+    " M authorship/kubernetes-go-verification-runner/OPTIONAL_QUERY_SEQUENCES.md",
+    " M authorship/kubernetes-go-verification-runner/apiexamples.py",
+    " M authorship/kubernetes-go-verification-runner/invoke/main.go",
+    " M authorship/kubernetes-go-verification-runner/invoke/sequence_test.go",
+    " M authorship/kubernetes-go-verification-runner/microcks_apiexamples_experiment.py",
+    " M authorship/kubernetes-go-verification-runner/requirements.txt",
+    " M authorship/kubernetes-go-verification-runner/test_apiexamples.py",
+    " M authorship/kubernetes-go-verification-runner/test_optional_query.py",
+    " M authorship/kubernetes-go-verification-runner/verify.py",
+    "?? .agents/",
+    "?? authorship/kubernetes-go-verification-runner/check_optional_query_results.py",
+    "?? authorship/kubernetes-go-verification-runner/results/optional-query-local/",
+    "?? authorship/kubernetes-go-verification-runner/results/optional-query-verification/"
+  ],
+  "noCommitPushPrOrComments": true
+}
