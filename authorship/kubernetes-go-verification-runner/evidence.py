@@ -138,7 +138,13 @@ def _yaml_scalar(v) -> str:
     if isinstance(v, int):
         return str(v)
     s = str(v)
-    if s == '' or any(ch in s for ch in ':#{}[]&*!|>\'"%@`\n') or s[0] in '-? ':
+    if (
+        s == ''
+        or s.lower() in {'true', 'false', 'yes', 'no', 'on', 'off', 'null', '~'}
+        or re.fullmatch(r'[+-]?\d+(?:\.\d+)?', s)
+        or any(ch in s for ch in ':#{}[]&*!|>\'"%@`\n')
+        or s[0] in '-? '
+    ):
         return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
     return s
 
@@ -181,48 +187,70 @@ def dump_yaml(value, indent: int = 0) -> str:
     return f'{pad}{_yaml_scalar(value)}'
 
 
+def extract_producer_chain_rules(chains_data: dict, rule_id: str, seen_rules: dict | set) -> tuple[list[dict], str]:
+    """Extract deduplicated producer-chain rules from chains_data for rule_id."""
+    chain_cases = (chains_data or {}).get('cases', {})
+    steps = (chain_cases.get(rule_id) or {}).get('steps', [])
+    if len(steps) < 2:
+        raise Rejected(f'expected constructor + method steps for {rule_id}')
+
+    producer_rules = []
+    parent_surface = None
+    for idx, step in enumerate(steps[1:], start=1):
+        is_root = idx == 1
+        surface = f"{step['funcName'].lower()}-client"
+        prod_id = surface
+        recv_type = steps[idx - 1]['resultType'].lstrip('*')
+        recv_pkg, _, recv_name = recv_type.rpartition('.')
+        method_obj = {
+            'receiver': {'package': recv_pkg, 'name': recv_name},
+            'name': step['funcName'],
+            'argumentCount': len(step.get('args') or []),
+        }
+        if steps[idx - 1]['resultType'].startswith('*'):
+            method_obj['receiver']['pointer'] = True
+        if is_root:
+            method_obj['root'] = True
+        else:
+            method_obj['receiverSurface'] = parent_surface
+
+        if isinstance(seen_rules, dict):
+            existing = seen_rules.get(prod_id)
+            if existing is not None:
+                if existing != method_obj:
+                    raise Rejected(f'producer-chain ID collision on {prod_id!r}')
+            else:
+                seen_rules[prod_id] = method_obj
+                producer_rules.append({
+                    'id': prod_id,
+                    'match': {'method': method_obj},
+                    'produces': {'surface': surface},
+                })
+        else:
+            if prod_id not in seen_rules:
+                seen_rules.add(prod_id)
+                producer_rules.append({
+                    'id': prod_id,
+                    'match': {'method': method_obj},
+                    'produces': {'surface': surface},
+                })
+        parent_surface = surface
+    return producer_rules, parent_surface
+
+
 def build_sdk_mapping(manifest: dict, chains_data: dict, observations: list[dict]) -> dict:
     """Build RuntimeConditionsSDKMapping from discovered Go SDK chains and Microcks/OpenAPI observations."""
     obs_by_case = {o['case']: o for o in observations}
     rules = []
-    seen_rules = set()
-    chain_cases = (chains_data or {}).get('cases', {})
+    seen_rules: dict[str, dict] = {}
 
     for case in manifest['cases']:
         rule_id = case['ruleId']
         obs = obs_by_case.get(rule_id)
         if not obs:
             raise Rejected(f'missing correlated observation for {rule_id}')
-        steps = (chain_cases.get(rule_id) or {}).get('steps', [])
-        if len(steps) < 2:
-            raise Rejected(f'expected constructor + method steps for {rule_id}')
-
-        parent_surface = None
-        for idx, step in enumerate(steps[1:], start=1):
-            is_root = idx == 1
-            surface = f"{step['funcName'].lower()}-client"
-            prod_id = surface
-            if prod_id not in seen_rules:
-                seen_rules.add(prod_id)
-                recv_type = steps[idx - 1]['resultType'].lstrip('*')
-                recv_pkg, _, recv_name = recv_type.rpartition('.')
-                method_obj = {
-                    'receiver': {'package': recv_pkg, 'name': recv_name},
-                    'name': step['funcName'],
-                    'argumentCount': len(step.get('args') or []),
-                }
-                if steps[idx - 1]['resultType'].startswith('*'):
-                    method_obj['receiver']['pointer'] = True
-                if is_root:
-                    method_obj['root'] = True
-                else:
-                    method_obj['receiverSurface'] = parent_surface
-                rules.append({
-                    'id': prod_id,
-                    'match': {'method': method_obj},
-                    'produces': {'surface': surface},
-                })
-            parent_surface = surface
+        producer_rules, parent_surface = extract_producer_chain_rules(chains_data, rule_id, seen_rules)
+        rules.extend(producer_rules)
 
         gvk = obs.get('groupVersionKind') or {}
         arg_count = case.get('argumentCount', 0)
@@ -262,3 +290,464 @@ def build_sdk_mapping(manifest: dict, chains_data: dict, observations: list[dict
         'extension': {'id': manifest['extensionId']},
         'rules': rules,
     }
+
+
+def _strip_mock_prefix(path: str) -> str:
+    m = re.match(r'^/rest/[^/]+/[^/]+(/.*)$', path or '')
+    return m.group(1) if m else (path or '')
+
+
+def _parameterize_unmatched_k8s_path(path: str, fixture_namespace: str = 'demo', fixture_object_name: str = 'fixture-item') -> str:
+    """Parameterize only known Kubernetes namespace/object-name path slots on unmatched routes."""
+    rel = _strip_mock_prefix(path)
+    parts = [p for p in rel.split('/') if p]
+    if len(parts) >= 4 and parts[0] == 'api' and parts[1] == 'v1':
+        if parts[2] == 'namespaces' and fixture_namespace and parts[3] == fixture_namespace:
+            parts[3] = '{namespace}'
+            if len(parts) >= 6 and fixture_object_name and parts[5] == fixture_object_name:
+                parts[5] = '{name}'
+        elif parts[2] != 'namespaces' and fixture_object_name and parts[3] == fixture_object_name:
+            parts[3] = '{name}'
+    return '/' + '/'.join(parts) if parts else rel
+
+
+def _extract_k8s_resource_from_template(template: str) -> tuple[str, str]:
+    """Derive (scope, resource[/subresource]) from a Kubernetes OpenAPI path template."""
+    parts = [p for p in (template or '').strip('/').split('/') if p]
+    scope = 'namespaced' if '{namespace}' in parts else 'cluster'
+    if len(parts) >= 3 and parts[0] == 'api' and parts[1] == 'v1':
+        if parts[2] == 'namespaces' and len(parts) >= 5 and parts[3] == '{namespace}':
+            tail = [p for p in parts[4:] if not re.fullmatch(r'\{[^{}]+\}', p)]
+            return scope, '/'.join(tail)
+        tail = [p for p in parts[2:] if not re.fullmatch(r'\{[^{}]+\}', p)]
+        return scope, '/'.join(tail)
+    return scope, ''
+
+
+def _build_observed_query_record(corr_req: dict, client_req: dict | None = None) -> dict:
+    """Build an explicit query-observation record without conflating fixtures with app requirements."""
+    q_values = corr_req.get('queryValues')
+    if q_values is None and client_req is not None:
+        q_values = client_req.get('queryValues')
+    q_keys = corr_req.get('queryKeys')
+    if q_keys is None and client_req is not None:
+        q_keys = client_req.get('queryKeys')
+    redacted = bool(corr_req.get('queryValuesRedacted'))
+
+    if redacted:
+        return {
+            'status': 'redacted_or_truncated',
+            'redacted': True,
+            'keys': list(q_keys or []),
+            'applicationRequirementStatus': 'unresolved',
+        }
+    if not q_keys and not q_values:
+        return {
+            'status': 'absent',
+            'absent': True,
+        }
+
+    preserved_values = {}
+    if isinstance(q_values, dict):
+        for k in sorted(q_values):
+            vals = q_values[k]
+            preserved_values[k] = list(vals) if isinstance(vals, list) else [str(vals)]
+
+    return {
+        'status': 'observed_fixture_or_sdk_default',
+        'keys': list(q_keys or sorted(preserved_values)),
+        'values': preserved_values,
+        'applicationRequirementStatus': 'unresolved_needs_rest_extension',
+    }
+
+
+def _build_observed_request_entry(
+    corr_req: dict,
+    client_req: dict | None = None,
+    fixture_values: tuple[str, str] = ('demo', 'fixture-item'),
+) -> dict:
+    method = corr_req.get('requestMethod') or corr_req.get('method') or (client_req or {}).get('method', '')
+    template = corr_req.get('openapiTemplate') or ''
+    matched = bool(template or corr_req.get('matchedMicrocksOperation'))
+    if not template:
+        raw_path = corr_req.get('requestPath') or (client_req or {}).get('path', '')
+        template = _parameterize_unmatched_k8s_path(raw_path, fixture_values[0], fixture_values[1])
+
+    entry = {
+        'method': method,
+        'pathTemplate': template,
+        'matched': matched,
+        'observedQuery': _build_observed_query_record(corr_req, client_req),
+    }
+    if corr_req.get('operationId'):
+        entry['operationId'] = corr_req['operationId']
+    if client_req is not None and 'status' in client_req:
+        entry['httpStatus'] = client_req['status']
+    return entry
+
+
+def _resolve_openapi_operation(openapi_document: dict | None, method: str, template: str) -> dict | None:
+    if not openapi_document or not method or not template:
+        return None
+    item = (openapi_document.get('paths') or {}).get(template)
+    if not isinstance(item, dict):
+        return None
+    op = item.get(method.lower())
+    return op if isinstance(op, dict) else None
+
+
+def _validate_invocation_evidence(case: dict, chains_data: dict, inv: dict) -> None:
+    """Validate bounded evidence invariants before accepting an invocation into mappings."""
+    rule_id = case['ruleId']
+    if inv.get('sdkMethod') != case.get('sdkMethod'):
+        raise Rejected(f"SDK identity mismatch for {rule_id}: {inv.get('sdkMethod')!r} != {case.get('sdkMethod')!r}")
+
+    steps = ((chains_data or {}).get('cases') or {}).get(rule_id, {}).get('steps', [])
+    if len(steps) < 2:
+        raise Rejected(f'expected constructor + method steps for {rule_id}')
+    expected_recv = f"{case.get('interfacePkg')}.{case.get('interface')}"
+    last_res = steps[-1].get('resultType', '').lstrip('*')
+    if last_res != expected_recv:
+        raise Rejected(f'chain receiver mismatch for {rule_id}: {last_res!r} != {expected_recv!r}')
+
+    client_reqs = inv.get('requests') or []
+    if 'requestCount' in inv and inv['requestCount'] != len(client_reqs):
+        raise Rejected(f"requestCount mismatch for {rule_id}: {inv['requestCount']} != {len(client_reqs)}")
+
+    corr = inv.get('requestCorrelation') or {}
+    corr_reqs = corr.get('requests') or []
+    if corr.get('errors'):
+        raise Rejected(f"requestCorrelation errors present for {rule_id}: {corr['errors']}")
+    if len(corr_reqs) != len(client_reqs):
+        raise Rejected(f'correlated request count mismatch for {rule_id}: {len(corr_reqs)} != {len(client_reqs)}')
+
+    trace_id = inv.get('traceId', '')
+    trace_summary = inv.get('traceSummary') or {}
+    if trace_summary.get('validationErrors'):
+        raise Rejected(f"traceSummary validationErrors for {rule_id}: {trace_summary['validationErrors']}")
+    for span in trace_summary.get('correlatedOperations') or []:
+        if span.get('traceId') and trace_id and span['traceId'] != trace_id:
+            raise Rejected(f'cross-trace span detected for {rule_id}')
+
+    for idx, (creq, cl_req) in enumerate(zip(corr_reqs, client_reqs)):
+        cmethod = creq.get('requestMethod') or creq.get('method')
+        if cmethod and cl_req.get('method') and cmethod != cl_req['method']:
+            raise Rejected(f'client/server method mismatch on {rule_id}[{idx}]: {cl_req["method"]} != {cmethod}')
+        cpath = _strip_mock_prefix(creq.get('requestPath') or '')
+        clpath = _strip_mock_prefix(cl_req.get('path') or '')
+        if cpath and clpath and cpath != clpath:
+            raise Rejected(f'client/server path mismatch on {rule_id}[{idx}]: {clpath} != {cpath}')
+        if 'queryKeys' in creq and 'queryKeys' in cl_req and list(creq['queryKeys']) != list(cl_req['queryKeys']):
+            raise Rejected(f'client/server queryKeys mismatch on {rule_id}[{idx}]')
+
+    if inv.get('failureCategory') == 'unmatched_route_or_missing_example' and inv.get('sdkSuccess'):
+        raise Rejected(f'contradictory unsupported invocation marked sdkSuccess=True for {rule_id}')
+
+
+def build_observed_sdk_mapping(
+    manifest: dict,
+    chains_data: dict,
+    experiment_results: dict,
+    openapi_document: dict | None = None,
+    fixture_values: tuple[str, str] = ('demo', 'fixture-item'),
+) -> tuple[dict, dict]:
+    """Build RuntimeConditionsSDKMapping + provenance from verified Microcks observations."""
+    manifest_sha = manifest.get('openapiSha256')
+    exp_sha = experiment_results.get('openapiSha256')
+    if manifest_sha and exp_sha and manifest_sha != exp_sha:
+        raise Rejected(f'openapiSha256 mismatch: manifest={manifest_sha} != experiment={exp_sha}')
+
+    run_results = experiment_results.get('runResults') or {}
+    invocations = run_results.get('generatedInvocations') or []
+    inv_by_id = {}
+    for inv in invocations:
+        rid = inv.get('ruleId')
+        if not rid or rid in inv_by_id:
+            raise Rejected(f'missing or duplicate invocation ruleId {rid!r}')
+        inv_by_id[rid] = inv
+
+    case_ids = [c['ruleId'] for c in manifest.get('cases', [])]
+    if len(case_ids) != len(set(case_ids)):
+        raise Rejected('duplicate candidate ruleId in manifest')
+    if set(case_ids) != set(inv_by_id):
+        missing = sorted(set(case_ids) - set(inv_by_id))
+        extra = sorted(set(inv_by_id) - set(case_ids))
+        raise Rejected(f'candidate reconciliation mismatch: missing={missing}, extra={extra}')
+
+    rules = []
+    seen_rules: dict[str, dict] = {}
+    counts = {'totalCandidates': len(case_ids), 'verified': 0, 'incomplete': 0, 'unsupported': 0}
+
+    for case in manifest['cases']:
+        rule_id = case['ruleId']
+        inv = inv_by_id[rule_id]
+        _validate_invocation_evidence(case, chains_data, inv)
+        producer_rules, parent_surface = extract_producer_chain_rules(chains_data, rule_id, seen_rules)
+        rules.extend(producer_rules)
+
+        corr = inv.get('requestCorrelation') or {}
+        corr_reqs = corr.get('requests') or []
+        client_reqs = inv.get('requests') or []
+        ordered_requests = [
+            _build_observed_request_entry(creq, client_reqs[idx] if idx < len(client_reqs) else None, fixture_values)
+            for idx, creq in enumerate(corr_reqs)
+        ]
+
+        trace_complete = bool(corr.get('complete', False)) and inv.get('sequenceCompleteness') == 'complete'
+        all_matched = inv.get('invocationMatchClassification') == 'all_observed_requests_matched'
+        sdk_ok = bool(inv.get('sdkSuccess')) and bool(inv.get('responseVerified'))
+
+        if inv.get('failureCategory') == 'unmatched_route_or_missing_example' or (
+            ordered_requests and all(not r['matched'] for r in ordered_requests)
+        ):
+            status = 'unsupported'
+            counts['unsupported'] += 1
+        elif sdk_ok and all_matched and trace_complete and ordered_requests:
+            status = 'verified'
+            counts['verified'] += 1
+        else:
+            status = 'incomplete'
+            counts['incomplete'] += 1
+
+        rule_entry = {
+            'id': rule_id,
+            'status': status,
+            'traceStatus': 'complete' if trace_complete else 'incomplete',
+            'coverageScope': 'single_fixture_execution_not_exhaustive',
+            'match': {
+                'method': {
+                    'receiver': {'package': case['interfacePkg'], 'name': case['interface']},
+                    'name': case['methodName'],
+                    'receiverSurface': parent_surface,
+                    'argumentCount': case.get('argumentCount', 0),
+                }
+            },
+            'observed': {
+                'sdkMethod': inv.get('sdkMethod', case.get('sdkMethod', '')),
+                'requests': ordered_requests,
+            },
+        }
+        if not trace_complete:
+            rule_entry['incompleteReason'] = inv.get('sequenceCompleteness') or 'trace_incomplete'
+        if status == 'unsupported':
+            rule_entry['unsupportedReason'] = inv.get('failureCategory') or 'unmatched_route_or_missing_example'
+
+        if status == 'verified' and ordered_requests:
+            primary = ordered_requests[0]
+            op_obj = _resolve_openapi_operation(openapi_document, primary['method'], primary['pathTemplate'])
+            if op_obj is not None:
+                verb_map = {**ACTION_TO_VERB, 'deletecollection': 'deletecollection'}
+                verb = verb_map.get(op_obj.get('x-kubernetes-action', ''))
+                gvk = op_obj.get('x-kubernetes-group-version-kind') or {}
+                scope, resource = _extract_k8s_resource_from_template(primary['pathTemplate'])
+                if verb and gvk.get('version') and resource:
+                    rule_entry['condition'] = {
+                        'writes': [
+                            {'target': 'kind', 'value': 'kubernetes.api'},
+                            {'target': 'interface.type', 'value': 'api'},
+                            {
+                                'target': 'interface.operations[]',
+                                'value': {
+                                    'verb': verb,
+                                    'apiGroup': gvk.get('group', ''),
+                                    'apiVersion': gvk['version'],
+                                    'resource': resource,
+                                    'scope': scope,
+                                },
+                            },
+                        ]
+                    }
+
+        rules.append(rule_entry)
+
+    sequences = []
+    for seq_key in ('handwrittenGetUpdate', 'handwrittenRetryGetUpdate'):
+        seq = run_results.get(seq_key)
+        if not isinstance(seq, dict):
+            continue
+        seq_inv = seq.get('invocation') or seq
+        seq_corr = (seq.get('sequenceVerification') or {}).get('correlation') or seq.get('requestCorrelation') or {}
+        seq_corr_reqs = seq_corr.get('requests') or []
+        seq_client_reqs = seq_inv.get('requests') or []
+        seq_reqs = [
+            _build_observed_request_entry(creq, seq_client_reqs[idx] if idx < len(seq_client_reqs) else None, fixture_values)
+            for idx, creq in enumerate(seq_corr_reqs)
+        ]
+        if not seq_reqs and seq_client_reqs:
+            seq_reqs = [_build_observed_request_entry({}, cl_req, fixture_values) for cl_req in seq_client_reqs]
+        seq_complete = bool((seq.get('sequenceVerification') or {}).get('complete', seq_corr.get('complete', False)))
+        conflict_observed = bool(seq.get('conflictObserved', False))
+        retry_observed = conflict_observed or (len(seq_reqs) > len({(r['method'], r['pathTemplate']) for r in seq_reqs}))
+        sequences.append({
+            'id': seq_key,
+            'origin': seq.get('origin', 'handwritten_orchestration_control'),
+            'traceStatus': 'complete' if seq_complete else 'incomplete',
+            'sdkSuccess': bool(seq_inv.get('sdkSuccess', seq.get('sdkSuccess', False))),
+            'responseVerified': bool(seq_inv.get('responseVerified', seq.get('responseVerified', False))),
+            'conflictObserved': conflict_observed,
+            'retryObserved': retry_observed,
+            'observedSequence': [r['method'] for r in seq_reqs],
+            'requests': seq_reqs,
+        })
+
+    mapping_doc = {
+        'apiVersion': 'runtimeconditions.io/sdk-mapping/v1alpha1',
+        'kind': 'RuntimeConditionsSDKMapping',
+        'metadata': {'name': 'client-go.kubernetes-api', 'version': '0.1.0'},
+        'sdk': {'ecosystem': 'go', 'package': manifest['sdkModule'], 'language': 'go'},
+        'extension': {'id': manifest['extensionId']},
+        'rules': rules,
+    }
+    if sequences:
+        mapping_doc['sequences'] = sequences
+
+    provenance_doc = {
+        'sdkModule': manifest.get('sdkModule', ''),
+        'sdkVersion': manifest.get('sdkVersion', ''),
+        'openapiSha256': exp_sha or manifest_sha or '',
+        'extensionId': manifest.get('extensionId', ''),
+        'fixturePolicy': {
+            'namespace': fixture_values[0],
+            'objectName': fixture_values[1],
+            'note': 'Fixture values are parameterized in mapping pathTemplates and excluded from required application values.',
+        },
+        'reconciliation': counts,
+    }
+    return mapping_doc, provenance_doc
+
+
+def _validate_producer_chain(rules: list[dict], start_surface: str) -> list[str]:
+    producers = {}
+    for r in rules:
+        if 'produces' in r:
+            surf = (r.get('produces') or {}).get('surface')
+            if not surf or surf in producers:
+                raise Rejected(f'invalid or duplicate producer surface {surf!r}')
+            producers[surf] = r
+    chain = []
+    cur = start_surface
+    seen = set()
+    while cur:
+        if cur in seen or cur not in producers:
+            raise Rejected(f'broken or cyclic producer chain at {cur!r}')
+        seen.add(cur)
+        chain.append(cur)
+        m = (producers[cur].get('match') or {}).get('method') or {}
+        if m.get('root'):
+            return list(reversed(chain))
+        cur = m.get('receiverSurface', '')
+    raise Rejected('producer chain did not reach a root constructor')
+
+
+def consume_sdk_mapping(
+    mapping_doc: dict,
+    receiver_pkg: str,
+    receiver_name: str,
+    method_name: str,
+    arg_count: int | None = None,
+    sdk_package: str | None = None,
+) -> dict:
+    """Consume an emitted RuntimeConditionsSDKMapping for a static SDK method lookup."""
+    if not isinstance(mapping_doc, dict):
+        raise Rejected('malformed mapping document')
+    if mapping_doc.get('apiVersion') != 'runtimeconditions.io/sdk-mapping/v1alpha1':
+        raise Rejected(f"unsupported mapping apiVersion: {mapping_doc.get('apiVersion')!r}")
+    if mapping_doc.get('kind') != 'RuntimeConditionsSDKMapping':
+        raise Rejected(f"unsupported mapping kind: {mapping_doc.get('kind')!r}")
+    if sdk_package and (mapping_doc.get('sdk') or {}).get('package') != sdk_package:
+        raise Rejected(f"SDK package mismatch: {(mapping_doc.get('sdk') or {}).get('package')!r} != {sdk_package!r}")
+    rules = mapping_doc.get('rules')
+    if not isinstance(rules, list):
+        raise Rejected('malformed mapping rules')
+    if not receiver_pkg or not receiver_name or not method_name:
+        raise Rejected('receiver package, receiver name, and method name are required')
+
+    matches = []
+    for r in rules:
+        if not isinstance(r, dict) or 'produces' in r:
+            continue
+        m = (r.get('match') or {}).get('method') or {}
+        recv = m.get('receiver') or {}
+        if recv.get('package') == receiver_pkg and recv.get('name') == receiver_name and m.get('name') == method_name:
+            if arg_count is not None and m.get('argumentCount') != arg_count:
+                continue
+            matches.append(r)
+    if len(matches) != 1:
+        raise Rejected(f'expected 1 mapping rule for {receiver_pkg}.{receiver_name}.{method_name}, found {len(matches)}')
+    rule = matches[0]
+    status = rule.get('status', 'verified')
+    trace_status = rule.get('traceStatus', 'complete')
+    if status == 'unsupported':
+        if 'condition' in rule:
+            raise Rejected(f"unsupported rule {rule['id']} carries forbidden condition")
+        raise Rejected(f"unsupported SDK method {rule['id']}: {rule.get('unsupportedReason', 'unsupported')}")
+    if trace_status != 'complete' or status == 'incomplete':
+        if 'condition' in rule:
+            raise Rejected(f"incomplete rule {rule['id']} carries forbidden condition")
+        raise Rejected(f"incomplete trace for SDK method {rule['id']}: {rule.get('incompleteReason', 'incomplete')}")
+
+    surface = ((rule.get('match') or {}).get('method') or {}).get('receiverSurface', '')
+    chain = _validate_producer_chain(rules, surface)
+    return {
+        'ruleId': rule['id'],
+        'status': status,
+        'traceStatus': trace_status,
+        'producerChain': chain,
+        'requests': list((rule.get('observed') or {}).get('requests') or []),
+        'condition': rule.get('condition'),
+    }
+
+
+def _atomic_write_text(path, content: str) -> None:
+    import os
+    import tempfile
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix='.tmp-', suffix=path.suffix)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as handle:
+            handle.write(content)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description='Emit RuntimeConditionsSDKMapping from verified SDK observations.')
+    parser.add_argument('--cases', type=Path, default=root / 'results' / 'cases.json')
+    parser.add_argument('--chains', type=Path, default=root / 'results' / 'chains.json')
+    parser.add_argument(
+        '--experiment-results',
+        type=Path,
+        default=root / 'results' / 'optional-query-verification' / 'full' / 'experiment-results.json',
+    )
+    parser.add_argument('--openapi', type=Path, default=root / '.cache' / 'core-v1.json')
+    parser.add_argument('--out-mapping', type=Path, default=root / 'results' / 'observed-sdk-mapping.yaml')
+    parser.add_argument('--out-provenance', type=Path, default=root / 'results' / 'observed-sdk-provenance.json')
+    args = parser.parse_args(argv)
+
+    try:
+        manifest = json.loads(args.cases.read_text(encoding='utf-8'))
+        chains = json.loads(args.chains.read_text(encoding='utf-8'))
+        experiment_results = json.loads(args.experiment_results.read_text(encoding='utf-8'))
+        openapi_doc = json.loads(args.openapi.read_text(encoding='utf-8')) if args.openapi.exists() else None
+        mapping, provenance = build_observed_sdk_mapping(manifest, chains, experiment_results, openapi_document=openapi_doc)
+        _atomic_write_text(args.out_mapping, dump_yaml(mapping) + '\n')
+        _atomic_write_text(args.out_provenance, json.dumps(provenance, indent=2) + '\n')
+    except Exception:
+        for stale in (args.out_mapping, args.out_provenance):
+            if stale.exists():
+                stale.unlink()
+        raise
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
