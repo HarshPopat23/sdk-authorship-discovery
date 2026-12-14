@@ -80,7 +80,7 @@ jobs:
           go vet ./...
           go mod verify
           python prepare.py --check
-          python -m unittest -v test_runner.py test_apiexamples.py test_optional_query.py
+          python -m unittest -v test_runner.py test_apiexamples.py test_optional_query.py test_observed_mapping.py
           python check_optional_query_results.py
           python verify.py --host http://127.0.0.1:8585
 

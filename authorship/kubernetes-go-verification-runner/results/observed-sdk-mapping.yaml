@@ -1,0 +1,6027 @@
+apiVersion: runtimeconditions.io/sdk-mapping/v1alpha1
+kind: RuntimeConditionsSDKMapping
+metadata:
+  name: client-go.kubernetes-api
+  version: 0.1.0
+sdk:
+  ecosystem: go
+  package: k8s.io/client-go
+  language: go
+extension:
+  id: "https://runtimeconditions.io/extensions/kubernetes/api/0.1.0/runtimeconditions.extension.yaml"
+rules:
+  - id: corev1-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes
+          name: Clientset
+          pointer: true
+        name: CoreV1
+        argumentCount: 0
+        root: true
+    produces:
+      surface: corev1-client
+  - id: componentstatuses-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: ComponentStatuses
+        argumentCount: 0
+        receiverSurface: corev1-client
+    produces:
+      surface: componentstatuses-client
+  - id: componentstatuses-apply
+    status: unsupported
+    traceStatus: incomplete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: Apply
+        receiverSurface: componentstatuses-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/componentstatuses/{name}"
+          matched: false
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          httpStatus: 404
+    incompleteReason: incomplete_or_coverage_may_be_incomplete
+    unsupportedReason: unmatched_route_or_missing_example
+  - id: componentstatuses-create
+    status: unsupported
+    traceStatus: incomplete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: Create
+        receiverSurface: componentstatuses-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: /api/v1/componentstatuses
+          matched: false
+          observedQuery:
+            status: absent
+            absent: true
+          httpStatus: 404
+    incompleteReason: incomplete_or_coverage_may_be_incomplete
+    unsupportedReason: unmatched_route_or_missing_example
+  - id: componentstatuses-delete
+    status: unsupported
+    traceStatus: incomplete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: Delete
+        receiverSurface: componentstatuses-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/componentstatuses/{name}"
+          matched: false
+          observedQuery:
+            status: absent
+            absent: true
+          httpStatus: 404
+    incompleteReason: incomplete_or_coverage_may_be_incomplete
+    unsupportedReason: unmatched_route_or_missing_example
+  - id: componentstatuses-deletecollection
+    status: unsupported
+    traceStatus: incomplete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: DeleteCollection
+        receiverSurface: componentstatuses-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: /api/v1/componentstatuses
+          matched: false
+          observedQuery:
+            status: absent
+            absent: true
+          httpStatus: 404
+    incompleteReason: incomplete_or_coverage_may_be_incomplete
+    unsupportedReason: unmatched_route_or_missing_example
+  - id: componentstatuses-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: Get
+        receiverSurface: componentstatuses-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/componentstatuses/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1ComponentStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: componentstatuses
+            scope: cluster
+  - id: componentstatuses-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: List
+        receiverSurface: componentstatuses-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.List
+      requests:
+        - method: GET
+          pathTemplate: /api/v1/componentstatuses
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1ComponentStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: componentstatuses
+            scope: cluster
+  - id: componentstatuses-patch
+    status: unsupported
+    traceStatus: incomplete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: Patch
+        receiverSurface: componentstatuses-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/componentstatuses/{name}"
+          matched: false
+          observedQuery:
+            status: absent
+            absent: true
+          httpStatus: 404
+    incompleteReason: incomplete_or_coverage_may_be_incomplete
+    unsupportedReason: unmatched_route_or_missing_example
+  - id: componentstatuses-update
+    status: unsupported
+    traceStatus: incomplete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ComponentStatusInterface
+        name: Update
+        receiverSurface: componentstatuses-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ComponentStatusInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/componentstatuses/{name}"
+          matched: false
+          observedQuery:
+            status: absent
+            absent: true
+          httpStatus: 404
+    incompleteReason: incomplete_or_coverage_may_be_incomplete
+    unsupportedReason: unmatched_route_or_missing_example
+  - id: configmaps-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: ConfigMaps
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: configmaps-client
+  - id: configmaps-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Apply
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Create
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Delete
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: DeleteCollection
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Get
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: List
+        receiverSurface: configmaps-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Patch
+        receiverSurface: configmaps-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: configmaps-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ConfigMapInterface
+        name: Update
+        receiverSurface: configmaps-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ConfigMapInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedConfigMap
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: configmaps
+            scope: namespaced
+  - id: endpoints-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Endpoints
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: endpoints-client
+  - id: endpoints-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: Apply
+        receiverSurface: endpoints-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: Create
+        receiverSurface: endpoints-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: Delete
+        receiverSurface: endpoints-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: DeleteCollection
+        receiverSurface: endpoints-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: Get
+        receiverSurface: endpoints-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: List
+        receiverSurface: endpoints-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: Patch
+        receiverSurface: endpoints-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: endpoints-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EndpointsInterface
+        name: Update
+        receiverSurface: endpoints-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EndpointsInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/endpoints/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedEndpoints
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: endpoints
+            scope: namespaced
+  - id: events-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Events
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: events-client
+  - id: events-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: Apply
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: Create
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/events"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-createwitheventnamespace
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: CreateWithEventNamespace
+        receiverSurface: events-client
+        argumentCount: 1
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.CreateWithEventNamespace
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/events"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-createwitheventnamespacewithcontext
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: CreateWithEventNamespaceWithContext
+        receiverSurface: events-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.CreateWithEventNamespaceWithContext
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/events"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: Delete
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: DeleteCollection
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/events"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: Get
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: List
+        receiverSurface: events-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/events"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: Patch
+        receiverSurface: events-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-patchwitheventnamespace
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: PatchWithEventNamespace
+        receiverSurface: events-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.PatchWithEventNamespace
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-patchwitheventnamespacewithcontext
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: PatchWithEventNamespaceWithContext
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.PatchWithEventNamespaceWithContext
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: Update
+        receiverSurface: events-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-updatewitheventnamespace
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: UpdateWithEventNamespace
+        receiverSurface: events-client
+        argumentCount: 1
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.UpdateWithEventNamespace
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: events-updatewitheventnamespacewithcontext
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: EventInterface
+        name: UpdateWithEventNamespaceWithContext
+        receiverSurface: events-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.EventInterface.UpdateWithEventNamespaceWithContext
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/events/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedEvent
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: events
+            scope: namespaced
+  - id: limitranges-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: LimitRanges
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: limitranges-client
+  - id: limitranges-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: Apply
+        receiverSurface: limitranges-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: Create
+        receiverSurface: limitranges-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: Delete
+        receiverSurface: limitranges-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: DeleteCollection
+        receiverSurface: limitranges-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: Get
+        receiverSurface: limitranges-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: List
+        receiverSurface: limitranges-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: Patch
+        receiverSurface: limitranges-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: limitranges-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: LimitRangeInterface
+        name: Update
+        receiverSurface: limitranges-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.LimitRangeInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/limitranges/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedLimitRange
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: limitranges
+            scope: namespaced
+  - id: namespaces-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Namespaces
+        argumentCount: 0
+        receiverSurface: corev1-client
+    produces:
+      surface: namespaces-client
+  - id: namespaces-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Apply
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: ApplyStatus
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespaceStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces/status
+            scope: cluster
+  - id: namespaces-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Create
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: /api/v1/namespaces
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Delete
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-finalize
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Finalize
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Finalize
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{name}/finalize"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespaceFinalize
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces/finalize
+            scope: cluster
+  - id: namespaces-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Get
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: List
+        receiverSurface: namespaces-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.List
+      requests:
+        - method: GET
+          pathTemplate: /api/v1/namespaces
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Patch
+        receiverSurface: namespaces-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: Update
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1Namespace
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces
+            scope: cluster
+  - id: namespaces-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NamespaceInterface
+        name: UpdateStatus
+        receiverSurface: namespaces-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NamespaceInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespaceStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: namespaces/status
+            scope: cluster
+  - id: nodes-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Nodes
+        argumentCount: 0
+        receiverSurface: corev1-client
+    produces:
+      surface: nodes-client
+  - id: nodes-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: Apply
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/nodes/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: ApplyStatus
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/nodes/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NodeStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes/status
+            scope: cluster
+  - id: nodes-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: Create
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: /api/v1/nodes
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: Delete
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/nodes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: DeleteCollection
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: /api/v1/nodes
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNode
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: Get
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/nodes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: List
+        receiverSurface: nodes-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.List
+      requests:
+        - method: GET
+          pathTemplate: /api/v1/nodes
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: Patch
+        receiverSurface: nodes-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/nodes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-patchstatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: PatchStatus
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.PatchStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/nodes/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NodeStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes/status
+            scope: cluster
+  - id: nodes-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: Update
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/nodes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1Node
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes
+            scope: cluster
+  - id: nodes-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: NodeInterface
+        name: UpdateStatus
+        receiverSurface: nodes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.NodeInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/nodes/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NodeStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: nodes/status
+            scope: cluster
+  - id: persistentvolumeclaims-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: PersistentVolumeClaims
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: persistentvolumeclaims-client
+  - id: persistentvolumeclaims-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: Apply
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: ApplyStatus
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedPersistentVolumeClaimStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims/status
+            scope: namespaced
+  - id: persistentvolumeclaims-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: Create
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: Delete
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: DeleteCollection
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: Get
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: List
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: Patch
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: Update
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPersistentVolumeClaim
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims
+            scope: namespaced
+  - id: persistentvolumeclaims-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeClaimInterface
+        name: UpdateStatus
+        receiverSurface: persistentvolumeclaims-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeClaimInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/persistentvolumeclaims/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPersistentVolumeClaimStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumeclaims/status
+            scope: namespaced
+  - id: persistentvolumes-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: PersistentVolumes
+        argumentCount: 0
+        receiverSurface: corev1-client
+    produces:
+      surface: persistentvolumes-client
+  - id: persistentvolumes-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: Apply
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/persistentvolumes/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: ApplyStatus
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/persistentvolumes/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1PersistentVolumeStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes/status
+            scope: cluster
+  - id: persistentvolumes-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: Create
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: /api/v1/persistentvolumes
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: Delete
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/persistentvolumes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: DeleteCollection
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: /api/v1/persistentvolumes
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionPersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: Get
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/persistentvolumes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: List
+        receiverSurface: persistentvolumes-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.List
+      requests:
+        - method: GET
+          pathTemplate: /api/v1/persistentvolumes
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: Patch
+        receiverSurface: persistentvolumes-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/persistentvolumes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: Update
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/persistentvolumes/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1PersistentVolume
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes
+            scope: cluster
+  - id: persistentvolumes-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PersistentVolumeInterface
+        name: UpdateStatus
+        receiverSurface: persistentvolumes-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PersistentVolumeInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/persistentvolumes/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1PersistentVolumeStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: persistentvolumes/status
+            scope: cluster
+  - id: pods-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Pods
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: pods-client
+  - id: pods-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Apply
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: ApplyStatus
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedPodStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods/status
+            scope: namespaced
+  - id: pods-bind
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Bind
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Bind
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/binding"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPodBinding
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods/binding
+            scope: namespaced
+  - id: pods-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Create
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Delete
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: DeleteCollection
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-evict
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Evict
+        receiverSurface: pods-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Evict
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/eviction"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPodEviction
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: policy
+            apiVersion: v1
+            resource: pods/eviction
+            scope: namespaced
+  - id: pods-evictv1
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: EvictV1
+        receiverSurface: pods-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.EvictV1
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/eviction"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPodEviction
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: policy
+            apiVersion: v1
+            resource: pods/eviction
+            scope: namespaced
+  - id: pods-evictv1beta1
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: EvictV1beta1
+        receiverSurface: pods-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.EvictV1beta1
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/eviction"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPodEviction
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: policy
+            apiVersion: v1
+            resource: pods/eviction
+            scope: namespaced
+  - id: pods-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Get
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: List
+        receiverSurface: pods-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Patch
+        receiverSurface: pods-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: Update
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPod
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods
+            scope: namespaced
+  - id: pods-updateephemeralcontainers
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: UpdateEphemeralContainers
+        receiverSurface: pods-client
+        argumentCount: 4
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateEphemeralContainers
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/ephemeralcontainers"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPodEphemeralcontainers
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods/ephemeralcontainers
+            scope: namespaced
+  - id: pods-updateresize
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: UpdateResize
+        receiverSurface: pods-client
+        argumentCount: 4
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateResize
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/resize"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPodResize
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods/resize
+            scope: namespaced
+  - id: pods-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodInterface
+        name: UpdateStatus
+        receiverSurface: pods-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/pods/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPodStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: pods/status
+            scope: namespaced
+  - id: podtemplates-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: PodTemplates
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: podtemplates-client
+  - id: podtemplates-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: Apply
+        receiverSurface: podtemplates-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: Create
+        receiverSurface: podtemplates-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: Delete
+        receiverSurface: podtemplates-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: DeleteCollection
+        receiverSurface: podtemplates-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: Get
+        receiverSurface: podtemplates-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: List
+        receiverSurface: podtemplates-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: Patch
+        receiverSurface: podtemplates-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: podtemplates-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: PodTemplateInterface
+        name: Update
+        receiverSurface: podtemplates-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.PodTemplateInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/podtemplates/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedPodTemplate
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: podtemplates
+            scope: namespaced
+  - id: replicationcontrollers-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: ReplicationControllers
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: replicationcontrollers-client
+  - id: replicationcontrollers-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: Apply
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: ApplyStatus
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedReplicationControllerStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers/status
+            scope: namespaced
+  - id: replicationcontrollers-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: Create
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: Delete
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: DeleteCollection
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: Get
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-getscale
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: GetScale
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.GetScale
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedReplicationControllerScale
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: autoscaling
+            apiVersion: v1
+            resource: replicationcontrollers/scale
+            scope: namespaced
+  - id: replicationcontrollers-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: List
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: Patch
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: Update
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedReplicationController
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers
+            scope: namespaced
+  - id: replicationcontrollers-updatescale
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: UpdateScale
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 4
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.UpdateScale
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/scale"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedReplicationControllerScale
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: autoscaling
+            apiVersion: v1
+            resource: replicationcontrollers/scale
+            scope: namespaced
+  - id: replicationcontrollers-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ReplicationControllerInterface
+        name: UpdateStatus
+        receiverSurface: replicationcontrollers-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ReplicationControllerInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/replicationcontrollers/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedReplicationControllerStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: replicationcontrollers/status
+            scope: namespaced
+  - id: resourcequotas-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: ResourceQuotas
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: resourcequotas-client
+  - id: resourcequotas-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: Apply
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: ApplyStatus
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedResourceQuotaStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas/status
+            scope: namespaced
+  - id: resourcequotas-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: Create
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: Delete
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: DeleteCollection
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: Get
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: List
+        receiverSurface: resourcequotas-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: Patch
+        receiverSurface: resourcequotas-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: Update
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedResourceQuota
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas
+            scope: namespaced
+  - id: resourcequotas-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ResourceQuotaInterface
+        name: UpdateStatus
+        receiverSurface: resourcequotas-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ResourceQuotaInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/resourcequotas/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedResourceQuotaStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: resourcequotas/status
+            scope: namespaced
+  - id: secrets-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Secrets
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: secrets-client
+  - id: secrets-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: Apply
+        receiverSurface: secrets-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: Create
+        receiverSurface: secrets-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: Delete
+        receiverSurface: secrets-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: DeleteCollection
+        receiverSurface: secrets-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: Get
+        receiverSurface: secrets-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: List
+        receiverSurface: secrets-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: Patch
+        receiverSurface: secrets-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: secrets-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: SecretInterface
+        name: Update
+        receiverSurface: secrets-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.SecretInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/secrets/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedSecret
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: secrets
+            scope: namespaced
+  - id: serviceaccounts-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: ServiceAccounts
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: serviceaccounts-client
+  - id: serviceaccounts-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: Apply
+        receiverSurface: serviceaccounts-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: Create
+        receiverSurface: serviceaccounts-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-createtoken
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: CreateToken
+        receiverSurface: serviceaccounts-client
+        argumentCount: 4
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.CreateToken
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts/{name}/token"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedServiceAccountToken
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: authentication.k8s.io
+            apiVersion: v1
+            resource: serviceaccounts/token
+            scope: namespaced
+  - id: serviceaccounts-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: Delete
+        receiverSurface: serviceaccounts-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-deletecollection
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: DeleteCollection
+        receiverSurface: serviceaccounts-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.DeleteCollection
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1CollectionNamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: deletecollection
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: Get
+        receiverSurface: serviceaccounts-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: List
+        receiverSurface: serviceaccounts-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: Patch
+        receiverSurface: serviceaccounts-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: serviceaccounts-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceAccountInterface
+        name: Update
+        receiverSurface: serviceaccounts-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceAccountInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/serviceaccounts/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedServiceAccount
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: serviceaccounts
+            scope: namespaced
+  - id: services-client
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: CoreV1Interface
+        name: Services
+        argumentCount: 1
+        receiverSurface: corev1-client
+    produces:
+      surface: services-client
+  - id: services-apply
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: Apply
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Apply
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-applystatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: ApplyStatus
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.ApplyStatus
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}/status"
+          matched: true
+          observedQuery:
+            status: observed_fixture_or_sdk_default
+            keys:
+              - force
+            values:
+              force:
+                - "false"
+            applicationRequirementStatus: unresolved_needs_rest_extension
+          operationId: patchCoreV1NamespacedServiceStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: services/status
+            scope: namespaced
+  - id: services-create
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: Create
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Create
+      requests:
+        - method: POST
+          pathTemplate: "/api/v1/namespaces/{namespace}/services"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: createCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: create
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-delete
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: Delete
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Delete
+      requests:
+        - method: DELETE
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: deleteCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: delete
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-get
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: Get
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Get
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: readCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: get
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-list
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: List
+        receiverSurface: services-client
+        argumentCount: 2
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.List
+      requests:
+        - method: GET
+          pathTemplate: "/api/v1/namespaces/{namespace}/services"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: listCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: list
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-patch
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: Patch
+        receiverSurface: services-client
+        argumentCount: 5
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Patch
+      requests:
+        - method: PATCH
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: patchCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: patch
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-update
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: Update
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.Update
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedService
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: services
+            scope: namespaced
+  - id: services-updatestatus
+    status: verified
+    traceStatus: complete
+    coverageScope: single_fixture_execution_not_exhaustive
+    match:
+      method:
+        receiver:
+          package: k8s.io/client-go/kubernetes/typed/core/v1
+          name: ServiceInterface
+        name: UpdateStatus
+        receiverSurface: services-client
+        argumentCount: 3
+    observed:
+      sdkMethod: k8s.io/client-go/kubernetes/typed/core/v1.ServiceInterface.UpdateStatus
+      requests:
+        - method: PUT
+          pathTemplate: "/api/v1/namespaces/{namespace}/services/{name}/status"
+          matched: true
+          observedQuery:
+            status: absent
+            absent: true
+          operationId: replaceCoreV1NamespacedServiceStatus
+          httpStatus: 200
+    condition:
+      writes:
+        - target: kind
+          value: kubernetes.api
+        - target: interface.type
+          value: api
+        - target: "interface.operations[]"
+          value:
+            verb: update
+            apiGroup: ""
+            apiVersion: v1
+            resource: services/status
+            scope: namespaced
+sequences:
+  - id: handwrittenGetUpdate
+    origin: handwritten_orchestration_control
+    traceStatus: complete
+    sdkSuccess: true
+    responseVerified: true
+    conflictObserved: false
+    retryObserved: false
+    observedSequence:
+      - GET
+      - PUT
+    requests:
+      - method: GET
+        pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        matched: true
+        observedQuery:
+          status: absent
+          absent: true
+        operationId: readCoreV1NamespacedConfigMap
+        httpStatus: 200
+      - method: PUT
+        pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        matched: true
+        observedQuery:
+          status: absent
+          absent: true
+        operationId: replaceCoreV1NamespacedConfigMap
+        httpStatus: 200
+  - id: handwrittenRetryGetUpdate
+    origin: handwritten_orchestration_control
+    traceStatus: complete
+    sdkSuccess: true
+    responseVerified: true
+    conflictObserved: false
+    retryObserved: false
+    observedSequence:
+      - GET
+      - PUT
+    requests:
+      - method: GET
+        pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        matched: true
+        observedQuery:
+          status: absent
+          absent: true
+        operationId: readCoreV1NamespacedConfigMap
+        httpStatus: 200
+      - method: PUT
+        pathTemplate: "/api/v1/namespaces/{namespace}/configmaps/{name}"
+        matched: true
+        observedQuery:
+          status: absent
+          absent: true
+        operationId: replaceCoreV1NamespacedConfigMap
+        httpStatus: 200
