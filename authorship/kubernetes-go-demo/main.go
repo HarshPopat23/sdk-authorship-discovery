@@ -13,6 +13,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 
 	"golang.org/x/tools/go/packages"
@@ -152,9 +153,24 @@ func validateMapping(m Mapping) error {
 			}
 		}
 	}
+	surfaceParent := map[string]string{}
 	for _, r := range m.Rules {
+		if r.Produces != nil {
+			surfaceParent[r.Produces.Surface] = r.Match.Method.ReceiverSurface
+		}
 		if s := r.Match.Method.ReceiverSurface; s != "" && !surfaces[s] {
 			return fmt.Errorf("unknown surface %s", s)
+		}
+	}
+	for surf := range surfaceParent {
+		seen := map[string]bool{}
+		cur := surf
+		for cur != "" {
+			if seen[cur] {
+				return fmt.Errorf("cyclic receiver surface %s", cur)
+			}
+			seen[cur] = true
+			cur = surfaceParent[cur]
 		}
 	}
 	return nil
@@ -215,15 +231,23 @@ type Step struct {
 	Selection string `json:"selection"`
 	Surface   string `json:"surface,omitempty"`
 }
+type ArgumentCheck struct {
+	Position int      `json:"position"`
+	Kind     string   `json:"kind"`
+	Type     *TypeRef `json:"type,omitempty"`
+	Passed   bool     `json:"passed"`
+}
 type Call struct {
-	Position  string         `json:"position"`
-	Rule      string         `json:"rule"`
-	Steps     []Step         `json:"steps"`
-	Condition map[string]any `json:"condition"`
+	Position  string          `json:"position"`
+	Rule      string          `json:"rule"`
+	Steps     []Step          `json:"steps"`
+	Arguments []ArgumentCheck `json:"arguments,omitempty"`
+	Condition map[string]any  `json:"condition"`
 }
 type evaluation struct {
 	surface   string
 	steps     []Step
+	arguments []ArgumentCheck
 	condition map[string]any
 	rule      string
 }
@@ -243,6 +267,7 @@ func evaluate(call *ast.CallExpr, info *types.Info, rules []Rule) (evaluation, b
 			continue
 		}
 		good := true
+		var checks []ArgumentCheck
 		for _, a := range x.Arguments {
 			arg := call.Args[a.Position]
 			switch a.Kind {
@@ -256,11 +281,13 @@ func evaluate(call *ast.CallExpr, info *types.Info, rules []Rule) (evaluation, b
 			if !good {
 				break
 			}
+			checks = append(checks, ArgumentCheck{Position: a.Position, Kind: a.Kind, Type: a.Type, Passed: true})
 		}
 		if !good {
 			continue
 		}
 		var steps []Step
+		var prevArgs []ArgumentCheck
 		if !x.Root {
 			parent, ok := s.X.(*ast.CallExpr)
 			if !ok {
@@ -271,6 +298,7 @@ func evaluate(call *ast.CallExpr, info *types.Info, rules []Rule) (evaluation, b
 				continue
 			}
 			steps = prev.steps
+			prevArgs = prev.arguments
 		}
 		step := Step{Rule: r.ID, Selection: sel.Obj().(*types.Func).FullName()}
 		v := evaluation{rule: r.ID}
@@ -281,6 +309,7 @@ func evaluate(call *ast.CallExpr, info *types.Info, rules []Rule) (evaluation, b
 			v.condition, _ = applyWrites(r.Condition.Writes)
 		}
 		v.steps = append(steps, step)
+		v.arguments = append(prevArgs, checks...)
 		return v, true
 	}
 	return evaluation{}, false
@@ -316,22 +345,56 @@ func analyze(dir string, m Mapping) ([]Call, error) {
 				if c, ok := n.(*ast.CallExpr); ok {
 					if v, yes := evaluate(c, p.TypesInfo, m.Rules); yes && v.condition != nil {
 						pos := p.Fset.Position(c.Pos())
-						out = append(out, Call{filepath.Base(pos.Filename) + ":" + strconv.Itoa(pos.Line), v.rule, v.steps, v.condition})
+						out = append(out, Call{filepath.Base(pos.Filename) + ":" + strconv.Itoa(pos.Line), v.rule, v.steps, v.arguments, v.condition})
 					}
 				}
 				return true
 			})
 		}
 	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].Position != out[j].Position {
+			return out[i].Position < out[j].Position
+		}
+		return out[i].Rule < out[j].Rule
+	})
 	return out, nil
+}
+func writeAtomicFile(path string, data []byte) error {
+	f, err := os.CreateTemp(filepath.Dir(path), ".tmp-*")
+	if err != nil {
+		return err
+	}
+	tmp := f.Name()
+	if _, err = f.Write(data); err != nil {
+		_ = f.Close()
+		_ = os.Remove(tmp)
+		return err
+	}
+	if err = f.Close(); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	if err = os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	return nil
+}
+func cleanupStaleOutputs(out string) {
+	for _, name := range []string{"trace.json", "profile.json"} {
+		_ = os.Remove(filepath.Join(out, name))
+	}
 }
 func run(dir, mapping, out string) error {
 	m, b, e := readMapping(mapping)
 	if e != nil {
+		cleanupStaleOutputs(out)
 		return e
 	}
 	calls, e := analyze(dir, m)
 	if e != nil {
+		cleanupStaleOutputs(out)
 		return e
 	}
 	conditions := []any{}
@@ -339,16 +402,18 @@ func run(dir, mapping, out string) error {
 		conditions = append(conditions, c.Condition)
 	}
 	profile := map[string]any{"apiVersion": "runtimeconditions.io/v1alpha1", "kind": "RuntimeConditionsProfile", "metadata": map[string]string{"name": "client-go-mapping-records"}, "workload": map[string]string{"uri": "https://example.test/client-go-mapping-records", "version": "dev"}, "extensions": []string{m.Extension.ID}, "conditions": conditions}
-	trace := map[string]any{"mappingSha256": fmt.Sprintf("%x", sha256.Sum256(b)), "sdkVersion": validatedVersion, "calls": calls, "limitations": "authored rules; direct chains only; potential demand, not runtime execution"}
+	trace := map[string]any{"mappingSha256": fmt.Sprintf("%x", sha256.Sum256(b)), "sdkModule": m.SDK.Package, "sdkVersion": validatedVersion, "calls": calls, "limitations": "static type/AST analysis of direct chains with explicit argument guards; does not prove runtime reachability, authorization, or unmapped SDK calls"}
 	if e = os.MkdirAll(out, 0755); e != nil {
 		return e
 	}
 	for name, v := range map[string]any{"trace.json": trace, "profile.json": profile} {
-		b, e := json.MarshalIndent(v, "", "  ")
+		encoded, e := json.MarshalIndent(v, "", "  ")
 		if e != nil {
+			cleanupStaleOutputs(out)
 			return e
 		}
-		if e = os.WriteFile(filepath.Join(out, name), append(b, '\n'), 0644); e != nil {
+		if e = writeAtomicFile(filepath.Join(out, name), append(encoded, '\n')); e != nil {
+			cleanupStaleOutputs(out)
 			return e
 		}
 	}

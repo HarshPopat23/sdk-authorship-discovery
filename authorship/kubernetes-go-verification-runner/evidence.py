@@ -698,6 +698,198 @@ def consume_sdk_mapping(
     }
 
 
+DEFAULT_STATIC_COMPACT_RULES = ('pods-list', 'configmaps-list', 'configmaps-get')
+
+K8S_STATIC_TERMINAL_GUARDS = {
+    ('List', 2): [
+        {
+            'position': 1,
+            'kind': 'emptyComposite',
+            'type': {'package': 'k8s.io/apimachinery/pkg/apis/meta/v1', 'name': 'ListOptions'},
+        }
+    ],
+    ('Get', 3): [
+        {'position': 1, 'kind': 'nonEmptyString'},
+        {
+            'position': 2,
+            'kind': 'emptyComposite',
+            'type': {'package': 'k8s.io/apimachinery/pkg/apis/meta/v1', 'name': 'GetOptions'},
+        },
+    ],
+}
+
+
+def _compact_method_block(method_obj: dict, arguments: list[dict] | None = None) -> dict:
+    recv = method_obj.get('receiver') or {}
+    recv_out = {'package': recv.get('package', ''), 'name': recv.get('name', '')}
+    if recv.get('pointer'):
+        recv_out['pointer'] = True
+    out = {
+        'receiver': recv_out,
+        'name': method_obj.get('name', ''),
+        'argumentCount': method_obj.get('argumentCount', 0),
+    }
+    if method_obj.get('receiverSurface'):
+        out['receiverSurface'] = method_obj['receiverSurface']
+    if method_obj.get('root'):
+        out['root'] = True
+    if arguments:
+        out['arguments'] = arguments
+    return out
+
+
+def _resolve_producer_static_guards(prod_rule: dict, chains_data: dict | None = None) -> list[dict]:
+    method_obj = (prod_rule.get('match') or {}).get('method') or {}
+    arg_count = method_obj.get('argumentCount', 0)
+    if arg_count == 0:
+        return []
+    if arg_count == 1:
+        if chains_data:
+            surf = (prod_rule.get('produces') or {}).get('surface', '')
+            func_name = method_obj.get('name', '')
+            matched_string_arg = False
+            for cplan in ((chains_data.get('cases') or {}).values()):
+                for step in cplan.get('steps') or []:
+                    if step.get('funcName') == func_name and len(step.get('args') or []) == 1:
+                        kind = step['args'][0].get('kind', '')
+                        if kind not in ('stringLiteral', 'fixtureNamespace'):
+                            raise Rejected(f'unsupported producer argument kind {kind!r} on {surf}')
+                        matched_string_arg = True
+            if not matched_string_arg:
+                raise Rejected(f'missing chain-discovery argument proof for producer {surf}')
+        return [{'position': 0, 'kind': 'nonEmptyString'}]
+    raise Rejected(f"unsupported producer argumentCount={arg_count} on {prod_rule.get('id')!r}")
+
+
+def _resolve_terminal_static_guards(term_rule: dict) -> list[dict]:
+    if term_rule.get('status') != 'verified' or term_rule.get('traceStatus') != 'complete':
+        raise Rejected(f"cannot project non-verified or incomplete rule {term_rule.get('id')!r}")
+    if not term_rule.get('condition') or not (term_rule['condition'] or {}).get('writes'):
+        raise Rejected(f"cannot project rule {term_rule.get('id')!r} without condition.writes")
+    reqs = (term_rule.get('observed') or {}).get('requests') or []
+    if len(reqs) != 1:
+        raise Rejected(f"cannot project multi-request or empty-request rule {term_rule.get('id')!r}")
+    oq = reqs[0].get('observedQuery') or {}
+    if oq.get('status') != 'absent':
+        raise Rejected(
+            f"cannot project rule {term_rule.get('id')!r} with non-absent observedQuery status {oq.get('status')!r}"
+        )
+    method_obj = (term_rule.get('match') or {}).get('method') or {}
+    key = (method_obj.get('name', ''), method_obj.get('argumentCount', -1))
+    guards = K8S_STATIC_TERMINAL_GUARDS.get(key)
+    if guards is None:
+        raise Rejected(f"no safe static argument guard policy for {term_rule.get('id')!r} ({key})")
+    return [dict(g) for g in guards]
+
+
+def project_compact_sdk_mapping(
+    observed_mapping: dict,
+    chains_data: dict | None = None,
+    include_rule_ids: tuple[str, ...] | list[str] = DEFAULT_STATIC_COMPACT_RULES,
+) -> tuple[dict, dict]:
+    """Project verified #23 discovery records into a compact KnownFields-compatible mapping."""
+    if not isinstance(observed_mapping, dict):
+        raise Rejected('malformed observed mapping document')
+    if observed_mapping.get('apiVersion') != 'runtimeconditions.io/sdk-mapping/v1alpha1':
+        raise Rejected(f"unsupported mapping apiVersion: {observed_mapping.get('apiVersion')!r}")
+    if observed_mapping.get('kind') != 'RuntimeConditionsSDKMapping':
+        raise Rejected(f"unsupported mapping kind: {observed_mapping.get('kind')!r}")
+    rules = observed_mapping.get('rules')
+    if not isinstance(rules, list):
+        raise Rejected('malformed observed mapping rules')
+
+    producers_by_surface: dict[str, dict] = {}
+    terminals_by_id: dict[str, dict] = {}
+    seen_ids: set[str] = set()
+    seen_selectors: set[tuple] = set()
+    for r in rules:
+        rid = r.get('id')
+        if not rid or rid in seen_ids:
+            raise Rejected(f'invalid or duplicate rule id {rid!r}')
+        seen_ids.add(rid)
+        m = (r.get('match') or {}).get('method') or {}
+        recv = m.get('receiver') or {}
+        sel_key = (
+            recv.get('package', ''),
+            recv.get('name', ''),
+            bool(recv.get('pointer', False)),
+            m.get('name', ''),
+            m.get('receiverSurface', ''),
+        )
+        if sel_key in seen_selectors:
+            raise Rejected(f'ambiguous selector on rule {rid!r}')
+        seen_selectors.add(sel_key)
+        if 'produces' in r:
+            surf = (r.get('produces') or {}).get('surface', '')
+            if not surf or surf in producers_by_surface:
+                raise Rejected(f'invalid or duplicate producer surface {surf!r}')
+            producers_by_surface[surf] = r
+        else:
+            terminals_by_id[rid] = r
+
+    selected_ids = list(include_rule_ids)
+    if not selected_ids or len(selected_ids) != len(set(selected_ids)):
+        raise Rejected('include_rule_ids must be non-empty and unique')
+
+    compact_rules: list[dict] = []
+    emitted_producers: set[str] = set()
+    included_diag: list[str] = []
+
+    for rid in selected_ids:
+        term = terminals_by_id.get(rid)
+        if term is None:
+            raise Rejected(f'requested terminal rule {rid!r} not found in observed mapping')
+        term_guards = _resolve_terminal_static_guards(term)
+        start_surface = ((term.get('match') or {}).get('method') or {}).get('receiverSurface', '')
+        chain_surfaces = _validate_producer_chain(rules, start_surface)
+        for surf in chain_surfaces:
+            if surf in emitted_producers:
+                continue
+            emitted_producers.add(surf)
+            prod = producers_by_surface[surf]
+            prod_guards = _resolve_producer_static_guards(prod, chains_data)
+            compact_rules.append({
+                'id': prod['id'],
+                'match': {'method': _compact_method_block((prod.get('match') or {}).get('method') or {}, prod_guards)},
+                'produces': {'surface': surf},
+            })
+        compact_rules.append({
+            'id': rid,
+            'match': {'method': _compact_method_block((term.get('match') or {}).get('method') or {}, term_guards)},
+            'condition': {'writes': list((term.get('condition') or {}).get('writes') or [])},
+        })
+        included_diag.append(rid)
+
+    excluded_diag = []
+    included_set = set(included_diag)
+    for rid, term in terminals_by_id.items():
+        if rid in included_set:
+            continue
+        reason = term.get('unsupportedReason') or term.get('incompleteReason')
+        if not reason:
+            try:
+                _resolve_terminal_static_guards(term)
+                reason = 'not_selected_in_bounded_static_slice'
+            except Rejected as exc:
+                reason = str(exc)
+        excluded_diag.append({'id': rid, 'status': term.get('status', ''), 'reason': reason})
+
+    compact_doc = {
+        'apiVersion': 'runtimeconditions.io/sdk-mapping/v1alpha1',
+        'kind': 'RuntimeConditionsSDKMapping',
+        'metadata': dict(observed_mapping.get('metadata') or {'name': 'client-go.kubernetes-api', 'version': '0.1.0'}),
+        'sdk': dict(observed_mapping.get('sdk') or {}),
+        'extension': dict(observed_mapping.get('extension') or {}),
+        'rules': compact_rules,
+    }
+    diag_doc = {
+        'sourceTerminalRulesTotal': len(terminals_by_id),
+        'includedRules': included_diag,
+        'excludedRules': excluded_diag,
+    }
+    return compact_doc, diag_doc
+
+
 def _atomic_write_text(path, content: str) -> None:
     import os
     import tempfile
@@ -718,6 +910,7 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
     import json
     from pathlib import Path
+    import yaml
 
     root = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description='Emit RuntimeConditionsSDKMapping from verified SDK observations.')
@@ -731,19 +924,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--openapi', type=Path, default=root / '.cache' / 'core-v1.json')
     parser.add_argument('--out-mapping', type=Path, default=root / 'results' / 'observed-sdk-mapping.yaml')
     parser.add_argument('--out-provenance', type=Path, default=root / 'results' / 'observed-sdk-provenance.json')
+    parser.add_argument('--out-compact', type=Path, default=None)
+    parser.add_argument('--out-projection-diag', type=Path, default=None)
+    parser.add_argument('--include-rule', action='append', dest='include_rules', default=None)
     args = parser.parse_args(argv)
 
+    stale_targets = [args.out_mapping, args.out_provenance]
+    if args.out_compact is not None:
+        stale_targets = [args.out_compact] + ([args.out_projection_diag] if args.out_projection_diag else [])
+
     try:
-        manifest = json.loads(args.cases.read_text(encoding='utf-8'))
         chains = json.loads(args.chains.read_text(encoding='utf-8'))
-        experiment_results = json.loads(args.experiment_results.read_text(encoding='utf-8'))
-        openapi_doc = json.loads(args.openapi.read_text(encoding='utf-8')) if args.openapi.exists() else None
-        mapping, provenance = build_observed_sdk_mapping(manifest, chains, experiment_results, openapi_document=openapi_doc)
-        _atomic_write_text(args.out_mapping, dump_yaml(mapping) + '\n')
-        _atomic_write_text(args.out_provenance, json.dumps(provenance, indent=2) + '\n')
+        if args.out_compact is not None:
+            observed_mapping = yaml.safe_load(args.out_mapping.read_text(encoding='utf-8'))
+            selected = tuple(args.include_rules) if args.include_rules else DEFAULT_STATIC_COMPACT_RULES
+            compact_doc, diag_doc = project_compact_sdk_mapping(observed_mapping, chains_data=chains, include_rule_ids=selected)
+            _atomic_write_text(args.out_compact, dump_yaml(compact_doc) + '\n')
+            if args.out_projection_diag is not None:
+                _atomic_write_text(args.out_projection_diag, json.dumps(diag_doc, indent=2) + '\n')
+        else:
+            manifest = json.loads(args.cases.read_text(encoding='utf-8'))
+            experiment_results = json.loads(args.experiment_results.read_text(encoding='utf-8'))
+            openapi_doc = json.loads(args.openapi.read_text(encoding='utf-8')) if args.openapi.exists() else None
+            mapping, provenance = build_observed_sdk_mapping(manifest, chains, experiment_results, openapi_document=openapi_doc)
+            _atomic_write_text(args.out_mapping, dump_yaml(mapping) + '\n')
+            _atomic_write_text(args.out_provenance, json.dumps(provenance, indent=2) + '\n')
     except Exception:
-        for stale in (args.out_mapping, args.out_provenance):
-            if stale.exists():
+        for stale in stale_targets:
+            if stale is not None and stale.exists():
                 stale.unlink()
         raise
     return 0

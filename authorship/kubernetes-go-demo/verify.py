@@ -3,6 +3,7 @@
 The small source-fragment adapter below checks the reviewed routes for this pilot;
 it is not a general SDK-to-OpenAPI mapping generator.
 """
+import argparse
 from pathlib import Path
 import copy
 import hashlib
@@ -91,15 +92,37 @@ def check_authoring(mapping, swagger, sdk_root):
             'scope': 'reviewed fragments and route composition for client-go v0.36.2 only; not symbolic execution'}
 
 
-def main():
+def load_pinned_validators():
     for name, expected in json.loads((ROOT / 'inputs.sha256.json').read_text()).items():
         assert digest((ROOT / 'inputs' / name).read_bytes()) == expected, name
     assert digest((ROOT / 'inputs/swagger.json').read_bytes()) == SWAGGER_SHA
-    mapping = yaml.safe_load((ROOT / 'runtimeconditions.sdk-mapping.yaml').read_text())
     extension = yaml.safe_load((ROOT / 'inputs/extension.yaml').read_text())
-    assert mapping['extension']['id'] == extension['metadata']['id']
     core = Draft202012Validator(yaml.safe_load((ROOT / 'inputs/core.schema.yaml').read_text()))
     schema = Draft202012Validator(extension['spec']['schemas'][0]['schema'])
+    return extension, core, schema
+
+
+def validate_profile_file(profile_path: Path):
+    extension, core, schema = load_pinned_validators()
+    profile = json.loads(profile_path.read_text())
+    core.validate(profile)
+    assert extension['metadata']['id'] in profile.get('extensions', []), 'missing pinned extension id'
+    for cond in profile.get('conditions', []):
+        schema.validate(cond)
+    print(f'PROFILE VERIFIED: {profile_path} ({len(profile.get("conditions", []))} conditions)')
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Verify kubernetes-go-demo authoring, schemas, and profiles.')
+    parser.add_argument('--profile', type=Path, default=None, help='Validate an existing generated profile.json against pinned schemas')
+    args = parser.parse_args()
+    if args.profile is not None:
+        validate_profile_file(args.profile)
+        return
+
+    extension, core, schema = load_pinned_validators()
+    mapping = yaml.safe_load((ROOT / 'runtimeconditions.sdk-mapping.yaml').read_text())
+    assert mapping['extension']['id'] == extension['metadata']['id']
     cache = subprocess.check_output(['go', 'env', 'GOMODCACHE'], text=True).strip()
     swagger = json.loads((ROOT / 'inputs/swagger.json').read_text())
     evidence = check_authoring(mapping, swagger, Path(cache) / 'k8s.io/client-go@v0.36.2')
