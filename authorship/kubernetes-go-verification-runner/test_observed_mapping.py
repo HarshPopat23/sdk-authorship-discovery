@@ -377,6 +377,77 @@ class ObservedMappingTests(unittest.TestCase):
             self.assertFalse(m1.exists())
             self.assertFalse(p1.exists())
 
+    def test_compact_projection_from_observed_mapping_and_determinism(self):
+        obs_mapping = yaml.safe_load((ROOT / 'results' / 'observed-sdk-mapping.yaml').read_text(encoding='utf-8'))
+        chains = json.loads((ROOT / 'results' / 'chains.json').read_text(encoding='utf-8'))
+
+        compact, diag = evidence.project_compact_sdk_mapping(obs_mapping, chains_data=chains)
+        self.assertEqual(diag['sourceTerminalRulesTotal'], 159)
+        self.assertEqual(diag['includedRules'], ['pods-list', 'configmaps-list', 'configmaps-get'])
+        self.assertEqual(len(diag['excludedRules']), 156)
+
+        term_by_id = {r['id']: r for r in compact['rules'] if 'condition' in r}
+        self.assertEqual(set(term_by_id), {'pods-list', 'configmaps-list', 'configmaps-get'})
+        for r in compact['rules']:
+            self.assertEqual(set(r.keys()) - {'produces', 'condition'}, {'id', 'match'})
+            self.assertNotIn('status', r)
+            self.assertNotIn('observed', r)
+
+        # Data-driven addition of another discovered read operation (secrets-list) without analyzer/resource-specific changes
+        compact4, diag4 = evidence.project_compact_sdk_mapping(
+            obs_mapping,
+            chains_data=chains,
+            include_rule_ids=('pods-list', 'configmaps-list', 'configmaps-get', 'secrets-list'),
+        )
+        self.assertEqual(diag4['includedRules'], ['pods-list', 'configmaps-list', 'configmaps-get', 'secrets-list'])
+        sec_rule = next(r for r in compact4['rules'] if r['id'] == 'secrets-list')
+        self.assertEqual(sec_rule['match']['method']['arguments'][0]['type']['name'], 'ListOptions')
+        self.assertEqual(
+            sec_rule['condition']['writes'][2]['value'],
+            {'verb': 'list', 'apiGroup': '', 'apiVersion': 'v1', 'resource': 'secrets', 'scope': 'namespaced'},
+        )
+
+        # Deterministic CLI projection
+        with tempfile.TemporaryDirectory() as tmp:
+            c1 = Path(tmp) / 'c1.yaml'
+            c2 = Path(tmp) / 'c2.yaml'
+            d1 = Path(tmp) / 'd1.json'
+            self.assertEqual(evidence.main(['--out-compact', str(c1), '--out-projection-diag', str(d1)]), 0)
+            self.assertEqual(evidence.main(['--out-compact', str(c2)]), 0)
+            self.assertEqual(c1.read_bytes(), c2.read_bytes())
+
+    def test_compact_projection_rejects_unsafe_or_invalid_rules(self):
+        obs_mapping = yaml.safe_load((ROOT / 'results' / 'observed-sdk-mapping.yaml').read_text(encoding='utf-8'))
+        chains = json.loads((ROOT / 'results' / 'chains.json').read_text(encoding='utf-8'))
+
+        # Unsupported, non-absent observedQuery (force=false), unguarded Create, and unknown IDs rejected
+        for bad_id in ('componentstatuses-apply', 'configmaps-apply', 'pods-create', 'does-not-exist'):
+            with self.subTest(bad_id=bad_id):
+                with self.assertRaises(evidence.Rejected):
+                    evidence.project_compact_sdk_mapping(obs_mapping, chains_data=chains, include_rule_ids=(bad_id,))
+
+        # Incomplete traceStatus rejected even if condition is present
+        inc = copy.deepcopy(obs_mapping)
+        next(r for r in inc['rules'] if r['id'] == 'pods-list')['traceStatus'] = 'incomplete'
+        with self.assertRaises(evidence.Rejected):
+            evidence.project_compact_sdk_mapping(inc, chains_data=chains)
+
+        # Cyclic producer surface rejected
+        cyc = copy.deepcopy(obs_mapping)
+        p_core = next(r for r in cyc['rules'] if r['id'] == 'corev1-client')
+        p_core['match']['method'].pop('root', None)
+        p_core['match']['method']['receiverSurface'] = 'pods-client'
+        with self.assertRaises(evidence.Rejected):
+            evidence.project_compact_sdk_mapping(cyc, chains_data=chains)
+
+        # Failed CLI projection cleans up stale compact file
+        with tempfile.TemporaryDirectory() as tmp:
+            out_c = Path(tmp) / 'compact.yaml'
+            out_c.write_text('stale: true\n', encoding='utf-8')
+            with self.assertRaises(evidence.Rejected):
+                evidence.main(['--out-compact', str(out_c), '--include-rule', 'componentstatuses-apply'])
+            self.assertFalse(out_c.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

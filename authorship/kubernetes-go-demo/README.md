@@ -107,3 +107,32 @@ Go tooling runs as a subprocess for type loading; no cluster, kubeconfig, creden
 Only direct concrete-clientset chains, constant non-empty namespace/object names and empty options are supported. Variable receivers, wrappers, interface injection, dynamic clients, CRDs, watches, all-namespace access, non-empty options and interprocedural analysis remain out of scope. Static calls represent potential demand; this does not prove reachability, request success, transport identity or authorization. Each matching source call emits a separate Condition; aggregation is deferred.
 
 This proves data-driven coverage across two resources and two operation kinds. It does **not** prove full-SDK scalability. Automated authoring, versioned publication, broader generic analysis and production profiler integration remain future work.
+
+## Using discovery-derived mappings (`evidence.py --out-compact`)
+
+The verification runner's `evidence.py` can project verified #23 discovery records (`results/observed-sdk-mapping.yaml` + `results/chains.json`) into a `KnownFields(true)`-compatible compact mapping with explicit static argument guards (`nonEmptyString` and exact-type `emptyComposite`), excluding unsupported (`componentstatuses-*`), incomplete, or unguarded/query-bearing (`force=false`) rules:
+
+```sh
+# 1. Prepare pinned dependencies/inputs
+cd authorship/kubernetes-go-verification-runner && python prepare.py --check
+cd ../kubernetes-go-demo && python setup_inputs.py && go mod download all
+
+# 2. Export the bounded compact mapping from discovery artifacts (replayed #23 evidence)
+cd ../kubernetes-go-verification-runner
+python evidence.py --out-compact results/discovered-compact-sdk-mapping.yaml --out-projection-diag results/discovered-compact-projection.json
+
+# 3. Analyze unchanged workload source without executing it
+cd ../kubernetes-go-demo
+go run . --project fixture --mapping ../kubernetes-go-verification-runner/results/discovered-compact-sdk-mapping.yaml --out /tmp/discovered-out
+
+# 4. Run static tests (uses `.` only; `go test ./...` would execute the panic fixture)
+go test -count=1 -v .
+```
+
+- **Discovery vs. static coverage**:
+  - **Discovery (replayed PR #23 evidence)**: `159` candidates, `153` verified executions (no fresh Microcks run was performed for this emitter-only change; invocation, fixture generation, and trace-correlation code are unchanged).
+  - **Default compact export**: `3` supported terminal operations (`pods-list`, `configmaps-list`, `configmaps-get`), with `156` remaining discovery candidates excluded in projection diagnostics.
+  - **Additional data-driven test**: `secrets-list` is verified via export selection without analyzer or resource-specific guard changes.
+  - **Static application analysis**: direct concrete chains and supported constant arguments with exact-type empty options (`ListOptions{}`, `GetOptions{}`) only. Does **not** imply `153` statically supported calls, exhaustive SDK coverage, production profiler integration, or RBAC equivalence.
+- **No execution**: `go/packages` loads compiler metadata/types without running `fixture/workload.go` (`init()` panics if executed).
+- **Schema scope**: Emitted Profiles validate against the existing immutable Kubernetes `api` extension `0.1.0` (`python verify.py --profile ...`); general REST extension migration remains deferred.

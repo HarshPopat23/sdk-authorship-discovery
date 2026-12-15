@@ -81,6 +81,8 @@ jobs:
           go mod verify
           python prepare.py --check
           python -m unittest -v test_runner.py test_apiexamples.py test_optional_query.py test_observed_mapping.py
+          python evidence.py --out-compact results/discovered-compact-sdk-mapping.yaml --out-projection-diag /tmp/discovered-compact-projection.json
+          (cd ../kubernetes-go-demo && go mod download all && python setup_inputs.py && go test -count=1 -v . && go vet . && go mod verify && python verify.py && go run . --project fixture --mapping ../kubernetes-go-verification-runner/results/discovered-compact-sdk-mapping.yaml --out /tmp/discovered-profile && python verify.py --profile /tmp/discovered-profile/profile.json)
           python check_optional_query_results.py
           python verify.py --host http://127.0.0.1:8585
 

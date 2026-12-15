@@ -1,0 +1,790 @@
+{
+  "sourceTerminalRulesTotal": 159,
+  "includedRules": [
+    "pods-list",
+    "configmaps-list",
+    "configmaps-get"
+  ],
+  "excludedRules": [
+    {
+      "id": "componentstatuses-apply",
+      "status": "unsupported",
+      "reason": "unmatched_route_or_missing_example"
+    },
+    {
+      "id": "componentstatuses-create",
+      "status": "unsupported",
+      "reason": "unmatched_route_or_missing_example"
+    },
+    {
+      "id": "componentstatuses-delete",
+      "status": "unsupported",
+      "reason": "unmatched_route_or_missing_example"
+    },
+    {
+      "id": "componentstatuses-deletecollection",
+      "status": "unsupported",
+      "reason": "unmatched_route_or_missing_example"
+    },
+    {
+      "id": "componentstatuses-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "componentstatuses-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "componentstatuses-patch",
+      "status": "unsupported",
+      "reason": "unmatched_route_or_missing_example"
+    },
+    {
+      "id": "componentstatuses-update",
+      "status": "unsupported",
+      "reason": "unmatched_route_or_missing_example"
+    },
+    {
+      "id": "configmaps-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'configmaps-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "configmaps-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'configmaps-create' (('Create', 3))"
+    },
+    {
+      "id": "configmaps-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'configmaps-delete' (('Delete', 3))"
+    },
+    {
+      "id": "configmaps-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'configmaps-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "configmaps-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'configmaps-patch' (('Patch', 5))"
+    },
+    {
+      "id": "configmaps-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'configmaps-update' (('Update', 3))"
+    },
+    {
+      "id": "endpoints-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'endpoints-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "endpoints-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'endpoints-create' (('Create', 3))"
+    },
+    {
+      "id": "endpoints-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'endpoints-delete' (('Delete', 3))"
+    },
+    {
+      "id": "endpoints-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'endpoints-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "endpoints-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "endpoints-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "endpoints-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'endpoints-patch' (('Patch', 5))"
+    },
+    {
+      "id": "endpoints-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'endpoints-update' (('Update', 3))"
+    },
+    {
+      "id": "events-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'events-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "events-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-create' (('Create', 3))"
+    },
+    {
+      "id": "events-createwitheventnamespace",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-createwitheventnamespace' (('CreateWithEventNamespace', 1))"
+    },
+    {
+      "id": "events-createwitheventnamespacewithcontext",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-createwitheventnamespacewithcontext' (('CreateWithEventNamespaceWithContext', 2))"
+    },
+    {
+      "id": "events-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-delete' (('Delete', 3))"
+    },
+    {
+      "id": "events-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "events-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "events-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "events-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-patch' (('Patch', 5))"
+    },
+    {
+      "id": "events-patchwitheventnamespace",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-patchwitheventnamespace' (('PatchWithEventNamespace', 2))"
+    },
+    {
+      "id": "events-patchwitheventnamespacewithcontext",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-patchwitheventnamespacewithcontext' (('PatchWithEventNamespaceWithContext', 3))"
+    },
+    {
+      "id": "events-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-update' (('Update', 3))"
+    },
+    {
+      "id": "events-updatewitheventnamespace",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-updatewitheventnamespace' (('UpdateWithEventNamespace', 1))"
+    },
+    {
+      "id": "events-updatewitheventnamespacewithcontext",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'events-updatewitheventnamespacewithcontext' (('UpdateWithEventNamespaceWithContext', 2))"
+    },
+    {
+      "id": "limitranges-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'limitranges-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "limitranges-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'limitranges-create' (('Create', 3))"
+    },
+    {
+      "id": "limitranges-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'limitranges-delete' (('Delete', 3))"
+    },
+    {
+      "id": "limitranges-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'limitranges-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "limitranges-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "limitranges-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "limitranges-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'limitranges-patch' (('Patch', 5))"
+    },
+    {
+      "id": "limitranges-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'limitranges-update' (('Update', 3))"
+    },
+    {
+      "id": "namespaces-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'namespaces-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "namespaces-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'namespaces-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "namespaces-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'namespaces-create' (('Create', 3))"
+    },
+    {
+      "id": "namespaces-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'namespaces-delete' (('Delete', 3))"
+    },
+    {
+      "id": "namespaces-finalize",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'namespaces-finalize' (('Finalize', 3))"
+    },
+    {
+      "id": "namespaces-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "namespaces-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "namespaces-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'namespaces-patch' (('Patch', 5))"
+    },
+    {
+      "id": "namespaces-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'namespaces-update' (('Update', 3))"
+    },
+    {
+      "id": "namespaces-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'namespaces-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "nodes-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'nodes-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "nodes-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'nodes-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "nodes-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-create' (('Create', 3))"
+    },
+    {
+      "id": "nodes-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-delete' (('Delete', 3))"
+    },
+    {
+      "id": "nodes-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "nodes-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "nodes-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "nodes-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-patch' (('Patch', 5))"
+    },
+    {
+      "id": "nodes-patchstatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-patchstatus' (('PatchStatus', 3))"
+    },
+    {
+      "id": "nodes-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-update' (('Update', 3))"
+    },
+    {
+      "id": "nodes-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'nodes-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "persistentvolumeclaims-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'persistentvolumeclaims-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "persistentvolumeclaims-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'persistentvolumeclaims-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "persistentvolumeclaims-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumeclaims-create' (('Create', 3))"
+    },
+    {
+      "id": "persistentvolumeclaims-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumeclaims-delete' (('Delete', 3))"
+    },
+    {
+      "id": "persistentvolumeclaims-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumeclaims-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "persistentvolumeclaims-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "persistentvolumeclaims-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "persistentvolumeclaims-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumeclaims-patch' (('Patch', 5))"
+    },
+    {
+      "id": "persistentvolumeclaims-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumeclaims-update' (('Update', 3))"
+    },
+    {
+      "id": "persistentvolumeclaims-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumeclaims-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "persistentvolumes-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'persistentvolumes-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "persistentvolumes-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'persistentvolumes-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "persistentvolumes-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumes-create' (('Create', 3))"
+    },
+    {
+      "id": "persistentvolumes-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumes-delete' (('Delete', 3))"
+    },
+    {
+      "id": "persistentvolumes-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumes-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "persistentvolumes-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "persistentvolumes-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "persistentvolumes-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumes-patch' (('Patch', 5))"
+    },
+    {
+      "id": "persistentvolumes-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumes-update' (('Update', 3))"
+    },
+    {
+      "id": "persistentvolumes-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'persistentvolumes-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "pods-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'pods-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "pods-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'pods-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "pods-bind",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-bind' (('Bind', 3))"
+    },
+    {
+      "id": "pods-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-create' (('Create', 3))"
+    },
+    {
+      "id": "pods-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-delete' (('Delete', 3))"
+    },
+    {
+      "id": "pods-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "pods-evict",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-evict' (('Evict', 2))"
+    },
+    {
+      "id": "pods-evictv1",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-evictv1' (('EvictV1', 2))"
+    },
+    {
+      "id": "pods-evictv1beta1",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-evictv1beta1' (('EvictV1beta1', 2))"
+    },
+    {
+      "id": "pods-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "pods-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-patch' (('Patch', 5))"
+    },
+    {
+      "id": "pods-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-update' (('Update', 3))"
+    },
+    {
+      "id": "pods-updateephemeralcontainers",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-updateephemeralcontainers' (('UpdateEphemeralContainers', 4))"
+    },
+    {
+      "id": "pods-updateresize",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-updateresize' (('UpdateResize', 4))"
+    },
+    {
+      "id": "pods-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'pods-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "podtemplates-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'podtemplates-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "podtemplates-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'podtemplates-create' (('Create', 3))"
+    },
+    {
+      "id": "podtemplates-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'podtemplates-delete' (('Delete', 3))"
+    },
+    {
+      "id": "podtemplates-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'podtemplates-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "podtemplates-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "podtemplates-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "podtemplates-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'podtemplates-patch' (('Patch', 5))"
+    },
+    {
+      "id": "podtemplates-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'podtemplates-update' (('Update', 3))"
+    },
+    {
+      "id": "replicationcontrollers-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'replicationcontrollers-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "replicationcontrollers-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'replicationcontrollers-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "replicationcontrollers-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-create' (('Create', 3))"
+    },
+    {
+      "id": "replicationcontrollers-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-delete' (('Delete', 3))"
+    },
+    {
+      "id": "replicationcontrollers-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "replicationcontrollers-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "replicationcontrollers-getscale",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-getscale' (('GetScale', 3))"
+    },
+    {
+      "id": "replicationcontrollers-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "replicationcontrollers-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-patch' (('Patch', 5))"
+    },
+    {
+      "id": "replicationcontrollers-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-update' (('Update', 3))"
+    },
+    {
+      "id": "replicationcontrollers-updatescale",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-updatescale' (('UpdateScale', 4))"
+    },
+    {
+      "id": "replicationcontrollers-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'replicationcontrollers-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "resourcequotas-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'resourcequotas-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "resourcequotas-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'resourcequotas-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "resourcequotas-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'resourcequotas-create' (('Create', 3))"
+    },
+    {
+      "id": "resourcequotas-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'resourcequotas-delete' (('Delete', 3))"
+    },
+    {
+      "id": "resourcequotas-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'resourcequotas-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "resourcequotas-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "resourcequotas-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "resourcequotas-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'resourcequotas-patch' (('Patch', 5))"
+    },
+    {
+      "id": "resourcequotas-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'resourcequotas-update' (('Update', 3))"
+    },
+    {
+      "id": "resourcequotas-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'resourcequotas-updatestatus' (('UpdateStatus', 3))"
+    },
+    {
+      "id": "secrets-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'secrets-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "secrets-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'secrets-create' (('Create', 3))"
+    },
+    {
+      "id": "secrets-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'secrets-delete' (('Delete', 3))"
+    },
+    {
+      "id": "secrets-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'secrets-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "secrets-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "secrets-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "secrets-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'secrets-patch' (('Patch', 5))"
+    },
+    {
+      "id": "secrets-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'secrets-update' (('Update', 3))"
+    },
+    {
+      "id": "serviceaccounts-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'serviceaccounts-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "serviceaccounts-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'serviceaccounts-create' (('Create', 3))"
+    },
+    {
+      "id": "serviceaccounts-createtoken",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'serviceaccounts-createtoken' (('CreateToken', 4))"
+    },
+    {
+      "id": "serviceaccounts-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'serviceaccounts-delete' (('Delete', 3))"
+    },
+    {
+      "id": "serviceaccounts-deletecollection",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'serviceaccounts-deletecollection' (('DeleteCollection', 3))"
+    },
+    {
+      "id": "serviceaccounts-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "serviceaccounts-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "serviceaccounts-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'serviceaccounts-patch' (('Patch', 5))"
+    },
+    {
+      "id": "serviceaccounts-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'serviceaccounts-update' (('Update', 3))"
+    },
+    {
+      "id": "services-apply",
+      "status": "verified",
+      "reason": "cannot project rule 'services-apply' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "services-applystatus",
+      "status": "verified",
+      "reason": "cannot project rule 'services-applystatus' with non-absent observedQuery status 'observed_fixture_or_sdk_default'"
+    },
+    {
+      "id": "services-create",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'services-create' (('Create', 3))"
+    },
+    {
+      "id": "services-delete",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'services-delete' (('Delete', 3))"
+    },
+    {
+      "id": "services-get",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "services-list",
+      "status": "verified",
+      "reason": "not_selected_in_bounded_static_slice"
+    },
+    {
+      "id": "services-patch",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'services-patch' (('Patch', 5))"
+    },
+    {
+      "id": "services-update",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'services-update' (('Update', 3))"
+    },
+    {
+      "id": "services-updatestatus",
+      "status": "verified",
+      "reason": "no safe static argument guard policy for 'services-updatestatus' (('UpdateStatus', 3))"
+    }
+  ]
+}
