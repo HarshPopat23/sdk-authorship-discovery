@@ -134,5 +134,18 @@ go test -count=1 -v .
   - **Default compact export**: `3` supported terminal operations (`pods-list`, `configmaps-list`, `configmaps-get`), with `156` remaining discovery candidates excluded in projection diagnostics.
   - **Additional data-driven test**: `secrets-list` is verified via export selection without analyzer or resource-specific guard changes.
   - **Static application analysis**: direct concrete chains and supported constant arguments with exact-type empty options (`ListOptions{}`, `GetOptions{}`) only. Does **not** imply `153` statically supported calls, exhaustive SDK coverage, production profiler integration, or RBAC equivalence.
+- **Supported local assignments & option fields**:
+  - Straight-line local `var` declarations, `:=` / `=` assignments, `const` strings, receiver copies (`core := clientset.CoreV1(); pods := core.Pods(ns)`), and struct value copies (`opts2 := opts`) are tracked per function by `go/types.Object` identity (handling shadowing and separate function scopes safely).
+  - `emptyOrFalseBoolFields` (used for `ListOptions.Watch` in the exported compact mapping) accepts absent or explicit `Watch: false` while rejecting `Watch: true`, unknown `Watch`, or other non-empty fields; `emptyComposite` continues to require zero keyed fields.
+  - **Conservative invalidation & limits**: Address-taking (`&opts`), passing tracked receivers to unmapped calls, compound/multi-assignments, closures, labels/`goto`, `if`/`switch`/`select`/`for`/`range` mutations, and package-level mutable globals invalidate tracked facts to `unknown` (never emitting guessed Conditions).
+  - **Resolved values vs. emitted requirements**: Resolving `"team-a"` or `Watch: false` validates the mapping guard only; neither fixture values nor application string constants become required fields in emitted Conditions.
+  - **Example**:
+    ```go
+    const namespace = "team-a"
+    core := clientset.CoreV1()
+    pods := core.Pods(namespace)
+    opts := metav1.ListOptions{}
+    _, _ = pods.List(ctx, opts)
+    ```
 - **No execution**: `go/packages` loads compiler metadata/types without running `fixture/workload.go` (`init()` panics if executed).
 - **Schema scope**: Emitted Profiles validate against the existing immutable Kubernetes `api` extension `0.1.0` (`python verify.py --profile ...`); general REST extension migration remains deferred.

@@ -704,8 +704,9 @@ K8S_STATIC_TERMINAL_GUARDS = {
     ('List', 2): [
         {
             'position': 1,
-            'kind': 'emptyComposite',
+            'kind': 'emptyOrFalseBoolFields',
             'type': {'package': 'k8s.io/apimachinery/pkg/apis/meta/v1', 'name': 'ListOptions'},
+            'fields': ['Watch'],
         }
     ],
     ('Get', 3): [
