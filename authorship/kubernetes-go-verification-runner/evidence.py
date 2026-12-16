@@ -1,4 +1,5 @@
 """Fail-closed join of client invocation, Microcks span, OpenAPI, and candidate mapping."""
+import copy
 import re
 from urllib.parse import urlsplit
 from mockspec import classify_top_level_core_path
@@ -700,6 +701,44 @@ def consume_sdk_mapping(
 
 DEFAULT_STATIC_COMPACT_RULES = ('pods-list', 'configmaps-list', 'configmaps-get')
 
+AUTHORED_K8S_WATCH_RULES = {
+    'pods-watch': {
+        'id': 'pods-watch',
+        'match': {
+            'method': {
+                'receiver': {'package': 'k8s.io/client-go/kubernetes/typed/core/v1', 'name': 'PodInterface'},
+                'name': 'Watch',
+                'receiverSurface': 'pods-client',
+                'argumentCount': 2,
+                'arguments': [
+                    {
+                        'position': 1,
+                        'kind': 'emptyOrOverriddenBoolFields',
+                        'type': {'package': 'k8s.io/apimachinery/pkg/apis/meta/v1', 'name': 'ListOptions'},
+                        'fields': ['Watch'],
+                    }
+                ],
+            }
+        },
+        'condition': {
+            'writes': [
+                {'target': 'kind', 'value': 'kubernetes.api'},
+                {'target': 'interface.type', 'value': 'api'},
+                {
+                    'target': 'interface.operations[]',
+                    'value': {
+                        'verb': 'watch',
+                        'apiGroup': '',
+                        'apiVersion': 'v1',
+                        'resource': 'pods',
+                        'scope': 'namespaced',
+                    },
+                },
+            ]
+        },
+    }
+}
+
 K8S_STATIC_TERMINAL_GUARDS = {
     ('List', 2): [
         {
@@ -787,6 +826,7 @@ def project_compact_sdk_mapping(
     observed_mapping: dict,
     chains_data: dict | None = None,
     include_rule_ids: tuple[str, ...] | list[str] = DEFAULT_STATIC_COMPACT_RULES,
+    include_authored_rules: tuple[str, ...] | list[str] = (),
 ) -> tuple[dict, dict]:
     """Project verified #23 discovery records into a compact KnownFields-compatible mapping."""
     if not isinstance(observed_mapping, dict):
@@ -861,6 +901,29 @@ def project_compact_sdk_mapping(
         })
         included_diag.append(rid)
 
+    authored_diag: list[str] = []
+    for aid in list(include_authored_rules):
+        if aid in seen_ids or aid in included_diag or aid in authored_diag:
+            raise Rejected(f'duplicate authored rule id {aid!r}')
+        arule = AUTHORED_K8S_WATCH_RULES.get(aid)
+        if arule is None:
+            raise Rejected(f'unknown authored rule {aid!r}')
+        start_surface = ((arule.get('match') or {}).get('method') or {}).get('receiverSurface', '')
+        chain_surfaces = _validate_producer_chain(rules, start_surface)
+        for surf in chain_surfaces:
+            if surf in emitted_producers:
+                continue
+            emitted_producers.add(surf)
+            prod = producers_by_surface[surf]
+            prod_guards = _resolve_producer_static_guards(prod, chains_data)
+            compact_rules.append({
+                'id': prod['id'],
+                'match': {'method': _compact_method_block((prod.get('match') or {}).get('method') or {}, prod_guards)},
+                'produces': {'surface': surf},
+            })
+        compact_rules.append(copy.deepcopy(arule))
+        authored_diag.append(aid)
+
     excluded_diag = []
     included_set = set(included_diag)
     for rid, term in terminals_by_id.items():
@@ -886,6 +949,7 @@ def project_compact_sdk_mapping(
     diag_doc = {
         'sourceTerminalRulesTotal': len(terminals_by_id),
         'includedRules': included_diag,
+        'authoredRules': authored_diag,
         'excludedRules': excluded_diag,
     }
     return compact_doc, diag_doc
@@ -928,6 +992,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--out-compact', type=Path, default=None)
     parser.add_argument('--out-projection-diag', type=Path, default=None)
     parser.add_argument('--include-rule', action='append', dest='include_rules', default=None)
+    parser.add_argument('--include-authored-watch', action='store_true', default=False)
     args = parser.parse_args(argv)
 
     stale_targets = [args.out_mapping, args.out_provenance]
@@ -939,7 +1004,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.out_compact is not None:
             observed_mapping = yaml.safe_load(args.out_mapping.read_text(encoding='utf-8'))
             selected = tuple(args.include_rules) if args.include_rules else DEFAULT_STATIC_COMPACT_RULES
-            compact_doc, diag_doc = project_compact_sdk_mapping(observed_mapping, chains_data=chains, include_rule_ids=selected)
+            authored = ('pods-watch',) if args.include_authored_watch else ()
+            compact_doc, diag_doc = project_compact_sdk_mapping(
+                observed_mapping,
+                chains_data=chains,
+                include_rule_ids=selected,
+                include_authored_rules=authored,
+            )
             _atomic_write_text(args.out_compact, dump_yaml(compact_doc) + '\n')
             if args.out_projection_diag is not None:
                 _atomic_write_text(args.out_projection_diag, json.dumps(diag_doc, indent=2) + '\n')

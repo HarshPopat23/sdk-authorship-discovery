@@ -57,7 +57,7 @@ jobs:
           GOPACKAGESDRIVER: "off"
         run: |
           go test -count=1 .
-          go test -tags=integration -run TestEnvtest -count=1 -v .
+          go test -tags=integration -run 'TestEnvtest|TestPodListWatchRBAC' -count=1 -v .
           go vet -tags=integration .
           go mod verify
           python verify.py

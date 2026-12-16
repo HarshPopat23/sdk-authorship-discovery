@@ -148,4 +148,9 @@ go test -count=1 -v .
     _, _ = pods.List(ctx, opts)
     ```
 - **No execution**: `go/packages` loads compiler metadata/types without running `fixture/workload.go` (`init()` panics if executed).
-- **Schema scope**: Emitted Profiles validate against the existing immutable Kubernetes `api` extension `0.1.0` (`python verify.py --profile ...`); general REST extension migration remains deferred.
+- **Pod List vs. Pod Watch (`--include-authored-watch`)**:
+  - In `client-go` v0.36.2 (`gentype/type.go`), `List` passes `ListOptions` through (`omitempty` omits `watch=false`), whereas `Watch` unconditionally sets `opts.Watch = true` internally before sending `GET /api/v1/namespaces/{namespace}/pods?watch=true`.
+  - Because `PodInterface.Watch` returns `(watch.Interface, error)` (an interface rather than a struct), `pods-watch` is explicitly authored (`authoredRules: ["pods-watch"]` in `discovered-list-watch-compact-sdk-mapping.yaml`) separately from the `159` discovered candidates (`153` verified), using `emptyOrOverriddenBoolFields` (`fields: [Watch]`).
+  - Static matrix: `List` + `{}`/`Watch: false` → `list`; `List` + `Watch: true`/unknown → rejected (never emits `list`); `Watch` + `{}`/`Watch: false`/`Watch: true`/unknown `Watch` field → `watch`; `Watch` + unknown struct variable or unsupported field (`LabelSelector`) → rejected.
+  - Request capture (`TestClientGoPodListWatchRequests`), Condition-to-RBAC mapping (`deriveRBACPolicyRule`), and real `kube-apiserver` RBAC verification (`TestPodListWatchRBAC`, `//go:build integration` on Linux `envtest`) live in `authorship/kubernetes-go-envtest-demo`. Namespace scoping comes from deployment/test configuration, not from the Condition's `scope: namespaced`.
+- **Schema scope**: Emitted Profiles validate against the existing immutable Kubernetes `api` extension `0.1.0` (`verb: list` and `verb: watch` via `python verify.py --profile ...`); `runtimeconditions/extensions#111` (general REST extension) remains open, and mapping discovery & profiler integration remain deferred.

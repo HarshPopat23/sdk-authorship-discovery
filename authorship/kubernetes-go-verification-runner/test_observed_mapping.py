@@ -416,6 +416,26 @@ class ObservedMappingTests(unittest.TestCase):
             self.assertEqual(evidence.main(['--out-compact', str(c2)]), 0)
             self.assertEqual(c1.read_bytes(), c2.read_bytes())
 
+            # Authored Watch projection is deterministic and labelled separately from discovered rules
+            lw1 = Path(tmp) / 'lw1.yaml'
+            lw2 = Path(tmp) / 'lw2.yaml'
+            lwd = Path(tmp) / 'lwd.json'
+            self.assertEqual(
+                evidence.main(['--include-authored-watch', '--out-compact', str(lw1), '--out-projection-diag', str(lwd)]),
+                0,
+            )
+            self.assertEqual(evidence.main(['--include-authored-watch', '--out-compact', str(lw2)]), 0)
+            self.assertEqual(lw1.read_bytes(), lw2.read_bytes())
+            diag_lw = json.loads(lwd.read_text(encoding='utf-8'))
+            self.assertEqual(diag_lw['sourceTerminalRulesTotal'], 159)
+            self.assertEqual(diag_lw['includedRules'], ['pods-list', 'configmaps-list', 'configmaps-get'])
+            self.assertEqual(diag_lw['authoredRules'], ['pods-watch'])
+            lw_doc = yaml.safe_load(lw1.read_text(encoding='utf-8'))
+            watch_rule = next(r for r in lw_doc['rules'] if r['id'] == 'pods-watch')
+            self.assertEqual(watch_rule['match']['method']['arguments'][0]['kind'], 'emptyOrOverriddenBoolFields')
+            self.assertEqual(watch_rule['match']['method']['arguments'][0]['fields'], ['Watch'])
+            self.assertEqual(watch_rule['condition']['writes'][2]['value']['verb'], 'watch')
+
     def test_compact_projection_rejects_unsafe_or_invalid_rules(self):
         obs_mapping = yaml.safe_load((ROOT / 'results' / 'observed-sdk-mapping.yaml').read_text(encoding='utf-8'))
         chains = json.loads((ROOT / 'results' / 'chains.json').read_text(encoding='utf-8'))
