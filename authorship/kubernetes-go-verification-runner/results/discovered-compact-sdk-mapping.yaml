@@ -47,10 +47,12 @@ rules:
         receiverSurface: pods-client
         arguments:
           - position: 1
-            kind: emptyComposite
+            kind: emptyOrFalseBoolFields
             type:
               package: k8s.io/apimachinery/pkg/apis/meta/v1
               name: ListOptions
+            fields:
+              - Watch
     condition:
       writes:
         - target: kind
@@ -89,10 +91,12 @@ rules:
         receiverSurface: configmaps-client
         arguments:
           - position: 1
-            kind: emptyComposite
+            kind: emptyOrFalseBoolFields
             type:
               package: k8s.io/apimachinery/pkg/apis/meta/v1
               name: ListOptions
+            fields:
+              - Watch
     condition:
       writes:
         - target: kind

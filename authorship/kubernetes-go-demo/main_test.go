@@ -56,7 +56,7 @@ func TestTypedIdentification(t *testing.T) {
 		{"local_lookalike", "*kubernetes.Clientset", "*LocalClient", 0},
 		{"unmapped_resource", `.Pods("demo")`, `.Secrets("demo")`, 2},
 		{"unmapped_method", `.Get(ctx, "settings", metav1.GetOptions{})`, `.Watch(ctx, metav1.ListOptions{})`, 2},
-		{"variable_receiver", `_, _ = clientset.CoreV1().Pods("demo").List(ctx, metav1.ListOptions{})`, `pods := clientset.CoreV1().Pods("demo"); _, _ = pods.List(ctx, metav1.ListOptions{})`, 2},
+		{"variable_receiver", `_, _ = clientset.CoreV1().Pods("demo").List(ctx, metav1.ListOptions{})`, `pods := clientset.CoreV1().Pods("demo"); _, _ = pods.List(ctx, metav1.ListOptions{})`, 3},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
